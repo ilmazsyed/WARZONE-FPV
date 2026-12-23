@@ -1,36 +1,28 @@
 # WARZONE FPV
 
-A zero-cost-to-run browser 3D FPV and tactical battlefield game. Built with Three.js, TypeScript, Vite and cannon-es.
+A browser-playable 3D game hub built from the MIT-licensed [Arcade 3D](https://github.com/webgl-games/arcade-3d) project.
 
-## Play locally
-```bash
-npm install
-npm run dev
-``
-Production build: `npm run build`.
+## Play
 
-## Modes
-- **Pilot:** direct FPV flight with four-rotor physics, ACRO/self-level control, FPV/chase camera, mobile touch sticks, battery and flight telemetry.
-- **Commander:** overhead battlefield view with friendly and hostile AI squads, selectable friendly units, and advance, defend, patrol and capture orders.
-- **Hybrid battlefield:** switch between direct flight and tactical command while AI units contest three objectives.
+- Open World Operations — `/tiny-planet.html`
+- Team Deathmatch — `/team-deathmatch.html`
+- Battle Royale — `/battle-royale.html`
+- Destruction Sandbox — `/destruction.html`
+- Rocket Mission — `/rocket-mission.html`
 
-## Controls
-| Action | Keyboard / touch |
-|---|---|
-| Pitch | W / S or right stick vertical |
-| Roll | A / D or right stick horizontal |
-| Yaw | Q / E or left stick horizontal |
-| Throttle | Shift / Ctrl or left stick vertical |
-| Self-level | Hold Space |
-| Camera | V / camera button |
-| Tactical command | COMMAND MAP button |
-| Pause | Esc / pause button |
+The games run as standalone browser pages and use Three.js 0.160 from jsDelivr. An internet connection is required to load Three.js. The combat modes run with bots; live multiplayer, accounts, voice chat, purchases and server-backed services are not included in this static release.
 
-## Zero-budget design
-The game uses open-source dependencies and procedural scene geometry. It requires no paid game engine, paid assets, paid AI API, or game backend. Hosting can use a free static-hosting tier; free tiers have provider limits and are not guaranteed to be unlimited. No paid service is required to run the game locally.
+## Build and deploy
 
-## Current scope and limitations
-This is a playable single-player prototype, not yet a finished commercial-scale game. Current battlefield AI uses simple local steering and objective proximity; command orders are abstract game orders. The game has no online multiplayer, persistent account system, saved campaign, advanced terrain collision, or deployed public game URL yet.
+This repository's existing Vite build remains the deployment pipeline. Render static-site settings:
 
-## Build
-GitHub Actions is configured to run the TypeScript check and Vite production build. Verify the latest workflow before treating a commit as build-verified.
+- Build: `npm install && npm run build`
+- Publish directory: `dist`
+
+Vite copies the `public/` game pages into `dist/`.
+
+## Licensing and attribution
+
+The game pages in `public/` are adapted from webgl-games/arcade-3d. The upstream MIT license is preserved in `THIRD_PARTY_LICENSES/ARCADE-3D-MIT.txt`. The upstream project states that its game scenes use procedural geometry, canvas textures and synthesized sound, with Three.js loaded from a CDN. Third-party dependencies retain their own licenses. Review the upstream repository and any external service terms before redistributing modified builds.
+
+This repository's WARZONE FPV launcher and integration changes are separate from the upstream game code. No claim of ownership is made over upstream code.
