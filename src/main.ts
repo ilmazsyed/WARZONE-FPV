@@ -74,7 +74,7 @@ function toggleCommand(){commandMode=!commandMode;el("tactical").classList.toggl
 el("modeBtn").addEventListener("click",toggleCommand);el("pilotBtn").addEventListener("click",toggleCommand);el("selectBtn").addEventListener("click",()=>{selectedUnit=(selectedUnit+1)%3;renderUnits();});el("patrolBtn").addEventListener("click",()=>setOrder("patrol"));el("defendBtn").addEventListener("click",()=>setOrder("defend"));el("captureBtn").addEventListener("click",()=>setOrder("capture"));renderUnits();
 function updateBattle(dt:number){for(const u of units){if(u.team===2){u.phase+=dt*.4;u.mesh.position.x+=Math.sin(u.phase)*dt;continue;}if(u.order==="idle")continue;const target=objectives[u.target].group.position.clone();if(u.order==="patrol"){target.x+=Math.sin(elapsed*.35+u.phase)*24;target.z+=Math.cos(elapsed*.35+u.phase)*24;}const delta=target.sub(u.mesh.position);delta.y=0;if(delta.length()>2)u.mesh.position.add(delta.normalize().multiplyScalar(dt*(u.order==="capture"?7:4)));if(u.order==="capture"&&u.mesh.position.distanceTo(objectivePoints[u.target])<15){const o=objectives[u.target];o.progress=Math.min(1,o.progress+dt*.08);if(o.progress>=1){o.owner=1;(o.group.children[0] as THREE.Mesh).material=new THREE.MeshStandardMaterial({color:0x36d58b,emissive:0x124a2d});u.order="defend";toast(o.name+" SECURED");}}}}
 \nlet last=performance.now();
-function animate(now:number){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+function animate(now:number){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;updateBattle(dt);
 if(state==='running'){
 elapsed+=dt;
 const pitch=THREE.MathUtils.clamp((keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-rightStick.y,-1,1);
