@@ -97,7 +97,7 @@ function refreshCommandUI(){
  const held=objectives.filter(o=>o.owner==='FRIENDLY').length;el('battleStatus').textContent=held+'/3 OBJECTIVES SECURED';
 }
 function setView(mode:ViewMode){
- viewMode=mode;el('modeBtn').textContent=mode==='pilot'?'COMMAND MAP':'RETURN TO PILOT';
+ viewMode=mode;const modeButton=document.getElementById('modeBtn');if(modeButton)modeButton.textContent=mode==='pilot'?'COMMAND MAP':'RETURN TO PILOT';
  el('commandPanel').classList.toggle('visible',mode==='command');
  el('modeHint').textContent=mode==='command'?'COMMAND VIEW · ISSUE ORDERS':'PILOT VIEW · FPV FLIGHT CONTROL';
  if(mode==='command'){camMode=1;el('cameraBtn').textContent='CHASE CAM';}
