@@ -1,23 +1,18 @@
 # WARZONE FPV
 
-A mobile-first browser 3D FPV drone flight game built with Three.js, TypeScript and cannon-es.
+A mobile-first browser 3D drone warfare game prototype built with Three.js, TypeScript and cannon-es.
 
-## Play locally
-```bash
-npm install
-npm run dev
-```
-Open the local Vite URL. For a production build use `npm run build` and `npm run preview`.
-
-## Mission
-- Launch from the training range.
-- Fly through six sequential checkpoints.
-- Avoid the gate frames and terrain / structures.
-- Manage throttle and battery while racing the clock.
-- Clear all six gates to complete the course.
+## Current playable systems
+- First-person FPV quadcopter flight with four-rotor thrust mixing, motor response, ACRO and self-level controls.
+- FPV and chase camera, keyboard and mobile virtual-stick input.
+- Procedural battlefield terrain, vegetation, structures and flight checkpoints.
+- Hybrid theatre-command interface with three friendly AI units and three hostile AI units.
+- Select friendly units and issue abstract PATROL, DEFEND and CAPTURE orders.
+- Three fictional capture objectives with progress and secured-state feedback.
+- Switch between direct FPV flight and an overhead command view.
 
 ## Controls
-| Action | Keyboard | Mobile |
+| Action | Keyboard | Mobile / UI |
 |---|---|---|
 | Pitch | W / S | Right stick vertical |
 | Roll | A / D | Right stick horizontal |
@@ -26,18 +21,18 @@ Open the local Vite URL. For a production build use `npm run build` and `npm run
 | Self-level | Hold Space | — |
 | Camera | V or camera button | Camera button |
 | Pause | Esc or pause button | Pause button |
+| Command mode | Command View button | Command View button |
+| Unit orders | — | Select unit, then Patrol / Defend / Capture |
 
-## Current game systems
-- Three.js 3D training environment with procedural terrain, vegetation, hangars and six gates.
-- Four-rotor thrust mixer with motor response lag and angular-rate control.
-- Acro and self-level flight modes.
-- FPV and chase camera.
-- Mobile virtual sticks and responsive HUD.
-- Mission menu, pause, restart, checkpoint progress, race timer and battery drain.
-- Static physics colliders for ground, hangars and gate frames; collision-triggered mission failure.
+## Run locally
+```bash
+npm install
+npm run dev
+```
+For a production build: `npm run build`. Preview it with `npm run preview`.
 
-## Build verification
-A GitHub Actions workflow is included to run `npm install` and `npm run build` on pushes and pull requests. The first workflow run must pass before this version can be called build-verified.
+## Development status
+This is an actively developed prototype, not a finished commercial game. The current command layer uses simple local AI movement and abstract objective capture. It does not yet include multiplayer, persistent campaign saves, networked matchmaking, sophisticated combat simulation, full terrain collision, or production-grade mobile optimisation.
 
 ## Provenance
-All game source and scene content in this project are original. Public repositories were inspected for architecture only. No source or assets were copied from repositories whose licence status was not confirmed. Third-party dependency licences are governed by their respective packages.
+Game code and scene content in this project are original. Public repositories were inspected for architecture only; no source or assets were copied from repositories with unverified licence status. Third-party dependency licences are governed by their respective packages.
