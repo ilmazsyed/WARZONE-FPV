@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b10">
+<link rel="manifest" href="/warzone.webmanifest">
+<link rel="icon" href="/warzone-icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WARZONE FPV">
 <meta name="description" content="WARZONE FPV — mobile-first tactical 3D game operations.">
 <title>WARZONE FPV</title>
 <style>
@@ -37,4 +42,5 @@ a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transp
 <div class="notice"><strong>Performance note:</strong> 3D scenes need a modern browser and internet access for the game engine CDN. Some modes were designed around keyboard and mouse; iPhone touch usability must be tested and adapted before release. This hub is an app-style web experience, not a native iOS app.</div>
 </main>
 <nav class="nav"><div class="navinner"><a href="/"><b>⌂</b>HOME</a><a href="#all-operations" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'});return false"><b>◎</b>MISSIONS</a><a href="https://github.com/ilmazsyed/WARZONE-FPV"><b>↗</b>PROJECT</a></div></nav>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
 </body></html>
