@@ -19,3 +19,11 @@
 .touch label{font-size:9px;letter-spacing:1px;text-shadow:0 2px 8px #000}
 @media(max-width:700px){.topbar{height:58px;padding:8px 10px}.brand b{font-size:12px}.topright button{padding:9px 11px}.hud{top:68px;left:8px;right:8px;gap:5px}.readouts{gap:4px}.readouts div{min-width:59px;padding:6px}.readouts b{font-size:17px}.mission{min-width:0;flex:1;padding:7px}.mission>b{font-size:8px}.rec{top:130px;right:8px;font-size:8px;padding:7px 9px}.touch{bottom:26px}.touch.left{left:15px}.touch.right{right:15px}.stick{width:118px;height:118px}.nub{width:44px;height:44px;left:36px;top:36px}.panel{padding:20px;max-width:480px}.panel h1{font-size:34px}.brief{grid-template-columns:1fr 1fr 1fr}.brief b{font-size:8px}.instructions{grid-template-columns:1fr}.instructions b{grid-column:1}.hint{line-height:1.5}}
 @media(max-height:650px){.touch{bottom:10px}.stick{width:96px;height:96px}.nub{width:38px;height:38px;left:29px;top:29px}.panel{padding:16px}.brief{margin:12px 0}.instructions{margin-bottom:12px;gap:5px}.instructions span{padding:6px}}
+
+
+/* Cinematic battlefield presentation */
+#viewport:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#07101838 100%),linear-gradient(180deg,#08111a24 0%,transparent 24%,transparent 72%,#07101855 100%);mix-blend-mode:multiply}
+canvas{filter:saturate(1.12) contrast(1.04)}
+.topbar,.hud,.rec,.touch{filter:drop-shadow(0 3px 12px #0008)}
+.panel{backdrop-filter:blur(16px)}
+@media(max-width:700px){#viewport:after{background:radial-gradient(ellipse at center,transparent 42%,#07101830 100%)}}
