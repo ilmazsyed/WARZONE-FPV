@@ -1,38 +1,36 @@
 # WARZONE FPV
 
-A mobile-first browser 3D drone warfare game prototype built with Three.js, TypeScript and cannon-es.
+A zero-cost-to-run browser 3D FPV and tactical battlefield game. Built with Three.js, TypeScript, Vite and cannon-es.
 
-## Current playable systems
-- First-person FPV quadcopter flight with four-rotor thrust mixing, motor response, ACRO and self-level controls.
-- FPV and chase camera, keyboard and mobile virtual-stick input.
-- Procedural battlefield terrain, vegetation, structures and flight checkpoints.
-- Hybrid theatre-command interface with three friendly AI units and three hostile AI units.
-- Select friendly units and issue abstract PATROL, DEFEND and CAPTURE orders.
-- Three fictional capture objectives with progress and secured-state feedback.
-- Switch between direct FPV flight and an overhead command view.
-
-## Controls
-| Action | Keyboard | Mobile / UI |
-|---|---|---|
-| Pitch | W / S | Right stick vertical |
-| Roll | A / D | Right stick horizontal |
-| Yaw | Q / E | Left stick horizontal |
-| Throttle | Shift / Ctrl | Left stick vertical |
-| Self-level | Hold Space | — |
-| Camera | V or camera button | Camera button |
-| Pause | Esc or pause button | Pause button |
-| Command mode | Command View button | Command View button |
-| Unit orders | — | Select unit, then Patrol / Defend / Capture |
-
-## Run locally
+## Play locally
 ```bash
 npm install
 npm run dev
-```
-For a production build: `npm run build`. Preview it with `npm run preview`.
+``
+Production build: `npm run build`.
 
-## Development status
-This is an actively developed prototype, not a finished commercial game. The current command layer uses simple local AI movement and abstract objective capture. It does not yet include multiplayer, persistent campaign saves, networked matchmaking, sophisticated combat simulation, full terrain collision, or production-grade mobile optimisation.
+## Modes
+- **Pilot:** direct FPV flight with four-rotor physics, ACRO/self-level control, FPV/chase camera, mobile touch sticks, battery and flight telemetry.
+- **Commander:** overhead battlefield view with friendly and hostile AI squads, selectable friendly units, and advance, defend, patrol and capture orders.
+- **Hybrid battlefield:** switch between direct flight and tactical command while AI units contest three objectives.
 
-## Provenance
-Game code and scene content in this project are original. Public repositories were inspected for architecture only; no source or assets were copied from repositories with unverified licence status. Third-party dependency licences are governed by their respective packages.
+## Controls
+| Action | Keyboard / touch |
+|---|---|
+| Pitch | W / S or right stick vertical |
+| Roll | A / D or right stick horizontal |
+| Yaw | Q / E or left stick horizontal |
+| Throttle | Shift / Ctrl or left stick vertical |
+| Self-level | Hold Space |
+| Camera | V / camera button |
+| Tactical command | COMMAND MAP button |
+| Pause | Esc / pause button |
+
+## Zero-budget design
+The game uses open-source dependencies and procedural scene geometry. It requires no paid game engine, paid assets, paid AI API, or game backend. Hosting can use a free static-hosting tier; free tiers have provider limits and are not guaranteed to be unlimited. No paid service is required to run the game locally.
+
+## Current scope and limitations
+This is a playable single-player prototype, not yet a finished commercial-scale game. Current battlefield AI uses simple local steering and objective proximity; command orders are abstract game orders. The game has no online multiplayer, persistent account system, saved campaign, advanced terrain collision, or deployed public game URL yet.
+
+## Build
+GitHub Actions is configured to run the TypeScript check and Vite production build. Verify the latest workflow before treating a commit as build-verified.
