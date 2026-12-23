@@ -31,7 +31,7 @@ let seed=4182;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/429
 for(let i=0;i<34;i++){const x=(rand()-.5)*540,z=(rand()-.5)*540;if(Math.abs(x)<45&&z<15&&z>-250)continue;const h=12+rand()*48;const hill=new THREE.Mesh(new THREE.ConeGeometry(14+rand()*28,h,6),new THREE.MeshStandardMaterial({color:i%2?0x647a5b:0x7b896b,flatShading:true}));hill.position.set(x,h/2-1,z);scene.add(hill);}
 for(let i=0;i<190;i++){const x=(rand()-.5)*450,z=(rand()-.5)*480;if(Math.abs(x)<28&&z<25&&z>-300)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.38,3,5),new THREE.MeshStandardMaterial({color:0x493b2c}));trunk.position.set(x,.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(2+rand()*2.2,6+rand()*5,6),new THREE.MeshStandardMaterial({color:0x263e2e,flatShading:true}));crown.position.set(x,4,z);scene.add(crown);}
 addBox(24,8,17,0x747b7c,-42,3,-22);addBox(24,8,17,0x747b7c,42,3,-22);
-const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.solver.iterations=12;world.allowSleep=false;
+const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=false;
 for(const b of staticBoxes)world.addBody(b);
 const floor=new CANNON.Body({mass:0,shape:new CANNON.Plane()});floor.quaternion.setFromEuler(-Math.PI/2,0,0);floor.position.y=-1;world.addBody(floor);
 const drone=new THREE.Group();scene.add(drone);
