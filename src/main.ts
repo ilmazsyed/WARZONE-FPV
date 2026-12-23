@@ -134,8 +134,7 @@ if(Math.floor(performance.now()/1000)!==Math.floor((performance.now()-dt*1000)/1
 }
 let last=performance.now();
 function animate(now:number){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;updateBattle(dt);
-if(state==='running'){
-elapsed+=dt;
+if(state==='running'){elapsed+=dt;if(viewMode==='pilot'){
 const pitch=THREE.MathUtils.clamp((keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-rightStick.y,-1,1);
 const roll=THREE.MathUtils.clamp((keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+rightStick.x,-1,1);
 const yaw=THREE.MathUtils.clamp((keys.has('KeyE')?1:0)-(keys.has('KeyQ')?1:0)+leftStick.x,-1,1);
@@ -153,6 +152,7 @@ if(physics.position.y<.35&&physics.velocity.length()>4)crash('GROUND IMPACT');
 if(physics.position.y>180||Math.abs(physics.position.x)>540||Math.abs(physics.position.z)>560)crash('OUT OF FLIGHT ZONE');
 if(checkpoint<gatePositions.length){const gp=gatePositions[checkpoint];const pos=new THREE.Vector3(physics.position.x,physics.position.y,physics.position.z);if(pos.distanceTo(gp)<5.3){checkpoint++;gates[checkpoint-1].children.forEach(c=>{(c as THREE.Mesh).material=new THREE.MeshStandardMaterial({color:0x5bdf9a,emissive:0x123d25});});toast(checkpoint===6?'COURSE COMPLETE':'CHECKPOINT '+checkpoint+' CLEARED');if(checkpoint===6){state='won';showOverlay('COURSE COMPLETE','All six gates cleared. Your flight is logged.','FLY AGAIN');}}}
 if(state==='running'&&physics.position.y<.35&&physics.velocity.length()<4){physics.position.y=.35;physics.velocity.y=Math.max(0,physics.velocity.y);}
+}
 }
 
 
