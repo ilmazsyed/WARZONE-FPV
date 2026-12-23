@@ -26,16 +26,33 @@ const sun=new THREE.DirectionalLight(0xffe8c9,3.1);sun.position.set(-90,150,50);
 const terrainGeo=new THREE.PlaneGeometry(1200,1200,180,180);terrainGeo.rotateX(-Math.PI/2);
 const pos=terrainGeo.attributes.position as THREE.BufferAttribute;const colors:number[]=[];
 for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const ridge=Math.sin(x*.009)*Math.cos(z*.008)*5+Math.sin((x+z)*.018)*1.8;const valley=Math.exp(-Math.pow(x/95,2))*Math.exp(-Math.pow((z+250)/430,2));const y=ridge-valley*4;pos.setY(i,y);const shade=THREE.MathUtils.clamp(.78+y*.018+Math.sin(x*.04+z*.02)*.035,.55,1.05);colors.push(.22*shade,.34*shade,.19*shade);}
-terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeo.computeVertexNormals();
-const ground=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));ground.position.y=-1;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(1200,80,0x82977d,0x82977d);grid.position.y=-.5;grid.material.opacity=.08;grid.material.transparent=true;scene.add(grid);
+terrainGeo.computeVertexNormals();
+// Procedural high-resolution ground material: layered grass, soil, stone and worn vehicle tracks.
+const groundCanvas=document.createElement('canvas');groundCanvas.width=1024;groundCanvas.height=1024;
+const gx=groundCanvas.getContext('2d')!;const pixels=gx.createImageData(1024,1024);
+let texSeed=77231;const texRand=()=>{texSeed=(texSeed*1664525+1013904223)>>>0;return texSeed/4294967296;};
+for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){const n=(texRand()-.5)*34,patch=Math.sin(x*.027)*Math.cos(y*.021)*13,rock=texRand()>.986?-22:0,idx=(y*1024+x)*4;pixels.data[idx]=Math.max(0,65+n+patch+rock);pixels.data[idx+1]=Math.max(0,83+n+patch+rock);pixels.data[idx+2]=Math.max(0,48+n*.65+patch*.5+rock);pixels.data[idx+3]=255;}
+gx.putImageData(pixels,0,0);
+gx.globalAlpha=.23;for(let i=0;i<85;i++){gx.fillStyle=i%3?'#b1a17a':'#26352b';gx.beginPath();gx.ellipse(texRand()*1024,texRand()*1024,18+texRand()*85,8+texRand()*42,texRand()*3.14,0,Math.PI*2);gx.fill();}
+const groundTexture=new THREE.CanvasTexture(groundCanvas);groundTexture.wrapS=groundTexture.wrapT=THREE.RepeatWrapping;groundTexture.repeat.set(5,5);groundTexture.colorSpace=THREE.SRGBColorSpace;groundTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const ground=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({map:groundTexture,roughness:1,vertexColors:false}));ground.position.y=-1;ground.receiveShadow=true;scene.add(ground);
 const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(18,24,16),new THREE.MeshBasicMaterial({color:0xffe2b0}));sunDisc.position.set(-220,170,-520);scene.add(sunDisc);
 
 const staticBoxes:CANNON.Body[]=[];
 function addBox(w:number,h:number,d:number,color:number,x:number,y:number,z:number,collide=true){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.88}));mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);if(collide){const b=new CANNON.Body({mass:0,shape:new CANNON.Box(new CANNON.Vec3(w/2,h/2,d/2))});b.position.set(x,y,z);staticBoxes.push(b);}return mesh;}
 let seed=4182;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
 for(let i=0;i<48;i++){const x=(rand()-.5)*820,z=-80-rand()*720;if(Math.abs(x)<105)continue;const h=35+rand()*95,r=35+rand()*65;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshStandardMaterial({color:i%2?0x607c68:0x718b75,roughness:1}));hill.scale.set(r,h,r*1.25);hill.position.set(x,h*.48-1,z);scene.add(hill);}
-for(let i=0;i<190;i++){const x=(rand()-.5)*450,z=(rand()-.5)*480;if(Math.abs(x)<28&&z<25&&z>-300)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.38,3,5),new THREE.MeshStandardMaterial({color:0x493b2c}));trunk.position.set(x,.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(2+rand()*2.2,6+rand()*5,6),new THREE.MeshStandardMaterial({color:0x263e2e,flatShading:true}));crown.position.set(x,4,z);scene.add(crown);}
+// Dense, varied forest made from instanced geometry to keep mobile draw calls low.
+const trunkGeo=new THREE.CylinderGeometry(.18,.32,3.8,7),crownGeo=new THREE.ConeGeometry(2.9,8.5,9);
+const trunkMat=new THREE.MeshStandardMaterial({color:0x49392b,roughness:1}),crownMat=new THREE.MeshStandardMaterial({color:0x294b36,roughness:1});
+const treeTrunks=new THREE.InstancedMesh(trunkGeo,trunkMat,310),treeCrowns=new THREE.InstancedMesh(crownGeo,crownMat,310);
+const dummy=new THREE.Object3D();
+for(let i=0;i<310;i++){let x=(rand()-.5)*470,z=(rand()-.5)*540;if(Math.abs(x)<34&&z<30&&z>-490)x+=x<0?-42:42;const scale=.72+rand()*.95;dummy.position.set(x,1.1*scale,z);dummy.rotation.set(0,rand()*Math.PI,0);dummy.scale.set(scale,scale,scale);dummy.updateMatrix();treeTrunks.setMatrixAt(i,dummy.matrix);dummy.position.y=6.1*scale;dummy.scale.set(scale,scale,scale);dummy.updateMatrix();treeCrowns.setMatrixAt(i,dummy.matrix);}
+treeTrunks.castShadow=true;treeCrowns.castShadow=true;scene.add(treeTrunks,treeCrowns);
+// Scattered boulders and scrub break up the repeated forest silhouette.
+const rockGeo=new THREE.DodecahedronGeometry(1,1),rockMat=new THREE.MeshStandardMaterial({color:0x5b6258,roughness:1});
+const rocks=new THREE.InstancedMesh(rockGeo,rockMat,125);
+for(let i=0;i<125;i++){dummy.position.set((rand()-.5)*520,.4,(rand()-.5)*620);const s=.7+rand()*3.2;dummy.scale.set(s,s*.55,s*1.2);dummy.rotation.set(rand(),rand()*6,rand());dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix);}rocks.castShadow=true;scene.add(rocks);
 addBox(24,8,17,0x747b7c,-42,3,-22);addBox(24,8,17,0x747b7c,42,3,-22);
 const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=false;
 for(const b of staticBoxes)world.addBody(b);
@@ -43,7 +60,10 @@ const floor=new CANNON.Body({mass:0,shape:new CANNON.Plane()});floor.quaternion.
 const drone=new THREE.Group();scene.add(drone);
 const carbon=new THREE.MeshStandardMaterial({color:0x171e22,metalness:.62,roughness:.34}),orange=new THREE.MeshStandardMaterial({color:0xff702b,metalness:.3,roughness:.4});
 const fuselage=new THREE.Mesh(new THREE.BoxGeometry(1.25,.34,1.7),carbon);fuselage.castShadow=true;drone.add(fuselage);
-const nose=new THREE.Mesh(new THREE.ConeGeometry(.42,.72,4),orange);nose.rotation.x=Math.PI/2;nose.position.z=-1.05;drone.add(nose);
+const nose=new THREE.Mesh(new THREE.ConeGeometry(.42,.72,6),orange);nose.rotation.x=Math.PI/2;nose.position.z=-1.05;drone.add(nose);
+const cameraPod=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),new THREE.MeshStandardMaterial({color:0x111820,metalness:.75,roughness:.18}));cameraPod.position.set(0,-.02,-.78);drone.add(cameraPod);
+const lens=new THREE.Mesh(new THREE.SphereGeometry(.105,16,12),new THREE.MeshPhysicalMaterial({color:0x1c9cba,metalness:.35,roughness:.08,clearcoat:1}));lens.position.set(0,-.02,-.985);drone.add(lens);
+const ledMat=new THREE.MeshBasicMaterial({color:0xff4d32});for(const x of [-1.42,1.42]){const led=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),ledMat);led.position.set(x,.12,1.12);drone.add(led);}
 const props:THREE.Group[]=[];const rotorLocal=[new CANNON.Vec3(-1.42,0,-1.12),new CANNON.Vec3(1.42,0,-1.12),new CANNON.Vec3(-1.42,0,1.12),new CANNON.Vec3(1.42,0,1.12)];
 for(let i=0;i<4;i++){const p=rotorLocal[i];const arm=new THREE.Mesh(new THREE.BoxGeometry(.14,.13,2.15),carbon);arm.position.set(p.x*.48,0,p.z*.48);arm.rotation.y=Math.atan2(p.x,p.z);drone.add(arm);const g=new THREE.Group();g.position.set(p.x,0,p.z);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.18,12),orange);g.add(hub);const blade=new THREE.Mesh(new THREE.BoxGeometry(2.25,.035,.14),carbon);blade.position.y=.13;g.add(blade);drone.add(g);props.push(g);}
 const physics=new CANNON.Body({mass:1.15,linearDamping:.025,angularDamping:.045,allowSleep:false});physics.addShape(new CANNON.Box(new CANNON.Vec3(.7,.2,.85)));physics.position.set(0,5,8);world.addBody(physics);
