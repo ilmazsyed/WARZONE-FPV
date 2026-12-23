@@ -7,28 +7,34 @@ const app=document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML=`
 <div id="game">
   <div id="viewport"></div>
-  <header class="topbar"><div class="brand"><span class="mark">W</span><div><b>WARZONE <i>FPV</i></b><small>FLIGHT OPERATIONS · SECTOR 01</small></div></div><div class="topright"><span class="live"><em></em> SIMULATION</span><button id="modeBtn">COMMAND MAP</button><button id="cameraBtn">CHASE CAM</button><button id="pauseBtn">PAUSE</button></div></header>
+  <header class="topbar"><div class="brand"><span class="mark">W</span><div><b>WARZONE <i>FPV</i></b><small>FLIGHT OPERATIONS · SECTOR 01</small></div></div><div class="topright"><span class="live"><em></em> LIVE FLIGHT</span><button id="cameraBtn">CAMERA</button><button id="pauseBtn">PAUSE</button></div></header>
   <section class="hud"><div class="readouts"><div><small>ALTITUDE</small><b id="alt">000</b><span> M</span></div><div><small>SPEED</small><b id="speed">000</b><span> KM/H</span></div><div><small>BATTERY</small><b id="battery">100</b><span>%</span></div></div><div class="mission"><small>MISSION · GATE RUN</small><b id="progress">0 / 6 CHECKPOINTS</b><div class="bar"><i id="power"></i></div><small>THROTTLE</small><div class="statusline"><span id="flightMode">ACRO</span><span id="clock">00:00.0</span></div></div></section>
   <div class="crosshair"><i></i><b></b></div><div class="rec"><span>● REC</span><small id="gateLabel">NEXT GATE 01</small></div>
   <div class="touch left"><div class="stick" id="leftStick"><div class="nub"></div></div><label>THROTTLE / YAW</label></div><div class="touch right"><div class="stick" id="rightStick"><div class="nub"></div></div><label>PITCH / ROLL</label></div>
   <footer class="bottom"><span>WASD PITCH / ROLL · Q/E YAW · SHIFT/CTRL THROTTLE · SPACE SELF-LEVEL</span><span>WARZONE FPV · 0.2.0</span></footer>
-  <div id="overlay" class="overlay"><div class="panel"><div class="eyebrow">FLIGHT OPERATIONS / TRAINING</div><h1>WARZONE <i>FPV</i></h1><p class="intro">A first-person drone flight challenge. Fly the course, thread every gate and beat the clock.</p><div class="brief"><div><small>MISSION</small><b>CHECKPOINT RUN</b></div><div><small>COURSE</small><b>6 GATES · 1.2 KM</b></div><div><small>FLIGHT MODEL</small><b>4-ROTOR PHYSICS</b></div></div><div class="instructions"><b>CONTROLS</b><span>W / S · Pitch</span><span>A / D · Roll</span><span>Q / E · Yaw</span><span>Shift / Ctrl · Throttle</span><span>Space · Self-level</span><span>V · Camera</span></div><button class="primary" id="startBtn">START MISSION <span>→</span></button><small class="hint">TIP: Build speed smoothly. Sharp turns bleed momentum.</small></div></div>
+  <div id="overlay" class="overlay"><div class="panel"><div class="eyebrow">SINGLE PLAYER · FLIGHT MISSION 01</div><h1>WARZONE <i>FPV</i></h1><p class="intro">Pilot your drone through the valley. Fly through all six glowing checkpoints. Keep low, steer smoothly and reach the extraction zone.</p><div class="brief"><div><small>OBJECTIVE</small><b>FLY THROUGH 6 GATES</b></div><div><small>CONTROLS</small><b>LEFT + RIGHT STICK</b></div><div><small>MODE</small><b>ASSISTED FLIGHT</b></div></div><div class="instructions"><b>HOW TO FLY</b><span>LEFT STICK · Up / down = throttle</span><span>LEFT STICK · Left / right = turn</span><span>RIGHT STICK · Steer drone</span><span>CAMERA · FPV / chase view</span></div><button class="primary" id="startBtn">FLY NOW <span>→</span></button><small class="hint">Tip: Small movements make smoother turns. Follow the orange gate marker.</small></div></div>
   <div id="toast" class="toast">ARMED · CLEAR TO FLY</div><aside id="commandPanel" class="command-panel"><div class="command-head"><b>TACTICAL COMMAND</b><span id="battleStatus">SECTOR CONTESTED</span></div><p>Select a friendly unit, then issue an order.</p><div id="unitList" class="unit-list"></div><div class="command-orders"><button data-order="advance">ADVANCE</button><button data-order="defend">DEFEND</button><button data-order="patrol">PATROL</button><button data-order="capture">CAPTURE</button></div><div class="objectives"><b>OBJECTIVES</b><span id="objA">A · OUTPOST — NEUTRAL</span><span id="objB">B · DEPOT — HOSTILE</span><span id="objC">C · RIDGE — NEUTRAL</span></div><small>Switch to PILOT to take direct control of your FPV drone.</small></aside><div id="modeHint" class="mode-hint">COMMAND VIEW · SELECT A UNIT</div>\n
 </div>`;
 const el=(id:string)=>document.getElementById(id)!;
 const viewport=el('viewport');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8da6ad);scene.fog=new THREE.Fog(0x8da6ad,140,620);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb9c8);scene.fog=new THREE.FogExp2(0x9eb9c8,.00155);
 const camera=new THREE.PerspectiveCamera(86,innerWidth/innerHeight,.08,1100);
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;viewport.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd9efff,0x394b35,2.0));
-const sun=new THREE.DirectionalLight(0xffe3c3,2.4);sun.position.set(-90,150,50);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.MeshStandardMaterial({color:0x526a4b,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-1;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(1200,120,0x718765,0x607653);grid.position.y=-.97;scene.add(grid);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;viewport.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd9efff,0x3b4936,2.5));
+const sun=new THREE.DirectionalLight(0xffe8c9,3.1);sun.position.set(-90,150,50);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const terrainGeo=new THREE.PlaneGeometry(1200,1200,180,180);terrainGeo.rotateX(-Math.PI/2);
+const pos=terrainGeo.attributes.position as THREE.BufferAttribute;const colors:number[]=[];
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const ridge=Math.sin(x*.009)*Math.cos(z*.008)*5+Math.sin((x+z)*.018)*1.8;const valley=Math.exp(-Math.pow(x/95,2))*Math.exp(-Math.pow((z+250)/430,2));const y=ridge-valley*4;pos.setY(i,y);const shade=THREE.MathUtils.clamp(.78+y*.018+Math.sin(x*.04+z*.02)*.035,.55,1.05);colors.push(.22*shade,.34*shade,.19*shade);}
+terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeo.computeVertexNormals();
+const ground=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));ground.position.y=-1;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(1200,80,0x82977d,0x82977d);grid.position.y=-.5;grid.material.opacity=.08;grid.material.transparent=true;scene.add(grid);
+const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(18,24,16),new THREE.MeshBasicMaterial({color:0xffe2b0}));sunDisc.position.set(-220,170,-520);scene.add(sunDisc);
+
 const staticBoxes:CANNON.Body[]=[];
 function addBox(w:number,h:number,d:number,color:number,x:number,y:number,z:number,collide=true){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.88}));mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);if(collide){const b=new CANNON.Body({mass:0,shape:new CANNON.Box(new CANNON.Vec3(w/2,h/2,d/2))});b.position.set(x,y,z);staticBoxes.push(b);}return mesh;}
 let seed=4182;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
-for(let i=0;i<34;i++){const x=(rand()-.5)*540,z=(rand()-.5)*540;if(Math.abs(x)<45&&z<15&&z>-250)continue;const h=12+rand()*48;const hill=new THREE.Mesh(new THREE.ConeGeometry(14+rand()*28,h,6),new THREE.MeshStandardMaterial({color:i%2?0x647a5b:0x7b896b,flatShading:true}));hill.position.set(x,h/2-1,z);scene.add(hill);}
+for(let i=0;i<48;i++){const x=(rand()-.5)*820,z=-80-rand()*720;if(Math.abs(x)<105)continue;const h=35+rand()*95,r=35+rand()*65;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshStandardMaterial({color:i%2?0x607c68:0x718b75,roughness:1}));hill.scale.set(r,h,r*1.25);hill.position.set(x,h*.48-1,z);scene.add(hill);}
 for(let i=0;i<190;i++){const x=(rand()-.5)*450,z=(rand()-.5)*480;if(Math.abs(x)<28&&z<25&&z>-300)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.38,3,5),new THREE.MeshStandardMaterial({color:0x493b2c}));trunk.position.set(x,.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(2+rand()*2.2,6+rand()*5,6),new THREE.MeshStandardMaterial({color:0x263e2e,flatShading:true}));crown.position.set(x,4,z);scene.add(crown);}
 addBox(24,8,17,0x747b7c,-42,3,-22);addBox(24,8,17,0x747b7c,42,3,-22);
 const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=false;
@@ -96,7 +102,7 @@ function setView(mode:ViewMode){
  el('modeHint').textContent=mode==='command'?'COMMAND VIEW · ISSUE ORDERS':'PILOT VIEW · FPV FLIGHT CONTROL';
  if(mode==='command'){camMode=1;el('cameraBtn').textContent='CHASE CAM';}
 }
-el('modeBtn').addEventListener('click',()=>setView(viewMode==='pilot'?'command':'pilot'));
+el('modeBtn')?.addEventListener('click',()=>setView(viewMode==='pilot'?'command':'pilot'));
 document.querySelectorAll<HTMLButtonElement>('[data-order]').forEach(b=>b.addEventListener('click',()=>{
  if(!selectedSquad){toast('SELECT A FRIENDLY UNIT FIRST');return;}
  const order=b.dataset.order as Order;selectedSquad.order=order;
@@ -140,7 +146,7 @@ const roll=THREE.MathUtils.clamp((keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+r
 const yaw=THREE.MathUtils.clamp((keys.has('KeyE')?1:0)-(keys.has('KeyQ')?1:0)+leftStick.x,-1,1);
 const up=(keys.has('ShiftLeft')||keys.has('ShiftRight')?1:0)-(keys.has('ControlLeft')||keys.has('ControlRight')?1:0)-leftStick.y;
 throttle=THREE.MathUtils.clamp(throttle+up*dt*.62,0,1);
-const av=physics.angularVelocity,stabilise=keys.has('Space');
+const av=physics.angularVelocity,stabilise=true;
 const target=new CANNON.Vec3(pitch*(stabilise?1.7:4.4),yaw*(stabilise?1.4:3.5),-roll*(stabilise?1.7:4.4));
 if(stabilise){const upAxis=physics.quaternion.vmult(new CANNON.Vec3(0,1,0));target.x+=upAxis.z*2.0;target.z-=upAxis.x*2.0;}
 const err=target.vsub(av),base=throttle*maxThrust;
