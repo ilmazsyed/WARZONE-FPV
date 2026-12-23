@@ -130,7 +130,7 @@ objectives.forEach(o=>{
 });
 
 
-if(Math.floor(performance.now()/1000)!==Math.floor((performance.now()-dt*1000)/1000))refreshCommandUI();
+if(Math.floor(performance.now()/1000)!==Math.floor((performance.now()-dt*1000)/1000)){refreshCommandUI();const friendly=objectives.filter(o=>o.owner==='FRIENDLY').length;const hostile=objectives.filter(o=>o.owner==='HOSTILE').length;if(friendly===3&&state==='running'){state='won';showOverlay('SECTOR SECURED','Your squads control all three objectives.','PLAY AGAIN');}else if(hostile===3&&state==='running'){state='crashed';showOverlay('SECTOR LOST','Hostile forces secured every objective.','REDEPLOY');}}
 }
 let last=performance.now();
 function animate(now:number){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;updateBattle(dt);
@@ -158,7 +158,7 @@ if(state==='running'&&physics.position.y<.35&&physics.velocity.length()<4){physi
 
 drone.position.set(physics.position.x,physics.position.y,physics.position.z);drone.quaternion.set(physics.quaternion.x,physics.quaternion.y,physics.quaternion.z,physics.quaternion.w);
 props.forEach((p,i)=>p.rotation.y+=dt*(i%2?-90:90));
-if(viewMode==='command'){camera.position.set(0,260,-245);camera.lookAt(0,0,-245);}else if(!commandMode){if(camMode===0){const offset=new THREE.Vector3(0,.1,-.24).applyQuaternion(drone.quaternion);camera.position.copy(drone.position).add(offset);camera.quaternion.copy(drone.quaternion);}else{const offset=new THREE.Vector3(0,4.8,10).applyQuaternion(drone.quaternion);camera.position.copy(drone.position).add(offset);camera.lookAt(drone.position);}}
+if(viewMode==='command'){camera.position.set(0,260,-245);camera.lookAt(0,0,-245);}else {if(camMode===0){const offset=new THREE.Vector3(0,.1,-.24).applyQuaternion(drone.quaternion);camera.position.copy(drone.position).add(offset);camera.quaternion.copy(drone.quaternion);}else{const offset=new THREE.Vector3(0,4.8,10).applyQuaternion(drone.quaternion);camera.position.copy(drone.position).add(offset);camera.lookAt(drone.position);}}
 el('alt').textContent=Math.max(0,physics.position.y).toFixed(0).padStart(3,'0');el('speed').textContent=(physics.velocity.length()*3.6).toFixed(0).padStart(3,'0');el('battery').textContent=battery.toFixed(0);el('progress').textContent=checkpoint+' / 6 CHECKPOINTS';el('power').style.width=(throttle*100)+'%';el('clock').textContent=formatTime(elapsed);el('gateLabel').textContent=checkpoint<6?'NEXT GATE '+String(checkpoint+1).padStart(2,'0'):'COURSE COMPLETE';el('flightMode').textContent=viewMode==='command'?'COMMAND':keys.has('Space')?'SELF-LEVEL':'ACRO';
 renderer.render(scene,camera);}
 function crash(reason:string){if(state!=='running')return;crashReason=reason;state='crashed';showOverlay('FLIGHT TERMINATED',reason+' · Your aircraft is down.','RESTART MISSION');}
