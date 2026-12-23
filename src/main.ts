@@ -50,7 +50,7 @@ const physics=new CANNON.Body({mass:1.15,linearDamping:.025,angularDamping:.045,
 const maxThrust=7.2,motorTau=.075,motors=[0,0,0,0],spin=[1,-1,-1,1];let throttle=.58,battery=100,camMode=0,state:GameState='menu',elapsed=0,checkpoint=0,crashReason='IMPACT';
 const gatePositions=Array.from({length:6},(_,i)=>new THREE.Vector3([0,18,-15,-22,12,0][i],5,[-62,-145,-230,-315,-400,-485][i]));
 const gates:THREE.Group[]=[];
-gatePositions.forEach((pos,i)=>{const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:i===0?0xff8b36:0xe5eceb,emissive:i===0?0x3b1000:0x000000,metalness:.25,roughness:.5});const left=new THREE.Mesh(new THREE.BoxGeometry(.55,9,.55),mat);left.position.x=-4.5;const right=left.clone();right.position.x=4.5;const top=new THREE.Mesh(new THREE.BoxGeometry(9.5,.55,.55),mat);top.position.y=4.5;const bottom=top.clone();bottom.position.y=-4.5;g.add(left,right,top,bottom);g.position.copy(pos);scene.add(g);gates.push(g);});
+gatePositions.forEach((pos,i)=>{const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:0xff8b36,emissive:0x3b1000,metalness:.25,roughness:.5});const left=new THREE.Mesh(new THREE.BoxGeometry(.55,9,.55),mat);left.position.x=-4.5;const right=left.clone();right.position.x=4.5;const top=new THREE.Mesh(new THREE.BoxGeometry(9.5,.55,.55),mat);top.position.y=4.5;const bottom=top.clone();bottom.position.y=-4.5;g.add(left,right,top,bottom);g.position.copy(pos);scene.add(g);gates.push(g);});
 gatePositions.forEach(pos=>{const bars=[{x:-4.5,y:0,w:.55,h:9,d:.55},{x:4.5,y:0,w:.55,h:9,d:.55},{x:0,y:4.5,w:9.5,h:.55,d:.55},{x:0,y:-4.5,w:9.5,h:.55,d:.55}];for(const bar of bars){const b=new CANNON.Body({mass:0,shape:new CANNON.Box(new CANNON.Vec3(bar.w/2,bar.h/2,bar.d/2))});b.position.set(pos.x+bar.x,pos.y+bar.y,pos.z);world.addBody(b);staticBoxes.push(b);}});
 physics.addEventListener('collide',(event:{body:CANNON.Body})=>{if(state==='running'&&staticBoxes.includes(event.body)&&physics.velocity.length()>2.2)crash('GATE / STRUCTURE COLLISION');});
 const keys=new Set<string>();addEventListener('keydown',e=>{keys.add(e.code);if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.code==='KeyV')toggleCamera();if(e.code==='Escape')togglePause();});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
@@ -145,19 +145,24 @@ const pitch=THREE.MathUtils.clamp((keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-
 const roll=THREE.MathUtils.clamp((keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+rightStick.x,-1,1);
 const yaw=THREE.MathUtils.clamp((keys.has('KeyE')?1:0)-(keys.has('KeyQ')?1:0)+leftStick.x,-1,1);
 const up=(keys.has('ShiftLeft')||keys.has('ShiftRight')?1:0)-(keys.has('ControlLeft')||keys.has('ControlRight')?1:0)-leftStick.y;
-throttle=THREE.MathUtils.clamp(throttle+up*dt*.62,0,1);
-const av=physics.angularVelocity,stabilise=true;
-const target=new CANNON.Vec3(pitch*(stabilise?1.7:4.4),yaw*(stabilise?1.4:3.5),-roll*(stabilise?1.7:4.4));
-if(stabilise){const upAxis=physics.quaternion.vmult(new CANNON.Vec3(0,1,0));target.x+=upAxis.z*2.0;target.z-=upAxis.x*2.0;}
-const err=target.vsub(av),base=throttle*maxThrust;
-const mix=[base+err.x*1.25-err.y*.25-err.z*1.25,base+err.x*1.25+err.y*.25+err.z*1.25,base-err.x*1.25-err.y*.25+err.z*1.25,base-err.x*1.25+err.y*.25-err.z*1.25];
-for(let i=0;i<4;i++){const targetMotor=THREE.MathUtils.clamp(mix[i],0,maxThrust*1.25);motors[i]+=(targetMotor-motors[i])*Math.min(1,dt/motorTau);physics.applyLocalForce(new CANNON.Vec3(0,motors[i],0),rotorLocal[i]);physics.torque.y+=spin[i]*motors[i]*.009;}
-world.step(1/120,dt,8);
-battery=Math.max(0,battery-dt*(.02+throttle*.055));if(battery===0&&physics.position.y<1.5)crash('BATTERY DEPLETED');
-if(physics.position.y<.35&&physics.velocity.length()>4)crash('GROUND IMPACT');
-if(physics.position.y>180||Math.abs(physics.position.x)>540||Math.abs(physics.position.z)>560)crash('OUT OF FLIGHT ZONE');
-if(checkpoint<gatePositions.length){const gp=gatePositions[checkpoint];const pos=new THREE.Vector3(physics.position.x,physics.position.y,physics.position.z);if(pos.distanceTo(gp)<5.3){checkpoint++;gates[checkpoint-1].children.forEach(c=>{(c as THREE.Mesh).material=new THREE.MeshStandardMaterial({color:0x5bdf9a,emissive:0x123d25});});toast(checkpoint===6?'COURSE COMPLETE':'CHECKPOINT '+checkpoint+' CLEARED');if(checkpoint===6){state='won';showOverlay('COURSE COMPLETE','All six gates cleared. Your flight is logged.','FLY AGAIN');}}}
-if(state==='running'&&physics.position.y<.35&&physics.velocity.length()<4){physics.position.y=.35;physics.velocity.y=Math.max(0,physics.velocity.y);}
+throttle=THREE.MathUtils.clamp(throttle+up*dt*.8,.2,.9);
+// Stable arcade handling: automatic lift, smooth banking, predictable forward motion.
+const euler=new CANNON.Vec3();physics.quaternion.toEuler(euler);
+const yawRate=yaw*1.25;
+euler.y+=yawRate*dt;
+euler.x+=(pitch*.22-euler.x)*Math.min(1,dt*3.5);
+euler.z+=(-roll*.28-euler.z)*Math.min(1,dt*3.5);
+physics.quaternion.setFromEuler(euler.x,euler.y,euler.z,'YXZ');
+const forward=physics.quaternion.vmult(new CANNON.Vec3(0,0,-1));
+const speed=8+throttle*16;
+physics.velocity.set(forward.x*speed,THREE.MathUtils.clamp((throttle-.52)*9,-3.5,3.5),forward.z*speed);
+physics.position.x+=physics.velocity.x*dt;
+physics.position.y=THREE.MathUtils.clamp(physics.position.y+physics.velocity.y*dt,2.5,90);
+physics.position.z+=physics.velocity.z*dt;
+battery=Math.max(0,battery-dt*.01);
+if(Math.abs(physics.position.x)>540||Math.abs(physics.position.z)>560)crash('FLIGHT AREA EXIT');
+if(checkpoint<gatePositions.length){const gp=gatePositions[checkpoint];const p=new THREE.Vector3(physics.position.x,physics.position.y,physics.position.z);if(p.distanceTo(gp)<11){checkpoint++;gates[checkpoint-1].children.forEach(c=>{(c as THREE.Mesh).material=new THREE.MeshStandardMaterial({color:0x5bdf9a,emissive:0x123d25});});toast(checkpoint===6?'COURSE COMPLETE':'CHECKPOINT '+checkpoint+' CLEARED');if(checkpoint===6){state='won';showOverlay('COURSE COMPLETE','All six gates cleared. Your flight is logged.','FLY AGAIN');}}}
+
 }
 }
 
