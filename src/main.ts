@@ -7,7 +7,7 @@ app.innerHTML = `
 <div id="game">
   <div class="topbar"><div class="brand"><span class="mark">W</span><div><b>WARZONE <i>FPV</i></b><small>FLIGHT OPERATIONS // TRAINING SECTOR 01</small></div></div><div class="topright"><span class="live"><em></em> SIM LIVE</span><button id="cam">FPV / CHASE</button><button id="reset">RESET</button></div></div>
   <div id="viewport"></div>
-  <div class="hud"><div class="readouts"><div><small>ALTITUDE</small><b id="alt">000</b><span> M</span></div><div><small>GROUND SPEED</small><b id="speed">000</b><span> KM/H</span></div><div><small>BATTERY</small><b>100</b><span>%</span></div></div><div class="mission"><small>FLIGHT MODE</small><b id="mode">MANUAL / RATE</b><div class="bar"><i id="power"></i></div><small>THROTTLE</small></div></div>
+  <div class="hud"><div class="readouts"><div><small>ALTITUDE</small><b id="alt">000</b><span> M</span></div><div><small>GROUND SPEED</small><b id="speed">000</b><span> KM/H</span></div><div><small>BATTERY</small><b id="battery">100</b><span>%</span></div></div><div class="mission"><small>FLIGHT MODE</small><b id="mode">MANUAL / RATE</b><div class="bar"><i id="power"></i></div><small>THROTTLE</small><div class="objective"><span>CHECKPOINTS</span><b id="checkpoints">0 / 5</b></div></div></div>
   <div class="crosshair"><span></span><i></i></div>
   <div class="reticle"><span>REC</span><b>●</b></div>
   <div class="touch left"><div class="stick" id="leftStick"><div class="nub"></div></div><label>THROTTLE / YAW</label></div>
@@ -39,38 +39,49 @@ const body=new THREE.Mesh(new THREE.BoxGeometry(1.4,.38,1.8),carbon); body.castS
 const nose=new THREE.Mesh(new THREE.ConeGeometry(.48,.8,4),accent); nose.rotation.x=Math.PI/2; nose.position.z=-1.05; drone.add(nose);
 const rotors:THREE.Group[]=[];
 for(const [x,z] of [[-1.5,-1.2],[1.5,-1.2],[-1.5,1.2],[1.5,1.2]]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.16,.14,2.2),carbon);arm.position.set(x*.48,0,z*.45);arm.rotation.y=Math.atan2(x,z);drone.add(arm);const r=new THREE.Group();r.position.set(x,0,z);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.22,12),accent);hub.rotation.x=Math.PI/2;r.add(hub);const blade=new THREE.Mesh(new THREE.BoxGeometry(2.5,.045,.16),carbon);blade.position.y=.15;r.add(blade);drone.add(r);rotors.push(r);}
-const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=false;
-const shape=new CANNON.Box(new CANNON.Vec3(.72,.2,.9));
-const bodyPhysics=new CANNON.Body({mass:1.15,shape,linearDamping:.08,angularDamping:.16,allowSleep:false});bodyPhysics.position.set(0,5,8);bodyPhysics.fixedRotation=false;bodyPhysics.updateMassProperties();world.addBody(bodyPhysics);
+const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=false;world.solver.iterations=12;
+const bodyPhysics=new CANNON.Body({mass:1.15,linearDamping:.035,angularDamping:.055,allowSleep:false});
+bodyPhysics.addShape(new CANNON.Box(new CANNON.Vec3(.72,.2,.9)));bodyPhysics.position.set(0,5,8);bodyPhysics.fixedRotation=false;bodyPhysics.updateMassProperties();world.addBody(bodyPhysics);
+// Static collision geometry mirrors the visible hangars and keeps the training range physically solid.
+const groundBody=new CANNON.Body({mass:0,shape:new CANNON.Plane()});groundBody.quaternion.setFromEuler(-Math.PI/2,0,0);groundBody.position.y=-1;world.addBody(groundBody);
+for(const [x,z] of [[-34,-28],[34,-28]]){const wall=new CANNON.Body({mass:0,shape:new CANNON.Box(new CANNON.Vec3(11,3.5,7.5))});wall.position.set(x,2.5,z);world.addBody(wall);}
+const rotorPositions=[new CANNON.Vec3(-1.5,0,-1.2),new CANNON.Vec3(1.5,0,-1.2),new CANNON.Vec3(-1.5,0,1.2),new CANNON.Vec3(1.5,0,1.2)];
+const motor=[0,0,0,0]; const motorSpin=[1,-1,-1,1]; const maxRotorThrust=7.4; const motorTau=.075;
 const keys=new Set<string>();addEventListener('keydown',e=>{keys.add(e.code);if(e.code==='Space')e.preventDefault();});addEventListener('keyup',e=>keys.delete(e.code));
-let throttle=.58,camMode=0;
+let throttle=.58,camMode=0,battery=100,checkpoint=0,crashed=false; const gatePoints=Array.from({length:5},(_,i)=>new THREE.Vector3((i-2)*23,5,-85-i*38));
 const left={x:0,y:0},right={x:0,y:0};
 function bindStick(id:string,out:{x:number,y:number}){const el=document.getElementById(id)!;const nub=el.querySelector<HTMLElement>('.nub')!;let active=false;const move=(e:PointerEvent)=>{const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),lim=r.width*.34;out.x=Math.max(-1,Math.min(1,dx/lim));out.y=Math.max(-1,Math.min(1,dy/lim));nub.style.transform=`translate(${out.x*lim}px,${out.y*lim}px)`;};el.addEventListener('pointerdown',e=>{active=true;el.setPointerCapture(e.pointerId);move(e);});el.addEventListener('pointermove',e=>{if(active)move(e);});const end=()=>{active=false;out.x=out.y=0;nub.style.transform='translate(0,0)';};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
 bindStick('leftStick',left);bindStick('rightStick',right);
 document.getElementById('cam')!.onclick=()=>{camMode=(camMode+1)%2;document.getElementById('cam')!.textContent=camMode?'CHASE / FPV':'FPV / CHASE';};
-document.getElementById('reset')!.onclick=()=>{bodyPhysics.position.set(0,5,8);bodyPhysics.velocity.set(0,0,0);bodyPhysics.angularVelocity.set(0,0,0);bodyPhysics.quaternion.set(0,0,0,1);throttle=.58;};
+document.getElementById('reset')!.onclick=()=>{bodyPhysics.position.set(0,5,8);bodyPhysics.velocity.set(0,0,0);bodyPhysics.angularVelocity.set(0,0,0);bodyPhysics.quaternion.set(0,0,0,1);throttle=.58;battery=100;checkpoint=0;crashed=false;motor.fill(0);el('toast').textContent='ARMED — CLEAR TO FLY';};
 const el=(id:string)=>document.getElementById(id)!;
 let last=performance.now();
 function animate(now:number){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.033);last=now;
-const pitch=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-right.y;
-const roll=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+right.x;
-const yaw=(keys.has('KeyE')?1:0)-(keys.has('KeyQ')?1:0)+left.x;
+const pitch=THREE.MathUtils.clamp((keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-right.y,-1,1);
+const roll=THREE.MathUtils.clamp((keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+right.x,-1,1);
+const yaw=THREE.MathUtils.clamp((keys.has('KeyE')?1:0)-(keys.has('KeyQ')?1:0)+left.x,-1,1);
 const up=(keys.has('ShiftLeft')||keys.has('ShiftRight')?1:0)-(keys.has('ControlLeft')||keys.has('ControlRight')?1:0)-left.y;
 throttle=THREE.MathUtils.clamp(throttle+up*dt*.55,0,1);
-const q=bodyPhysics.quaternion, v=bodyPhysics.velocity;
-const localUp=q.vmult(new CANNON.Vec3(0,1,0));
-const thrust=throttle*22.5;
-bodyPhysics.applyForce(localUp.scale(thrust),bodyPhysics.position);
-const av=bodyPhysics.angularVelocity;
-bodyPhysics.torque.set((pitch*.42-av.x*1.9)*5,(yaw-av.y*1.4)*2.2,(-roll*.42-av.z*1.9)*5);
-if(keys.has('Space')){bodyPhysics.torque.set(-av.x*5,-av.y*3,-av.z*5);el('mode').textContent='ANGLE / STABILISE';}else el('mode').textContent='MANUAL / RATE';
-world.step(1/60,dt,4);
-if(bodyPhysics.position.y<.25){bodyPhysics.position.y=.25;if(v.y<0)v.y=0;bodyPhysics.angularVelocity.scale(.92,bodyPhysics.angularVelocity);}
+const v=bodyPhysics.velocity,av=bodyPhysics.angularVelocity;
+const stabilise=keys.has('Space');
+const targetRate=new CANNON.Vec3(pitch*(stabilise?1.8:4.8),yaw*(stabilise?1.5:3.8),-roll*(stabilise?1.8:4.8));
+if(stabilise){const upAxis=bodyPhysics.quaternion.vmult(new CANNON.Vec3(0,1,0));targetRate.x+=upAxis.z*2.4;targetRate.z-=upAxis.x*2.4;}
+const rateError=targetRate.vsub(av);
+const base=throttle*maxRotorThrust;
+const mix=[base+rateError.x*1.35-rateError.y*.32-rateError.z*1.35,base+rateError.x*1.35+rateError.y*.32+rateError.z*1.35,base-rateError.x*1.35-rateError.y*.32+rateError.z*1.35,base-rateError.x*1.35+rateError.y*.32-rateError.z*1.35];
+for(let i=0;i<4;i++){const target=THREE.MathUtils.clamp(mix[i],0,maxRotorThrust*1.25);motor[i]+=(target-motor[i])*Math.min(1,dt/motorTau);const force=new CANNON.Vec3(0,motor[i],0);bodyPhysics.applyLocalForce(force,rotorPositions[i]);bodyPhysics.torque.y+=motorSpin[i]*motor[i]*.012;}
+el('mode').textContent=stabilise?'ANGLE / SELF LEVEL':'ACRO / RATE';
+world.step(1/120,dt,8);
+if(bodyPhysics.position.y<.22){bodyPhysics.position.y=.22;if(v.y<0)v.y=0;bodyPhysics.angularVelocity.scale(.78,bodyPhysics.angularVelocity);}
+battery=Math.max(0,battery-dt*(.018+throttle*.045));if(battery===0){throttle=Math.min(throttle,.35);}
+if(!crashed&&bodyPhysics.position.y<.55&&v.length()>5){crashed=true;el('toast').textContent='IMPACT — RESET TO REARM';}
+if(checkpoint<gatePoints.length){const gp=gatePoints[checkpoint];if(new THREE.Vector3(bodyPhysics.position.x,bodyPhysics.position.y,bodyPhysics.position.z).distanceTo(gp)<5.5){checkpoint++;el('toast').textContent=checkpoint===5?'COURSE COMPLETE — EXCELLENT FLIGHT':'CHECKPOINT '+checkpoint+' CLEARED';}}
+
 drone.position.set(bodyPhysics.position.x,bodyPhysics.position.y,bodyPhysics.position.z);drone.quaternion.set(bodyPhysics.quaternion.x,bodyPhysics.quaternion.y,bodyPhysics.quaternion.z,bodyPhysics.quaternion.w);
 rotors.forEach((r,i)=>r.rotation.y+=dt*(i%2? -75:75));
 if(camMode===0){const offset=new THREE.Vector3(0,.13,-.25).applyQuaternion(drone.quaternion);camera.position.copy(drone.position).add(offset);camera.quaternion.copy(drone.quaternion);camera.rotateY(Math.PI);}
 else{const offset=new THREE.Vector3(0,4.2,10).applyQuaternion(drone.quaternion);camera.position.copy(drone.position).add(offset);camera.lookAt(drone.position);}
-el('alt').textContent=Math.max(0,bodyPhysics.position.y).toFixed(0).padStart(3,'0');el('speed').textContent=(v.length()*3.6).toFixed(0).padStart(3,'0');el('power').style.width=(throttle*100)+'%';
+el('alt').textContent=Math.max(0,bodyPhysics.position.y).toFixed(0).padStart(3,'0');el('speed').textContent=(v.length()*3.6).toFixed(0).padStart(3,'0');el('power').style.width=(throttle*100)+'%';el('battery').textContent=battery.toFixed(0);el('checkpoints').textContent=checkpoint+' / 5';
 renderer.render(scene,camera);}
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));});
