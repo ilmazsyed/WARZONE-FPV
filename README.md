@@ -1,17 +1,43 @@
 # WARZONE FPV
-Mobile-first browser 3D FPV drone flight game prototype. Three.js rendering + cannon-es rigid-body simulation. Original game code; public repositories were inspected for architecture only where licensing was unavailable.
 
-## Run
-`npm install`
-`npm run dev`
+A mobile-first browser 3D FPV drone flight game built with Three.js, TypeScript and cannon-es.
+
+## Play locally
+```bash
+npm install
+npm run dev
+```
+Open the local Vite URL. For a production build use `npm run build` and `npm run preview`.
+
+## Mission
+- Launch from the training range.
+- Fly through six sequential checkpoints.
+- Avoid the gate frames and terrain / structures.
+- Manage throttle and battery while racing the clock.
+- Clear all six gates to complete the course.
 
 ## Controls
-Desktop: WASD pitch/roll, Q/E yaw, Shift/Ctrl throttle, Space stabilise, V camera.
-Touch: left virtual stick throttle/yaw; right virtual stick pitch/roll. Touch controls are shown on narrow screens.
+| Action | Keyboard | Mobile |
+|---|---|---|
+| Pitch | W / S | Right stick vertical |
+| Roll | A / D | Right stick horizontal |
+| Yaw | Q / E | Left stick horizontal |
+| Throttle | Shift / Ctrl | Left stick vertical |
+| Self-level | Hold Space | — |
+| Camera | V or camera button | Camera button |
+| Pause | Esc or pause button | Pause button |
 
-## Architecture / provenance
-- Rendering and scene are original WARZONE FPV code using Three.js.
-- Physics is an original implementation using cannon-es as a dependency; no source copied from the inspected quadcopter repository.
-- MSubham06/Drone_Simulator and sachasayan/fsim are MIT licensed; their licence texts were reviewed. No source/assets from those repositories are bundled in this initial build.
-- CommunityPokeOrg/autonomous-quadcopter-flight-simulator had no LICENSE file in its default-branch tree; its source is not reused. Its model/control architecture was used only as a design reference.
-- Third-party dependency licences remain governed by their respective packages.
+## Current game systems
+- Three.js 3D training environment with procedural terrain, vegetation, hangars and six gates.
+- Four-rotor thrust mixer with motor response lag and angular-rate control.
+- Acro and self-level flight modes.
+- FPV and chase camera.
+- Mobile virtual sticks and responsive HUD.
+- Mission menu, pause, restart, checkpoint progress, race timer and battery drain.
+- Static physics colliders for ground, hangars and gate frames; collision-triggered mission failure.
+
+## Build verification
+A GitHub Actions workflow is included to run `npm install` and `npm run build` on pushes and pull requests. The first workflow run must pass before this version can be called build-verified.
+
+## Provenance
+All game source and scene content in this project are original. Public repositories were inspected for architecture only. No source or assets were copied from repositories whose licence status was not confirmed. Third-party dependency licences are governed by their respective packages.
