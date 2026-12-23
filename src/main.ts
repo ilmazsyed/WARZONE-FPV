@@ -110,6 +110,28 @@ document.querySelectorAll<HTMLButtonElement>('[data-order]').forEach(b=>b.addEve
 }));
 refreshCommandUI();
 
+function updateBattle(dt:number){if(state!=='running')return;for(const u of squads){
+ if(u.team==='hostile'){
+  const target=objectives.filter(o=>o.owner!=='HOSTILE').sort((a,b)=>u.pos.distanceTo(new THREE.Vector3(a.x,0,a.z))-u.pos.distanceTo(new THREE.Vector3(b.x,0,b.z)))[0];
+  if(target)u.target.set(target.x,0,target.z);
+ }
+ if(u.order==='patrol'&&u.pos.distanceTo(u.target)<5)u.target.set(u.pos.x+(u.phase%2?28:-28),0,u.pos.z-35);
+ const delta=u.target.clone().sub(u.pos);delta.y=0;
+ if(delta.length()>1.5){delta.normalize();u.pos.addScaledVector(delta,u.speed*dt);u.mesh.rotation.y=Math.atan2(delta.x,delta.z);}
+ u.mesh.position.set(u.pos.x,0,u.pos.z);
+}
+objectives.forEach(o=>{
+ const nearFriendly=squads.some(u=>u.team==='friendly'&&u.pos.distanceTo(new THREE.Vector3(o.x,0,o.z))<15);
+ const nearHostile=squads.some(u=>u.team==='hostile'&&u.pos.distanceTo(new THREE.Vector3(o.x,0,o.z))<15);
+ if(nearFriendly&&!nearHostile){o.progress=Math.min(100,o.progress+dt*8);if(o.progress>=100)o.owner='FRIENDLY';}
+ if(nearHostile&&!nearFriendly){o.progress=Math.max(-100,o.progress-dt*8);if(o.progress<=-100)o.owner='HOSTILE';} else if(nearFriendly&&!nearHostile&&o.owner==='HOSTILE'){o.progress=Math.max(-100,Math.min(100,o.progress+dt*8));if(o.progress>=0)o.owner='NEUTRAL';}
+ const color=o.owner==='FRIENDLY'?0x42baff:o.owner==='HOSTILE'?0xff5549:0xd7dfe2;
+ (o.mesh.children[0] as THREE.Mesh).material=new THREE.MeshBasicMaterial({color});
+});
+
+
+if(Math.floor(performance.now()/1000)!==Math.floor((performance.now()-dt*1000)/1000))refreshCommandUI();
+}
 let last=performance.now();
 function animate(now:number){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;updateBattle(dt);
 if(state==='running'){
@@ -133,25 +155,6 @@ if(checkpoint<gatePositions.length){const gp=gatePositions[checkpoint];const pos
 if(state==='running'&&physics.position.y<.35&&physics.velocity.length()<4){physics.position.y=.35;physics.velocity.y=Math.max(0,physics.velocity.y);}
 }
 
-for(const u of squads){
- if(u.team==='hostile'){
-  const target=objectives.filter(o=>o.owner!=='HOSTILE').sort((a,b)=>u.pos.distanceTo(new THREE.Vector3(a.x,0,a.z))-u.pos.distanceTo(new THREE.Vector3(b.x,0,b.z)))[0];
-  if(target)u.target.set(target.x,0,target.z);
- }
- if(u.order==='patrol'&&u.pos.distanceTo(u.target)<5)u.target.set(u.pos.x+(u.phase%2?28:-28),0,u.pos.z-35);
- const delta=u.target.clone().sub(u.pos);delta.y=0;
- if(delta.length()>1.5){delta.normalize();u.pos.addScaledVector(delta,u.speed*dt);u.mesh.rotation.y=Math.atan2(delta.x,delta.z);}
- u.mesh.position.set(u.pos.x,0,u.pos.z);
-}
-objectives.forEach(o=>{
- const nearFriendly=squads.some(u=>u.team==='friendly'&&u.pos.distanceTo(new THREE.Vector3(o.x,0,o.z))<15);
- const nearHostile=squads.some(u=>u.team==='hostile'&&u.pos.distanceTo(new THREE.Vector3(o.x,0,o.z))<15);
- if(nearFriendly&&!nearHostile){o.progress=Math.min(100,o.progress+dt*8);if(o.progress>=100)o.owner='FRIENDLY';}
- if(nearHostile&&!nearFriendly){o.progress=Math.max(0,o.progress-dt*5);if(o.progress===0&&o.owner==='FRIENDLY')o.owner='NEUTRAL';}
- const color=o.owner==='FRIENDLY'?0x42baff:o.owner==='HOSTILE'?0xff5549:0xd7dfe2;
- (o.mesh.children[0] as THREE.Mesh).material=new THREE.MeshBasicMaterial({color});
-});
-if(Math.floor(now/1000)!==Math.floor((now-dt*1000)/1000))refreshCommandUI();
 
 drone.position.set(physics.position.x,physics.position.y,physics.position.z);drone.quaternion.set(physics.quaternion.x,physics.quaternion.y,physics.quaternion.z,physics.quaternion.w);
 props.forEach((p,i)=>p.rotation.y+=dt*(i%2?-90:90));
