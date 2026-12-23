@@ -1,0 +1,19 @@
+{
+  "name": "WARZONE FPV",
+  "short_name": "WARZONE",
+  "description": "Mobile-first tactical 3D game operations",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080b10",
+  "theme_color": "#080b10",
+  "icons": [
+    {
+      "src": "/warzone-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
