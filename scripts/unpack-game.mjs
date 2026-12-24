@@ -7,7 +7,11 @@ const archive = resolve("WARZONE-FPV-UNDER-25MB.zip");
 const output = resolve("dist");
 if (!existsSync(archive)) throw new Error("Game archive missing.");
 mkdirSync(output, { recursive: true });
+// Preserve the maintained Frontline-only launcher; the legacy archive contains an older launcher.
+const launcherPath = resolve(output, "index.html");
+const launcherHtml = readFileSync(launcherPath, "utf8");
 execFileSync("unzip", ["-oq", archive, "-d", output], { stdio: "inherit" });
+writeFileSync(launcherPath, launcherHtml, "utf8");
 
 let changed = 0;
 function patchHtml(dir) {
@@ -21,7 +25,7 @@ function patchHtml(dir) {
       html = html.replaceAll("Tournez votre appareil", "Rotate your device");
       html = html.replaceAll("Le jeu se joue en mode paysage.", "The game is played in landscape mode.");
       // Apply requested faction roster in the archived Team Deathmatch build.
-      if (/team[-_ ]?deathmatch|teamdeathmatch/i.test(file)) {
+      if (/team[-_ ]?deathmatch|teamdeathmatch/i.test(file) || (html.includes("Volkov") && html.includes("Soldier"))) {
         const names = [
           ["Soldier", "Arjun"], ["Dubois", "Kabir"], ["Keller", "Vikram"],
           ["Marchetti", "Aditya"], ["Okafor", "Rohan"], ["Novak", "Dev"],
