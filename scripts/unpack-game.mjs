@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 
 const archive = resolve("WARZONE-FPV-UNDER-25MB.zip");
@@ -13,6 +13,116 @@ const launcherHtml = readFileSync(launcherPath, "utf8");
 execFileSync("unzip", ["-oq", archive, "-d", output], { stdio: "inherit" });
 writeFileSync(launcherPath, launcherHtml, "utf8");
 
+// --- Calibrex release branding (WARZONE by Calibrex) -------------------------
+// The game ships as an upstream single-file build; we re-skin it to the Calibrex
+// brand at build time so the archive itself stays pristine. Brand assets are
+// shipped from public/brand/ (Vite copies them to dist/brand/).
+const brandDir = resolve(output, "brand");
+
+// Root favicon fallback → WARZONE app icon.
+const warzoneIco = join(brandDir, "warzone-favicon.ico");
+if (existsSync(warzoneIco)) copyFileSync(warzoneIco, resolve(output, "favicon.ico"));
+
+// PWA manifest → WARZONE by Calibrex, pointing at the shipped brand icons.
+const manifestPath = resolve(output, "manifest.webmanifest");
+if (existsSync(manifestPath)) {
+  const manifest = {
+    id: "/",
+    name: "WARZONE by Calibrex",
+    short_name: "WARZONE",
+    description: "WARZONE by Calibrex — browser-playable 3D combat game.",
+    start_url: "/warzone-fpv.html",
+    scope: "/",
+    display: "fullscreen",
+    display_override: ["fullscreen", "standalone"],
+    orientation: "landscape",
+    categories: ["games"],
+    background_color: "#0a0708",
+    theme_color: "#0a0708",
+    prefer_related_applications: false,
+    icons: [
+      { src: "/brand/warzone-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/brand/warzone-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/brand/warzone-icon-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: "/brand/warzone-icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+    ]
+  };
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf8");
+}
+
+// Head / SEO strings that only exist on the game page.
+function brandGamePage(html) {
+  const frDescription =
+    "FPS gratuit dans le navigateur, sur téléphone comme sur ordinateur : en solo contre des bots ou en ligne entre amis, sans rien télécharger.";
+  const enDescription =
+    "WARZONE by Calibrex — a browser-playable 3D shooter. Take on the Frontline Operations campaign and solo matches against bots. No account, no download.";
+
+  const headReplacements = [
+    ['<html lang="fr">', '<html lang="en">'],
+    ['<title>WARZONE FPV, FPS gratuit dans le navigateur</title>',
+     '<title>WARZONE by Calibrex — Free Browser FPS</title>'],
+    ['<meta name="application-name" content="WARZONE FPV">',
+     '<meta name="application-name" content="WARZONE by Calibrex">'],
+    ['<meta property="og:site_name" content="WARZONE FPV">',
+     '<meta property="og:site_name" content="Calibrex Game Studios">'],
+    ['<meta property="og:title" content="WARZONE FPV">',
+     '<meta property="og:title" content="WARZONE by Calibrex">'],
+    ['<meta property="og:image:alt" content="WARZONE FPV">',
+     '<meta property="og:image:alt" content="WARZONE by Calibrex">'],
+    ['<meta property="og:locale" content="fr_FR">',
+     '<meta property="og:locale" content="en_US">'],
+    ['<meta property="og:locale:alternate" content="en_US">', ''],
+    ['<meta property="og:image:width" content="1200">',
+     '<meta property="og:image:width" content="1600">'],
+    ['<meta property="og:image:height" content="630">',
+     '<meta property="og:image:height" content="900">'],
+  ];
+  for (const [from, to] of headReplacements) html = html.split(from).join(to);
+
+  // English copy everywhere the French marketing string appears (meta, og, JSON-LD).
+  html = html.split(frDescription).join(enDescription);
+
+  // Co-brand the structured-data name.
+  html = html.split('"name": "WARZONE FPV"').join('"name": "WARZONE by Calibrex"');
+  html = html.split('"Jeu de tir à la première personne"').join('"First-person shooter"');
+
+  // Brand theme colour (also updated in the manifest above).
+  html = html.split('content="#0E110D"').join('content="#0a0708"');
+
+  // Share image → WARZONE key art (same host as the existing canonical URL).
+  html = html
+    .split("https://www.warzone-fpv.onrender.com/icons/apercu.88ec48ac.jpg")
+    .join("https://www.warzone-fpv.onrender.com/brand/warzone-keyart.jpg");
+
+  // Drop the upstream owner's Google Search Console verification tag.
+  html = html.replace(/<meta name="google-site-verification"[^>]*>\s*/i, "");
+
+  // Replace every favicon link (incl. the inline data: icon) with WARZONE icons.
+  html = html.replace(/<link rel="icon"[^>]*>\s*/gi, "");
+  const headInject =
+    '<link rel="icon" href="/brand/warzone-favicon.ico" sizes="32x32">' +
+    '<link rel="icon" type="image/png" sizes="192x192" href="/brand/warzone-icon-192.png">' +
+    '<link rel="apple-touch-icon" href="/brand/warzone-apple-touch.png">' +
+    '<style id="calibrex-release-brand">.logo{background-image:url(\'/brand/warzone-logo.png\')!important;' +
+    'background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;' +
+    'aspect-ratio:1400 / 467!important}</style>';
+  html = html.replace("</head>", headInject + "</head>");
+
+  return html;
+}
+
+// Author/publisher credit → Calibrex (static footer, i18n map, changelog, source link).
+function brandCredit(html) {
+  html = html
+    .split("https://github.com/BenDBSS/WARZONE-Frontline-Source")
+    .join("https://github.com/ilmazsyed/WARZONE-FPV");
+  html = html.split("Vibe codé avec Claude Code par BenDBS").join("A Calibrex Game Studios production");
+  html = html.split("Vibe coded with Claude Code by BenDBS").join("A Calibrex Game Studios production");
+  html = html.split("vibe codé avec Claude Code par BenDBS").join("produced by Calibrex Game Studios");
+  html = html.split("vibe coded with Claude Code by BenDBS").join("produced by Calibrex Game Studios");
+  return html;
+}
+
 let changed = 0;
 function patchHtml(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -21,6 +131,7 @@ function patchHtml(dir) {
     else if (entry.isFile() && entry.name.endsWith(".html")) {
       let html = readFileSync(file, "utf8");
       const before = html;
+      const isGamePage = /(^|[\\/])warzone-fpv\.html$/i.test(file);
       html = html.replace(/const LANG_PREF=\(\(\)=>\{try\{const s=JSON\.parse\(localStorage\.getItem\('dc_settings'\)\|\|'null'\);if\(s&&\(s\.lang==='en'\|\|s\.lang==='fr'\)\)return s\.lang;\}catch\(e\)\{\}\s*return'auto';\}\)\(\);/g, "const LANG_PREF='en';");
       html = html.replaceAll("Tournez votre appareil", "Rotate your device");
       html = html.replaceAll("Le jeu se joue en mode paysage.", "The game is played in landscape mode.");
@@ -36,9 +147,15 @@ function patchHtml(dir) {
         html = html.replaceAll("BLUE&nbsp;vs&nbsp;RED", "ALPHA&nbsp;vs&nbsp;BRAVO");
         html = html.replaceAll("Blue Squad", "Alpha Squad").replaceAll("Red Squad", "Bravo Squad");
       }
-      // Strip publisher overlays from gameplay pages: never cover HUD or touch controls.
+      // Strip any legacy publisher overlays from gameplay pages: never cover HUD or touch controls.
       html = html.replace(/<div id="studioMark"[\s\S]*?<\/div>\s*/gi, "");
       html = html.replace(/<style id="calibrex-release-brand">[\s\S]*?<\/style>\s*/gi, "");
+
+      // Apply WARZONE-by-Calibrex release branding to the game page.
+      if (isGamePage) {
+        html = brandGamePage(html);
+        html = brandCredit(html);
+      }
 
       // Refresh CSP hashes after changing inline JavaScript; otherwise Safari blocks startup.
       const inlineHashes = [];
@@ -67,4 +184,4 @@ function patchHtml(dir) {
 }
 patchHtml(output);
 if (!existsSync(resolve(output, "warzone-fpv.html"))) throw new Error("Game entry point missing after extraction.");
-console.log("WARZONE FPV English patch applied to " + changed + " HTML file(s).");
+console.log("WARZONE by Calibrex release branding applied to " + changed + " HTML file(s).");
