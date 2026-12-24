@@ -13,13 +13,6 @@
   canvas{display:block}
   .hidden{display:none !important}
 
-  /* compact publisher mark, clear of gameplay controls */
-  #studioMark{position:fixed;right:14px;top:12px;z-index:45;display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(240,182,75,.7);border-radius:8px;background:rgba(10,13,18,.78);backdrop-filter:blur(8px);pointer-events:none}
-  #studioMark b{font:900 11px/1.1 ui-sans-serif,system-ui;letter-spacing:2px;color:#f3f5f7}
-  #studioMark small{display:block;margin-top:3px;font:700 7px/1 ui-sans-serif,system-ui;letter-spacing:1.2px;color:#e8bd68}
-  #studioMark .crest{width:22px;height:22px;display:grid;place-items:center;border:1px solid #d7a94e;color:#e8bd68;font-weight:900}
-  @media(max-width:600px){#studioMark{top:8px;right:8px;padding:5px 7px}#studioMark b{font-size:9px}#studioMark small{font-size:6px}}
-
   /* crosshair */
   #cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
   #cross::before,#cross::after{content:"";position:absolute;background:rgba(255,255,255,.9);box-shadow:0 0 2px #000}
@@ -104,7 +97,6 @@
 </head>
 <body>
 <div id="app"></div>
-<div id="studioMark" aria-hidden="true"><span class="crest">W</span><span><b>WARZONE</b><small>CALIBREX GAME STUDIOS</small></span></div>
 <div id="dmgflash"></div>
 <div id="cross" class="hidden"></div>
 
