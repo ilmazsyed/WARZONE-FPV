@@ -13,6 +13,13 @@
   canvas{display:block}
   .hidden{display:none !important}
 
+  /* compact publisher mark, clear of gameplay controls */
+  #studioMark{position:fixed;right:14px;top:12px;z-index:45;display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(240,182,75,.7);border-radius:8px;background:rgba(10,13,18,.78);backdrop-filter:blur(8px);pointer-events:none}
+  #studioMark b{font:900 11px/1.1 ui-sans-serif,system-ui;letter-spacing:2px;color:#f3f5f7}
+  #studioMark small{display:block;margin-top:3px;font:700 7px/1 ui-sans-serif,system-ui;letter-spacing:1.2px;color:#e8bd68}
+  #studioMark .crest{width:22px;height:22px;display:grid;place-items:center;border:1px solid #d7a94e;color:#e8bd68;font-weight:900}
+  @media(max-width:600px){#studioMark{top:8px;right:8px;padding:5px 7px}#studioMark b{font-size:9px}#studioMark small{font-size:6px}}
+
   /* crosshair */
   #cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
   #cross::before,#cross::after{content:"";position:absolute;background:rgba(255,255,255,.9);box-shadow:0 0 2px #000}
@@ -97,12 +104,13 @@
 </head>
 <body>
 <div id="app"></div>
+<div id="studioMark" aria-hidden="true"><span class="crest">W</span><span><b>WARZONE</b><small>CALIBREX GAME STUDIOS</small></span></div>
 <div id="dmgflash"></div>
 <div id="cross" class="hidden"></div>
 
 <div id="scorebar" class="hidden">
   <span class="team blue" id="blueScore">0</span>
-  <span class="vs">BLUE&nbsp;vs&nbsp;RED</span>
+  <span class="vs">ALPHA&nbsp;vs&nbsp;BRAVO</span>
   <span class="team red" id="redScore">0</span>
   <span class="timer" id="timer">5:00</span>
   <span class="target">first to <span id="targetN">25</span></span>
@@ -138,7 +146,7 @@
 <div class="overlay" id="startOverlay">
   <div class="panel">
     <h1>TEAM <span class="accent">DEATHMATCH</span></h1>
-    <div class="sub">Blue Squad &bull; 4 v 4 &bull; First to 25</div>
+    <div class="sub">Alpha Squad &bull; 4 v 4 &bull; First to 25</div>
     <p>LIVE 4v4: joining auto-assigns you to <b style="color:#9dbcff">Blue</b> or <b style="color:#ffa3a3">Red</b> so the squads stay balanced — you fight <b>real players</b>, and your squad talks over real 🎤 voice comms (mute anyone, or go silent).</p>
     <div class="keys">
       <b>WASD</b> move &nbsp; <b>Shift</b> sprint &nbsp; <b>Space</b> jump<br>
@@ -178,8 +186,8 @@ const MATCH_SECONDS = 300;
 const RESPAWN_TIME = 4;
 const TEAM = { BLUE:0, RED:1 };
 const TEAM_COLOR = [0x3b82f6, 0xef4444];
-const NAMES_BLUE = ['YOU','FROST','VIPER','ECHO'];
-const NAMES_RED  = ['REAPER','BANE','HEX','TALON'];
+const NAMES_BLUE = ['ARJUN','KABIR','VIKRAM','ADITYA'];
+const NAMES_RED  = ['HAMZA','BILAL','WEI','ZHANG'];
 const COMMS = {
   blue:['On your six!','Pushing left.','Need ammo.','Nice shot!','Reloading—cover me.','Enemy spotted!','Regroup at base.','I got the crate.'],
   red:['Flank them!','Hold the line.','Target down.','Watch the center.','Falling back.','Reloading.']
