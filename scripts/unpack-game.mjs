@@ -20,6 +20,22 @@ function patchHtml(dir) {
       html = html.replace(/const LANG_PREF=\(\(\)=>\{try\{const s=JSON\.parse\(localStorage\.getItem\('dc_settings'\)\|\|'null'\);if\(s&&\(s\.lang==='en'\|\|s\.lang==='fr'\)\)return s\.lang;\}catch\(e\)\{\}\s*return'auto';\}\)\(\);/g, "const LANG_PREF='en';");
       html = html.replaceAll("Tournez votre appareil", "Rotate your device");
       html = html.replaceAll("Le jeu se joue en mode paysage.", "The game is played in landscape mode.");
+      // Apply requested faction roster in the archived Team Deathmatch build.
+      if (/team[-_ ]?deathmatch|teamdeathmatch/i.test(file)) {
+        const names = [
+          ["Soldier", "Arjun"], ["Dubois", "Kabir"], ["Keller", "Vikram"],
+          ["Marchetti", "Aditya"], ["Okafor", "Rohan"], ["Novak", "Dev"],
+          ["Volkov", "Hamza"], ["Rahim", "Bilal"], ["Karimov", "Wei"],
+          ["Drago", "Zhang"], ["Sokol", "Chen"], ["Petrenko", "Ahmed"]
+        ];
+        for (const [from, to] of names) html = html.replaceAll(from, to);
+        html = html.replaceAll("BLUE&nbsp;vs&nbsp;RED", "ALPHA&nbsp;vs&nbsp;BRAVO");
+        html = html.replaceAll("Blue Squad", "Alpha Squad").replaceAll("Red Squad", "Bravo Squad");
+      }
+      // Strip publisher overlays from gameplay pages: never cover HUD or touch controls.
+      html = html.replace(/<div id="studioMark"[\s\S]*?<\/div>\s*/gi, "");
+      html = html.replace(/<style id="calibrex-release-brand">[\s\S]*?<\/style>\s*/gi, "");
+
       // Refresh CSP hashes after changing inline JavaScript; otherwise Safari blocks startup.
       const inlineHashes = [];
       html = html.replace(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi, (tag, attrs, body) => {
