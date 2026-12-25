@@ -80,6 +80,7 @@ header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;just
 .hero{position:relative;margin:18px 0 0;border-radius:var(--r);overflow:hidden;
   aspect-ratio:1600/760;max-height:66vh;border:1px solid var(--line);
   box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hero-media{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
 .hero .art,.hero .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .hero .scrim{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(7,7,8,.82) 0%,rgba(7,7,8,.42) 42%,rgba(7,7,8,.08) 78%),
@@ -176,16 +177,61 @@ header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;just
 .js .grid.in .tile:nth-child(6){animation-delay:.25s}
 @keyframes tileIn{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 
-@media(max-width:720px){
+/* ---- Tablet ---- */
+@media(max-width:860px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
   .top nav .navlink{display:none}
-  .wordmark img{height:30px}
-  .hero{aspect-ratio:3/4;max-height:none}
-  .hero .scrim{background:linear-gradient(0deg,rgba(7,7,8,.94) 8%,rgba(7,7,8,.3) 52%,rgba(7,7,8,.1) 100%)}
-  .hero .cta{flex-direction:column;align-items:stretch}
-  .hero .cta .btn{justify-content:center}
-  .grid{grid-template-columns:1fr}
-  .tribute{flex-direction:column;align-items:flex-start}
-  .tribute .branches{flex-direction:row;flex-wrap:wrap}
+}
+/* ---- Phone ---- */
+@media(max-width:600px){
+  main{padding:0 14px 44px}
+  .top{padding:12px 14px;margin:0 -14px}
+  .top nav{gap:14px}
+  .wordmark img{height:28px}
+  .status{font-size:10px}
+
+  /* Hero: full key-art banner, with the pitch + CTAs in a clean block below it */
+  .hero{aspect-ratio:auto;max-height:none;overflow:visible;border:0;border-radius:0;
+    box-shadow:none;margin:14px 0 0}
+  .hero-media{position:relative;inset:auto;aspect-ratio:16/9;border-radius:14px;
+    border:1px solid var(--line);box-shadow:0 16px 46px rgba(0,0,0,.5)}
+  .hero .hero-vid{display:none}
+  .hero .art{object-position:center}
+  .hero .scrim{background:linear-gradient(0deg,rgba(7,7,8,.5),transparent 44%)}
+  .hero .cap{position:static;max-width:none;padding:16px 2px 0}
+  .hero .eyebrow{margin:0 0 9px;font-size:9.5px;letter-spacing:.22em}
+  .hero h1{font-size:30px}
+  .hero .sub{font-size:13.5px;margin-top:9px;max-width:none}
+  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .hero .cta .btn{justify-content:center;padding:13px 14px;font-size:13px}
+
+  .sec-head{margin:32px 2px 15px}
+  .sec-head h2{font-size:19px}
+  .sec-head .count{font-size:11px}
+
+  /* Games: compact 2-column poster cards, title below the art */
+  .grid{grid-template-columns:1fr 1fr;gap:11px}
+  .tile{aspect-ratio:auto;display:flex;flex-direction:column;background:var(--panel);
+    border-radius:13px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .tile:hover,.tile:focus-visible{transform:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .tile .art{position:relative;inset:auto;aspect-ratio:16/10;z-index:0;border-radius:13px 13px 0 0}
+  .tile:hover .art{transform:none}
+  .tile .tile-vid{display:none}
+  .tile .grad{display:none}
+  .tile .tag{top:7px;left:7px;font-size:9px;letter-spacing:.1em;padding:4px 8px;border-radius:6px}
+  .tile .meta{position:relative;inset:auto;padding:9px 10px 11px;align-items:center;gap:8px}
+  .tile .meta h3{font-size:13.5px;line-height:1.16}
+  .tile .meta .kind{font-size:10.5px;margin-top:3px}
+  .tile .play{position:static;opacity:1;transform:none;width:28px;height:28px;font-size:10px;
+    box-shadow:0 4px 12px rgba(231,178,74,.38)}
+
+  /* Tribute + footer */
+  .tribute{flex-direction:column;align-items:flex-start;padding:20px 18px 20px 22px;gap:15px;margin-top:34px}
+  .tribute p{font-size:13.5px;line-height:1.7}
+  .tribute .branches{flex-direction:row;flex-wrap:wrap;gap:7px}
+  .branch-chip{font-size:10px;padding:6px 11px}
+  .disclaimer{font-size:11px;margin-top:12px}
+  .foot{margin-top:30px;font-size:12px;gap:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.001s!important}
@@ -212,11 +258,13 @@ header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;just
 
 <!-- Featured banner -->
 <section class="hero">
-  <img class="art" src="/brand/warzone-keyart.jpg" alt="WARZONE by Calibrex">
-  <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="/brand/warzone-keyart.jpg" aria-hidden="true">
-    <source src="/brand/video/hero-montage.mp4" type="video/mp4">
-  </video>
-  <div class="scrim" aria-hidden="true"></div>
+  <div class="hero-media">
+    <img class="art" src="/brand/warzone-keyart.jpg" alt="WARZONE by Calibrex">
+    <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="/brand/warzone-keyart.jpg" aria-hidden="true">
+      <source src="/brand/video/hero-montage.mp4" type="video/mp4">
+    </video>
+    <div class="scrim" aria-hidden="true"></div>
+  </div>
   <div class="cap">
     <p class="eyebrow"><span class="flagdot" aria-hidden="true"></span>Browser Ops · Single-player</p>
     <h1>Hold the line.</h1>
@@ -345,6 +393,7 @@ header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;just
 /* tile trailers: hover-to-play on desktop, autoplay-in-view on touch */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if(matchMedia('(max-width:600px)').matches) return; /* phones show posters only */
   var vids=[].slice.call(document.querySelectorAll('.tile-vid'));
   if(!vids.length) return;
   vids.forEach(function(v){ v.muted=true; });
