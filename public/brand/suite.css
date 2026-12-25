@@ -76,11 +76,9 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; text
 .dot.go i::before { animation: fill 3s linear both; }
 .show.still .dot.on i::before { animation: none; }
 @keyframes fill { from { transform: translateX(-100%); } to { transform: none; } }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 40px; padding: 26px var(--gut) 0; }
+.intro { padding: 26px var(--gut) 0; }
 .intro h1 { font-size: clamp(24px, 2.5vw, 36px); }
 .intro p { margin-top: 6px; color: var(--mut); }
-.intro .btns { gap: 8px; justify-content: flex-end; max-width: 620px; }
-.intro .btn { min-height: 42px; padding: 0 16px; font-size: 15px; }
 
 /* ------------------------------------------------------------ rows */
 .row { position: relative; padding-top: 34px; }
@@ -201,9 +199,8 @@ dialog::backdrop { background: #030205d9; }
   .dots { bottom: 6px; }
   .dot i { width: 20px; }
   .dot.on i { width: 40px; }
-  .intro { grid-template-columns: minmax(0, 1fr); padding-top: 16px; gap: 14px; }
+  .intro { padding-top: 16px; }
   .intro p { margin-top: 3px; font-size: 14.5px; }
-  .intro .btns { justify-content: flex-start; }
   .row { padding-top: 26px; }
   .shelf { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; padding: 22px 0 14px; }
   .shelf.action { background: linear-gradient(170deg, #b80f22 0, #4a0917 34%, transparent 88%); }
