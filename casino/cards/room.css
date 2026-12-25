@@ -1,0 +1,161 @@
+/* WARZONE Casino card room: one look for poker and blackjack. */
+:root {
+  --bg: #0a0710;
+  --panel: #1b1429;
+  --panel2: #2d2340;
+  --red: #e11d2e;
+  --red2: #ff4256;
+  --gold: #f0b63f;
+  --mut: #aaa1bd;
+  --muted: #aaa1bd;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #e11d2e;
+  --felt: #6d1230;
+  color-scheme: dark;
+}
+[data-game='blackjack'] { --felt: #3a1a72; }
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: #f6f3fb;
+  font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button { touch-action: manipulation; }
+
+/* ------------------------------------------------------------ front door */
+.lb { min-height: 100dvh; display: flex; flex-direction: column; padding: 0 calc(20px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); background: radial-gradient(80% 110% at 100% 0, #56103a 0, transparent 60%), radial-gradient(80% 120% at 0 100%, #281257 0, transparent 60%), var(--bg); }
+.lb nav { flex: none; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.lb nav a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding-right: 12px; color: #cfc8dd; font-weight: 700; font-size: 15px; text-decoration: none; }
+.lb nav a:hover { color: #fff; }
+.lb-in { flex: 1; width: min(1040px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
+.lb header { display: grid; gap: 22px; justify-items: start; }
+.lb header img { width: min(300px, 40vh); aspect-ratio: 1; border-radius: 22%; box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.8); }
+.lb h1 { font-size: clamp(32px, 4.4vw, 54px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
+.lb header p { margin-top: 10px; color: #cfc8dd; font-size: 17px; line-height: 1.5; max-width: 34ch; font-weight: 500; }
+.lb section { padding: 22px; border-radius: 26px; background: rgba(27, 20, 41, 0.86); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -30px #000; }
+.lb-tabs, .lb-pick > div { display: flex; gap: 3px; padding: 4px; border-radius: 14px; background: #0a0710; box-shadow: inset 0 0 0 1px var(--line); }
+.lb-tabs button, .lb-pick button { flex: 1; min-height: 42px; border-radius: 11px; font-weight: 700; font-size: 15px; color: var(--mut); cursor: pointer; }
+.lb-tabs [aria-selected='true'], .lb-pick [aria-pressed='true'] { background: #fff; color: #150d20; font-weight: 800; }
+.lb-pane { display: grid; gap: 16px; margin-top: 18px; }
+.lb-pick > span, .lb-f > span { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 600; color: var(--mut); }
+.lb-pane form { display: flex; align-items: flex-end; gap: 8px; }
+.lb-f { display: block; flex: 1; min-width: 0; }
+.lb-f input { width: 100%; height: 48px; padding: 0 14px; border-radius: 13px; background: #0a0710; box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; font-size: 16px; color: #fff; outline: 0; user-select: text; -webkit-user-select: text; }
+.lb-f input:focus { box-shadow: inset 0 0 0 2px #fff; }
+.lb-f input::placeholder { color: #8b80a0; font-weight: 500; }
+.lb-code:not(:placeholder-shown) { letter-spacing: 0.22em; }
+.lb-pane form button { height: 48px; padding: 0 16px; border-radius: 13px; background: var(--panel2); font-weight: 700; cursor: pointer; }
+.lb-pane form button:hover { background: #3a2f50; }
+.lb-go { min-height: 60px; border-radius: 16px; font-weight: 800; font-size: 19px; color: #fff; cursor: pointer; background: linear-gradient(180deg, var(--red2), var(--red)); box-shadow: 0 12px 34px -8px rgba(225, 29, 46, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.lb-go:hover { filter: brightness(1.08); }
+.lb button:disabled { opacity: 0.55; cursor: default; }
+.lb-note { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #4b3208; color: #ffe1a3; font-size: 14px; }
+.lb-foot { flex: none; padding-top: 12px; text-align: center; color: #9b91ae; font-size: 12.5px; }
+
+/* ------------------------------------------------------------ controls */
+.room-label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; color: #cfc8dd; }
+.room-field { width: 100%; min-height: 46px; padding: 12px 13px; border-radius: 12px; background: #0a0710; color: #fff; }
+.room-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; font-weight: 800; cursor: pointer; min-height: 44px; transition: background-color 0.15s, filter 0.15s; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.room-button:disabled { opacity: 0.45; cursor: default; }
+.room-primary { background: linear-gradient(180deg, var(--red2), var(--red)); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+.room-secondary { background: #fff; color: #150d20; }
+.room-quiet { background: rgba(255, 255, 255, 0.1); color: inherit; }
+.room-danger { background: #7d1021; color: #fff; }
+.room-button:hover:not(:disabled) { filter: brightness(1.12); }
+
+/* ------------------------------------------------------------ how to play */
+.htp-open { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 7px 0 15px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); color: #fff; font: 700 14px/1 Manrope, system-ui, sans-serif; cursor: pointer; }
+.htp-open.htp-icon { justify-content: center; width: 40px; padding: 0; border-radius: 14px; }
+.htp-q { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--red); font-size: 15px; }
+.htp-icon .htp-q { background: none; font-size: 17px; }
+.htp { width: min(34rem, calc(100% - 2rem)); max-height: calc(100dvh - 1.5rem); margin: auto; border-radius: 24px; background: var(--panel); color: #f6f3fb; box-shadow: inset 0 0 0 1px var(--line), 0 30px 80px #000; overflow: auto; }
+.htp::backdrop { background: rgb(5 3 9 / 0.75); }
+.htp-body { display: flex; flex-direction: column; gap: 12px; min-height: min(22rem, calc(100dvh - 7rem)); padding: 22px 22px 6px; }
+.htp-count { padding-right: 40px; font-size: 13px; font-weight: 600; color: var(--mut); }
+.htp h2 { font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+.htp-text { font-size: 16px; line-height: 1.5; color: #dcd6e6; }
+.htp-text b { font-weight: 800; color: #fff; }
+.htp-picture { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 110px; padding: 12px; border-radius: 16px; background: radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--felt) 80%, #fff 12%), var(--felt)); }
+.htp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.htp-card { display: inline-grid; place-items: center; width: 40px; height: 56px; border-radius: 7px; background: #fff; color: #17131f; font-weight: 800; font-size: 16px; box-shadow: 0 3px 8px #0006; }
+.htp-red { color: #d0142a; }
+.htp-back { border: 3px solid #fff; background: repeating-linear-gradient(45deg, #240a3d 0 4px, #4a1a78 4px 8px); }
+.htp-note { padding: 0 2px; font-weight: 700; }
+.htp-tag { padding: 4px 11px; border-radius: 99px; background: #fff; color: #17131f; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.htp-nav { display: flex; gap: 10px; padding: 12px 22px 18px; }
+.htp-nav button { min-height: 46px; padding: 0 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); font-weight: 700; cursor: pointer; }
+.htp-nav button:disabled { opacity: 0.35; }
+.htp-nav .htp-next { margin-left: auto; background: var(--red); }
+.htp-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; font-size: 28px; line-height: 1; cursor: pointer; }
+
+/* ------------------------------------------------------------ the table */
+.table-room { background: radial-gradient(90% 90% at 50% 0, #3a0f38 0, transparent 70%), var(--bg); color: #f6f3fb; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+[data-game='blackjack'].table-room { background: radial-gradient(90% 90% at 50% 0, #261350 0, transparent 70%), var(--bg); }
+.table-foot { min-height: 4.5rem; padding-top: 4px; }
+.table-room dialog:not(.htp) { border-radius: 24px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.table-felt { background: radial-gradient(70% 90% at 50% 30%, color-mix(in srgb, var(--felt) 78%, #fff 14%), var(--felt) 55%, color-mix(in srgb, var(--felt) 62%, #000)) !important; border-color: #21130f !important; box-shadow: inset 0 0 0 2px #e2ab4a99, inset 0 0 40px #0006, 0 0 0 2px #e2ab4a55, 0 24px 50px -10px #000 !important; }
+.table-room [data-table] { isolation: isolate; }
+
+@media (max-height: 520px) {
+  .lb nav { height: 46px; }
+  .lb-in { gap: 24px; grid-template-columns: 0.8fr 1fr; }
+  .lb header { gap: 12px; }
+  .lb header img { width: 34vh; }
+  .lb h1 { font-size: 28px; }
+  .lb header p { font-size: 14px; margin-top: 6px; }
+  .lb section { padding: 12px; border-radius: 20px; }
+  .lb-tabs button, .lb-pick button { min-height: 34px; font-size: 14px; }
+  .lb-pane { gap: 9px; margin-top: 10px; }
+  .lb-pick > span, .lb-f > span { font-size: 12px; margin-bottom: 4px; }
+  .lb-f input, .lb-pane form button { height: 40px; }
+  .lb-go { min-height: 48px; font-size: 17px; }
+  .lb-foot { padding-top: 6px; font-size: 11.5px; }
+  .htp-body { padding: 14px 18px 4px; gap: 8px; min-height: 0; }
+  .htp h2 { font-size: 20px; }
+  .htp-text { font-size: 14.5px; }
+  .htp-picture { min-height: 76px; }
+  .htp-nav { padding: 8px 18px 12px; }
+  .htp-nav button { min-height: 40px; }
+}
+/* Phones held sideways: the table takes the full height, the controls sit in a column under the right thumb. */
+@media (max-height: 520px) {
+  .table-room { display: grid !important; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 204px; }
+  .table-room > div { grid-area: 1 / 1 / 3 / 2; min-width: 0; padding-top: 10px; }
+  .table-room > header { grid-area: 1 / 2; flex-wrap: wrap; gap: 6px; padding: 8px 10px 4px 0; }
+  .table-room > header > div { order: 9; flex: 1 0 100%; flex-direction: row; gap: 12px; font-size: 12px; }
+  .table-room > header .room-button, .table-room > header .htp-open { min-height: 36px; height: 36px; border-radius: 12px; }
+  .table-room > header > .room-button:last-of-type { margin-left: auto; }
+  .table-foot { grid-area: 2 / 2; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 10px calc(10px + env(safe-area-inset-bottom)) 0; }
+  .table-foot > div { width: 100%; margin: 0; padding: 0; }
+  .table-foot > div:not(.ctl-act) { display: block; }
+  .table-foot > p { padding: 0 0 8px; font-size: 13px; }
+  .ctl-amt { flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .ctl-amt input { flex: 1 0 100%; height: 34px; }
+  .ctl-amt button { flex: 1; min-height: 34px; padding: 0; font-size: 12.5px; border-radius: 10px; }
+  .ctl-act { display: flex; flex-flow: row wrap-reverse; gap: 6px; }
+  .ctl-act > button { flex: 1 0 calc(50% - 3px); min-height: 46px; padding: 0 6px; font-size: 15px; border-radius: 13px; }
+  .ctl-act > button.room-primary { flex-basis: 100%; min-height: 50px; font-size: 17px; }
+  .table-foot > div:not(.ctl-act) > button { width: 100%; margin-top: 6px; }
+  .pc-seat { width: 28px; height: 38px; font-size: 14px; }
+  .pc-large { width: 42px; height: 58px; font-size: 20px; }
+  .pc-ov-s > * + * { margin-inline-start: -13px !important; }
+  .pc-ov-l > * + * { margin-inline-start: -20px !important; }
+  .pc-tag { min-width: 72px; width: auto; max-width: 92px; padding: 3px 8px; border-radius: 10px; line-height: 1.15; }
+  .pc-tag > div { line-height: 1.2; }
+  .pc-res { padding: 4px 12px; margin-top: 4px; z-index: 5; }
+  .pc-res p { font-size: 13px; line-height: 1.25; }
+  .table-felt { border-width: 6px !important; }
+  .bj-mid { top: 33%; }
+  .bj-mid > p { display: none; }
+  .bj-mid > div { margin-top: 0; }
+  .lb nav .htp-open { min-height: 34px; }
+}
+@media (max-height: 345px) {
+  .lb nav { height: 40px; }
+  .lb section { padding: 9px; }
+  .lb-pane { gap: 7px; margin-top: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .room-button { transition: none; } }
