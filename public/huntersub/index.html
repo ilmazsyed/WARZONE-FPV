@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src-elem &#39;self&#39;; style-src-attr &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39;; worker-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--
+      WARZONE: Hunter Sub — by Calibrex.
+      Adapted from the MIT-licensed glucero0/huntersub by Gary Lucero. Presented
+      as a WARZONE by Calibrex naval operation, with added touch controls. The
+      original MIT license is retained in LICENSE.
+    -->
+    <title>WARZONE: Hunter Sub — by Calibrex</title>
+    <meta name="description" content="Command an attack submarine from the periscope — hunt shipping, fire torpedoes, evade destroyers. A WARZONE by Calibrex naval operation. Keyboard and touch." />
+    <meta name="theme-color" content="#06121a" />
+    <link rel="icon" href="/brand/warzone-favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/warzone-favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/warzone-apple-touch.png" />
+    <meta property="og:site_name" content="Calibrex Game Studios" />
+    <meta property="og:title" content="WARZONE: Hunter Sub — by Calibrex" />
+    <meta property="og:description" content="Periscope submarine combat — a WARZONE by Calibrex naval operation." />
+    <meta property="og:image" content="https://games.calibrex.org/brand/warzone-keyart.jpg" />
+    <script type="module" crossorigin src="./assets/index-C_3HURNK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BBmjpehp.css">
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Dynamic 3D-projected On-Screen Ship Contact Markers & Lead Indicator -->
+      <div id="world-markers" class="hidden"></div>
+
+      <!-- Hull Damage Concussion Vignette Flash -->
+      <div id="damage-flash"></div>
+
+      <!-- ESCAPE QUIT / RESTART TO START SCREEN CONFIRMATION MODAL -->
+      <div id="quit-confirm-overlay" class="screen-overlay quit-modal-backdrop hidden">
+        <div class="quit-confirm-box" role="dialog" aria-modal="true" aria-labelledby="quit-confirm-title">
+          <div class="quit-eyebrow">CONFIRM ABORT PATROL</div>
+          <div class="quit-title" id="quit-confirm-title">Restart to Start Screen?</div>
+          <p class="quit-sub">Do you want to quit the current game and return to the start screen?</p>
+          <div class="overlay-btn-row">
+            <button type="button" id="quit-yes-btn" class="tactical-btn danger">Yes</button>
+            <button type="button" id="quit-no-btn" class="tactical-btn primary">No</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TITLE SCREEN -->
+      <div id="title-screen" class="screen-overlay">
+        <div class="title-card">
+          <div class="title-sonar-ring"></div>
+          <div class="title-eyebrow">PERISCOPE TACTICAL COMMAND</div>
+          <h1 class="title-main">Hunter Sub <span class="title-author">by Gary Lucero</span></h1>
+          <div class="title-divider"></div>
+          <p class="title-prompt">Press any key or click to start</p>
+        </div>
+      </div>
+
+      <!-- SCENARIO CONFIGURATION WIZARD SCREEN -->
+      <div id="scenario-screen" class="screen-overlay hidden">
+        <div class="scenario-card">
+          <div class="scenario-top-bar">
+            <span class="scenario-badge">PATROL ORDERS // SCENARIO BRIEFING</span>
+            <span class="scenario-step-indicator" id="scenario-step-label">STEP 1 OF 3</span>
+          </div>
+
+          <!-- STEP 1: Category Drop-Down -->
+          <div id="scenario-step-1" class="scenario-step">
+            <h2 class="scenario-heading">Select Target Category</h2>
+            <p class="scenario-sub">Choose the shipping classification operating in your patrol sector:</p>
+
+            <div class="field-group">
+              <label class="field-label" for="scenario-category">SHIPPING CATEGORY</label>
+              <div class="select-wrap">
+                <select id="scenario-category" class="tactical-select">
+                  <option value="Civilian">Civilian</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Military">Military</option>
+                  <option value="Mixed">Mixed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="intel-box" id="category-intel-desc">
+              Passenger liners, coastal ferries, and fishing trawlers crossing open sea lanes.
+            </div>
+
+            <div class="scenario-actions right-only">
+              <button type="button" id="step1-next-btn" class="tactical-btn primary">Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Ship Selector (Checkboxes) -->
+          <div id="scenario-step-2" class="scenario-step hidden">
+            <div class="step-title-row">
+              <div>
+                <h2 class="scenario-heading">Select Target Ships</h2>
+                <p class="scenario-sub" id="step2-category-subtitle">Select one or more vessels to encounter on patrol:</p>
+              </div>
+              <div class="quick-select-btns">
+                <button type="button" id="ships-select-all" class="mini-btn">Select All</button>
+                <button type="button" id="ships-clear-all" class="mini-btn">Clear</button>
+              </div>
+            </div>
+
+            <div id="ship-checkbox-list" class="ship-checkbox-list"></div>
+
+            <div class="selection-hint" id="ship-selection-hint">Select at least one ship to proceed.</div>
+
+            <div class="scenario-actions">
+              <button type="button" id="step2-back-btn" class="tactical-btn">Back</button>
+              <button type="button" id="step2-next-btn" class="tactical-btn primary" disabled>Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Difficulty Slider (Destroyer Density, Patrol Box & Winning Conditions) -->
+          <div id="scenario-step-3" class="scenario-step hidden">
+            <h2 class="scenario-heading">Difficulty &amp; Scenario Briefing</h2>
+            <p class="scenario-sub">Adjust patrol difficulty, enemy destroyer threat, and scenario search area:</p>
+
+            <div class="slider-block">
+              <div class="slider-end-labels">
+                <span>EASY (LOCAL VICINITY)</span>
+                <span>BALANCED EXPLORATION</span>
+                <span>MAXIMUM LETHALITY</span>
+              </div>
+              <input
+                type="range"
+                id="difficulty-slider"
+                class="tactical-slider"
+                min="0"
+                max="100"
+                value="50"
+                step="1"
+              />
+              <div class="threat-metrics-row">
+                <div class="threat-metric">
+                  <span class="tm-label">PATROL AREA</span>
+                  <span class="tm-val" id="diff-area-val">EXTENDED SECTOR BOX</span>
+                </div>
+                <div class="threat-metric">
+                  <span class="tm-label">TARGET SHIPS</span>
+                  <span class="tm-val" id="diff-targets-val">4 SHIPS (2 LOCAL + 2 OUTER)</span>
+                </div>
+                <div class="threat-metric">
+                  <span class="tm-label">DESTROYER DENSITY</span>
+                  <span class="tm-val" id="diff-density-val">MODERATE (2 ESCORTS)</span>
+                </div>
+                <div class="threat-metric">
+                  <span class="tm-label">ASW DEADLINESS</span>
+                  <span class="tm-val" id="diff-deadliness-val">STANDARD ASDIC &amp; CHARGES</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scenario-briefing-box" id="scenario-briefing-box">
+              <div class="briefing-header">
+                <span>SCENARIO DESCRIPTION &amp; WINNING CONDITIONS</span>
+                <span class="briefing-mode-pill" id="scenario-mode-pill">EXPLORATION MODE</span>
+              </div>
+              <p class="briefing-desc" id="scenario-desc-text">
+                Boxed sector patrol engaging selected target vessels under active destroyer escort.
+              </p>
+              <div class="briefing-win-row">
+                <span class="win-label">WINNING CONDITION:</span>
+                <span class="win-text" id="scenario-win-text">
+                  Destroy all 4 target ships. Only 2 start in your immediate vicinity — once cleared, follow the flashing red radar indicator to explore outside the immediate area and destroy the rest.
+                </span>
+              </div>
+            </div>
+
+            <div class="difficulty-effect-box" id="difficulty-message-box">
+              <div class="effect-label">ASW TACTICAL IMPACT</div>
+              <p id="difficulty-message">
+                Balanced destroyer patrols. Escorts actively ping sonar and drop depth charges, but deep evasive maneuvers can shake them.
+              </p>
+            </div>
+
+            <div class="scenario-actions">
+              <button type="button" id="step3-back-btn" class="tactical-btn">Back</button>
+              <button type="button" id="step3-next-btn" class="tactical-btn primary">Start Patrol</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Periscope Optical Mask, Vignette, Scanlines & Stadia Reticle -->
+      <div id="periscope-optics">
+        <div class="lens-vignette"></div>
+        <div class="lens-glass-glare"></div>
+
+        <!-- Precision Attack Periscope Stadia Crosshair SVG -->
+        <svg class="reticle-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+          <!-- Outer optical housing ring -->
+          <circle cx="500" cy="500" r="465" fill="none" stroke="rgba(90, 255, 168, 0.22)" stroke-width="1.5" />
+          <circle cx="500" cy="500" r="458" fill="none" stroke="rgba(90, 255, 168, 0.1)" stroke-width="1" stroke-dasharray="4 8" />
+
+          <!-- Horizontal stadia hairline -->
+          <line x1="80" y1="500" x2="468" y2="500" stroke="rgba(90, 255, 168, 0.48)" stroke-width="1.2" />
+          <line x1="532" y1="500" x2="920" y2="500" stroke="rgba(90, 255, 168, 0.48)" stroke-width="1.2" />
+
+          <!-- Vertical rangefinder hairline -->
+          <line x1="500" y1="90" x2="500" y2="468" stroke="rgba(90, 255, 168, 0.42)" stroke-width="1.2" />
+          <line x1="500" y1="532" x2="500" y2="910" stroke="rgba(90, 255, 168, 0.42)" stroke-width="1.2" />
+
+          <!-- Horizontal mil-scale graduation ticks -->
+          <g stroke="rgba(90, 255, 168, 0.55)" stroke-width="1.2">
+            <line x1="200" y1="490" x2="200" y2="510" />
+            <line x1="260" y1="494" x2="260" y2="506" />
+            <line x1="320" y1="488" x2="320" y2="512" />
+            <line x1="380" y1="494" x2="380" y2="506" />
+            <line x1="440" y1="488" x2="440" y2="512" />
+
+            <line x1="560" y1="488" x2="560" y2="512" />
+            <line x1="620" y1="494" x2="620" y2="506" />
+            <line x1="680" y1="488" x2="680" y2="512" />
+            <line x1="740" y1="494" x2="740" y2="506" />
+            <line x1="800" y1="490" x2="800" y2="510" />
+          </g>
+
+          <!-- Vertical stadium ticks -->
+          <g stroke="rgba(90, 255, 168, 0.5)" stroke-width="1.2">
+            <line x1="492" y1="260" x2="508" y2="260" />
+            <line x1="495" y1="320" x2="505" y2="320" />
+            <line x1="490" y1="380" x2="510" y2="380" />
+            <line x1="495" y1="440" x2="505" y2="440" />
+
+            <line x1="495" y1="560" x2="505" y2="560" />
+            <line x1="490" y1="620" x2="510" y2="620" />
+            <line x1="495" y1="680" x2="505" y2="680" />
+            <line x1="492" y1="740" x2="508" y2="740" />
+          </g>
+
+          <!-- Center aiming chevron & precision pip -->
+          <path d="M 486 514 L 500 500 L 514 514" fill="none" stroke="#6dffb8" stroke-width="2" />
+          <circle cx="500" cy="500" r="2.5" fill="#6dffb8" />
+          <circle cx="500" cy="500" r="32" fill="none" stroke="rgba(109, 255, 184, 0.35)" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <!-- Tactical Periscope HUD Layer -->
+      <div id="hud" class="hidden">
+        <!-- Top Compass Bearing Tape -->
+        <div class="top-bar">
+          <div class="compass-housing">
+            <div class="compass-caret">▼</div>
+            <div class="compass-strip-window">
+              <canvas id="compass-canvas" width="460" height="38"></canvas>
+            </div>
+            <div class="bearing-readout">
+              BRG <span id="hud-bearing">000°</span>
+              <span class="sub-hdg-tag">SUB HDG <span id="hud-sub-heading">000°</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Left Mission & Score Summary -->
+        <div class="hud-panel mission-panel">
+          <div class="panel-header">PERISCOPE ATTACK CONSOLE</div>
+          <div class="objective-banner" id="hud-objective-banner">
+            <div class="obj-top-row">
+              <span class="obj-label">TARGET SHIPS</span>
+              <span class="obj-count" id="hud-targets-progress">0 / 2</span>
+            </div>
+            <div class="obj-bar-track">
+              <div class="obj-bar-fill" id="hud-targets-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label">SHIPS SUNK</span>
+              <span class="stat-value" id="hud-sunk-count">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">TONNAGE SUNK</span>
+              <span class="stat-value" id="hud-tonnage">0 t</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">LOCAL CONTACTS</span>
+              <span class="stat-value" id="hud-contacts-count">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">OPTICS ZOOM</span>
+              <span class="stat-value accent" id="hud-zoom">1.0x WIDE</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">SUB HULL</span>
+              <span class="stat-value" id="hud-sub-hull">100%</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">ASW THREAT</span>
+              <span class="stat-value" id="hud-threat-status">CLEAR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right Target Identification & Telemetry Panel -->
+        <div class="hud-panel target-panel" id="target-panel">
+          <div class="panel-header">
+            <span>OPTICAL TARGET TELEMETRY</span>
+            <span class="lock-badge" id="target-lock-badge">SCANNING</span>
+          </div>
+
+          <div id="target-content-active">
+            <div class="target-title" id="target-name">—</div>
+            <div class="target-class-line">
+              <span id="target-class">NO CONTACT IN RETICLE</span>
+              <span class="category-pill" id="target-category">—</span>
+            </div>
+
+            <div class="distance-highlight">
+              <span class="dist-label">RANGE / DISTANCE</span>
+              <span class="dist-value" id="target-distance">--- m</span>
+            </div>
+
+            <div class="telemetry-rows">
+              <div class="tel-row">
+                <span>DIMENSIONS / DISP</span>
+                <strong id="target-specs">—</strong>
+              </div>
+              <div class="tel-row">
+                <span>SPEED / COURSE</span>
+                <strong id="target-motion">—</strong>
+              </div>
+              <div class="tel-row">
+                <span>REL BEARING</span>
+                <strong id="target-bearing">—</strong>
+              </div>
+            </div>
+
+            <div class="hull-integrity-block">
+              <div class="hull-label-row">
+                <span>HULL INTEGRITY</span>
+                <span id="target-hp-text">100%</span>
+              </div>
+              <div class="hull-bar-bg">
+                <div class="hull-bar-fill" id="target-hp-bar"></div>
+              </div>
+              <div class="damage-status-text" id="target-status">AWAITING TARGET</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combat Event Feed (Mid-Left) -->
+        <div id="combat-log"></div>
+
+        <!-- Submerged Deep-Dive Large Center Hydrophone & Surface Plot -->
+        <div id="submerged-plot-screen" class="hidden">
+          <div class="submerged-plot-card">
+            <div class="submerged-header">
+              <span>HYDROPHONE &amp; SURFACE TACTICAL PLOT — DEEP SUBMERGED</span>
+              <span class="submerged-hint">PRESS <kbd>▲</kbd> FOR PERISCOPE DEPTH (45 FT)</span>
+            </div>
+            <div class="submerged-body">
+              <div class="large-radar-wrap">
+                <canvas id="large-radar-canvas" width="600" height="600"></canvas>
+              </div>
+              <div class="depth-column">
+                <div class="depth-col-title">DEPTH</div>
+                <div class="depth-meter-track">
+                  <div class="depth-mark mark-peri" style="top: 20.5%"><span>45'</span></div>
+                  <div class="depth-mark mark-deep" style="top: 90.9%"><span>200'</span></div>
+                  <div class="depth-meter-fill" id="depth-meter-fill"></div>
+                  <div class="depth-meter-pointer" id="depth-meter-pointer"></div>
+                </div>
+                <div class="depth-digital" id="submerged-depth-val">200 FT</div>
+                <div class="depth-state-tag" id="submerged-depth-tag">SUBMERGED</div>
+                <div class="submerged-hull-readout">
+                  <span class="sh-label">HULL</span>
+                  <span class="sh-val" id="submerged-hull-val">100%</span>
+                </div>
+              </div>
+            </div>
+            <div class="submerged-footer">
+              <span id="submerged-radar-status">RANGE SCALE: 2.8 KM (NORTH-UP)</span>
+              <span>STEER WITH <kbd>A</kbd><kbd>D</kbd> • THROTTLE <kbd>W</kbd><kbd>S</kbd> • SONAR PING <kbd>P</kbd></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactical Pause Banner -->
+        <div id="pause-overlay" class="hidden">
+          <div class="pause-box">
+            <div class="pause-title">TACTICAL PAUSE</div>
+            <div class="pause-sub">PRESS <kbd>SPACE</kbd> TO RESUME PATROL</div>
+            <div class="overlay-btn-row">
+              <button type="button" id="pause-resume-btn" class="tactical-btn primary">Resume</button>
+              <button type="button" id="pause-scenario-btn" class="tactical-btn">New Scenario</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submarine Destroyed / Game Over Overlay -->
+        <div id="gameover-overlay" class="hidden">
+          <div class="gameover-box">
+            <div class="gameover-eyebrow">PRESSURE HULL BREACHED</div>
+            <div class="gameover-title">SUBMARINE DESTROYED</div>
+            <p class="gameover-cause" id="gameover-cause">Sunk by enemy destroyer depth-charge barrage.</p>
+            <div class="gameover-stats">
+              <div class="go-stat">
+                <span>SHIPS SUNK</span>
+                <strong id="go-ships-sunk">0</strong>
+              </div>
+              <div class="go-stat">
+                <span>TONNAGE SUNK</span>
+                <strong id="go-tonnage-sunk">0 t</strong>
+              </div>
+            </div>
+            <div class="overlay-btn-row">
+              <button type="button" id="go-retry-btn" class="tactical-btn primary">Retry Patrol</button>
+              <button type="button" id="go-scenario-btn" class="tactical-btn">Change Scenario</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario Victory / Patrol Accomplished Overlay -->
+        <div id="victory-overlay" class="hidden">
+          <div class="victory-box">
+            <div class="victory-eyebrow">PATROL OBJECTIVES ACCOMPLISHED</div>
+            <div class="victory-title">VICTORY — SECTOR CLEARED</div>
+            <p class="victory-summary" id="victory-summary">All target vessels in the patrol box have been destroyed.</p>
+            <div class="victory-stats">
+              <div class="vic-stat">
+                <span>TARGETS DESTROYED</span>
+                <strong id="vic-targets-sunk">0 / 0</strong>
+              </div>
+              <div class="vic-stat">
+                <span>TOTAL SHIPS SUNK</span>
+                <strong id="vic-ships-sunk">0</strong>
+              </div>
+              <div class="vic-stat">
+                <span>TONNAGE SUNK</span>
+                <strong id="vic-tonnage-sunk">0 t</strong>
+              </div>
+              <div class="vic-stat">
+                <span>HULL INTEGRITY</span>
+                <strong id="vic-hull-left">100%</strong>
+              </div>
+            </div>
+            <div class="victory-divider"></div>
+            <p class="victory-prompt">Press any key or mouse button to return to start screen</p>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Surface Sonar / Radar Scope -->
+        <div class="hud-panel radar-panel" id="mini-radar-panel">
+          <div class="panel-header">HYDROPHONE &amp; SURFACE PLOT</div>
+          <canvas id="radar-canvas" width="180" height="180"></canvas>
+          <div class="radar-footer" id="radar-footer">RANGE SCALE: 2.8 KM</div>
+        </div>
+
+        <!-- Bottom-Center Torpedo Fire Control & Submarine Helm -->
+        <div class="hud-panel helm-torpedo-panel">
+          <div class="helm-gauges">
+            <div class="gauge-item">
+              <span class="gauge-label">SUB SPEED</span>
+              <span class="gauge-val" id="hud-sub-speed">0.0 kts</span>
+            </div>
+            <div class="gauge-item">
+              <span class="gauge-label">KEEL DEPTH</span>
+              <span class="gauge-val" id="hud-sub-depth">45 ft (PERI)</span>
+            </div>
+            <div class="gauge-item throttle-gauge">
+              <span class="gauge-label">THROTTLE (<span id="hud-telegraph">ALL STOP</span>)</span>
+              <div class="throttle-track">
+                <div class="throttle-zero-tick"></div>
+                <div class="throttle-fill" id="hud-throttle-fill"></div>
+              </div>
+            </div>
+            <div class="gauge-item">
+              <span class="gauge-label">TORPEDOES</span>
+              <span class="gauge-val accent" id="hud-active-torps">0 ACTIVE</span>
+            </div>
+          </div>
+
+          <div class="tubes-row" id="tubes-container">
+            <div class="tube-box ready" data-tube="0">
+              <div class="tube-name">TUBE 1</div>
+              <div class="tube-state">READY</div>
+              <div class="tube-bar"><div class="tube-fill" style="width: 100%"></div></div>
+            </div>
+            <div class="tube-box ready" data-tube="1">
+              <div class="tube-name">TUBE 2</div>
+              <div class="tube-state">READY</div>
+              <div class="tube-bar"><div class="tube-fill" style="width: 100%"></div></div>
+            </div>
+            <div class="tube-box ready" data-tube="2">
+              <div class="tube-name">TUBE 3</div>
+              <div class="tube-state">READY</div>
+              <div class="tube-bar"><div class="tube-fill" style="width: 100%"></div></div>
+            </div>
+            <div class="tube-box ready" data-tube="3">
+              <div class="tube-name">TUBE 4</div>
+              <div class="tube-state">READY</div>
+              <div class="tube-bar"><div class="tube-fill" style="width: 100%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Controls Legend -->
+        <div class="hud-panel controls-panel">
+          <div class="panel-header">HELM &amp; FIRE CONTROLS</div>
+          <div class="ctrl-line"><kbd>W</kbd><kbd>S</kbd><span>Throttle Up / Slow &amp; Reverse</span></div>
+          <div class="ctrl-line"><kbd>A</kbd><kbd>D</kbd><span>Turn Submarine Left / Right</span></div>
+          <div class="ctrl-line"><kbd>▼</kbd><kbd>▲</kbd><span>Dive (200 ft) / Periscope Depth</span></div>
+          <div class="ctrl-line"><kbd>ENTER</kbd><span>Fire Torpedo (Straight Ahead)</span></div>
+          <div class="ctrl-line"><kbd>SPACE</kbd><span>Pause / Resume Game</span></div>
+          <div class="ctrl-line"><kbd>ESC</kbd><span>Quit to Start Screen</span></div>
+          <div class="ctrl-line"><kbd>Z</kbd> / <kbd>WHEEL</kbd><span>Periscope Zoom (1x / 2.5x / 5x)</span></div>
+          <div class="ctrl-line"><kbd>H</kbd><span>Hydrophone Plot Zoom</span></div>
+          <div class="ctrl-line"><kbd>◀</kbd><kbd>▶</kbd> / <kbd>DRAG</kbd><span>Pan Periscope (<kbd>C</kbd> Center)</span></div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

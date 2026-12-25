@@ -19,5 +19,9 @@
   },
   "routes": [
     { "pattern": "games.calibrex.org", "custom_domain": true }
-  ]
+  ],
+  // Required for Workers Builds PR preview deploys (`npx wrangler preview`):
+  // without a previews block, non-production branch builds fail. Empty is fine —
+  // assets, routes and compatibility settings stay at the top level.
+  "previews": {}
 }
