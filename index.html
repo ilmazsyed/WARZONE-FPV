@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0708">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="WARZONE by Calibrex — browser-playable 3D combat. Four operations: the Frontline campaign, Operation Ironhold tactical FPS, Fire Season air combat, and Safed Sagar MiG-21 combat over the Kargil Himalaya. No account, no download.">
+<meta name="description" content="WARZONE by Calibrex — browser-playable 3D combat, and a tribute to the Indian Armed Forces. Four operations: the Frontline campaign, Operation Ironhold tactical FPS, Fire Season air combat, and Safed Sagar MiG-21 combat over the Kargil Himalaya. No account, no download.">
 <meta name="application-name" content="WARZONE by Calibrex">
 <meta name="author" content="Calibrex Game Studios">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calibrex Game Studios">
 <meta property="og:title" content="WARZONE by Calibrex">
-<meta property="og:description" content="Three browser-playable 3D combat operations by Calibrex: the Frontline campaign, Operation Ironhold tactical FPS, and Fire Season air combat.">
+<meta property="og:description" content="Four browser-playable 3D combat operations, and a tribute to the Indian Armed Forces — Frontline, Operation Ironhold, Fire Season and Safed Sagar. No account, no download.">
 <meta property="og:image" content="/brand/warzone-keyart.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="/brand/warzone-keyart.jpg">
@@ -29,7 +29,7 @@
   --bg:#0a0708;--panel:#15100e;--line:rgba(255,224,180,.14);
   --ink:#f6f1ea;--muted:#b6a99a;--dim:#847567;
   --gold:#e7b24a;--gold-hi:#f6d079;--ember:#e24b2f;--ember-deep:#b5321f;
-  --saffron:#ff9933;--green:#3cb043;--mint:#6ce1c4;
+  --saffron:#ff9933;--green:#138808;--navy:#0b1d3a;--mint:#6ce1c4;
   --max:1200px;
 }
 *{box-sizing:border-box}
@@ -62,11 +62,23 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .hero{position:relative;margin:26px 0 0;border-radius:20px 20px 0 0;overflow:hidden;
   border:1px solid rgba(231,178,74,.28);border-bottom:0;
   box-shadow:0 30px 90px rgba(0,0,0,.55);
-  aspect-ratio:1600/901;max-height:66vh}
-.hero img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  aspect-ratio:1600/820;max-height:62vh}
+.hero img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero .hero-scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,7,8,.05) 0%,rgba(10,7,8,.12) 46%,rgba(10,7,8,.86) 100%),
+    radial-gradient(120% 90% at 50% 120%,rgba(226,75,47,.22),transparent 60%)}
+.hero .hero-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,34px);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero .hero-cap h1{font-family:Michroma,sans-serif;font-weight:400;
+  font-size:clamp(26px,4.4vw,52px);line-height:1;margin:0;letter-spacing:.01em;
+  text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.hero .hero-cap .sub{color:#e9ddcf;font-size:clamp(13px,1.5vw,16px);margin:10px 0 0;max-width:40ch;
+  text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero .opcount{font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.22em;
+  color:var(--gold-hi);text-transform:uppercase;white-space:nowrap}
 /* CTA bar under the art */
 .herobar{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
-  padding:clamp(18px,2.6vw,28px) clamp(18px,2.8vw,32px);
+  padding:clamp(18px,2.6vw,26px) clamp(18px,2.8vw,32px);
   border:1px solid rgba(231,178,74,.28);border-top:0;border-radius:0 0 20px 20px;
   background:linear-gradient(180deg,#140d0b,#0d0908)}
 .herobar .hb-text{flex:1 1 320px;min-width:0}
@@ -87,42 +99,88 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .deploy-btn:hover .arrow{transform:translateX(4px)}
 .cta-note{font-size:12px;letter-spacing:.04em;color:var(--muted)}
 
+/* Tribute / story band */
+.tribute{position:relative;margin:30px 0 0;padding:clamp(24px,3.4vw,40px) clamp(20px,3vw,44px);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 120% at 100% 0,rgba(255,153,51,.1),transparent 55%),
+    radial-gradient(ellipse 70% 120% at 0 100%,rgba(19,136,8,.1),transparent 55%),
+    linear-gradient(160deg,#140e0c,#0b0807)}
+.tribute:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--saffron),#fff 50%,var(--green))}
+.tribute .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:Michroma,sans-serif;
+  font-size:11px;letter-spacing:.24em;color:var(--gold-hi);text-transform:uppercase;margin:0 0 14px}
+.tribute h2{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(22px,3.4vw,34px);
+  line-height:1.08;margin:0 0 16px;max-width:18ch}
+.tribute p{margin:0;color:#d7cabd;font-size:clamp(14px,1.55vw,16px);line-height:1.8;max-width:68ch}
+.tribute .jaihind{color:var(--gold-hi);font-weight:700;letter-spacing:.02em}
+.branches{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.branch-chip{display:inline-flex;align-items:center;gap:9px;font-family:Michroma,sans-serif;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#e9ddcf;
+  border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:rgba(255,255,255,.02)}
+.branch-chip i{width:8px;height:8px;border-radius:50%}
+.branch-chip.army i{background:var(--green)}
+.branch-chip.navy i{background:#5aa9ff}
+.branch-chip.air i{background:var(--saffron)}
+.tribute .disclaimer{margin:18px 0 0;color:var(--dim);font-size:11.5px;line-height:1.6;max-width:70ch}
+
 /* Operation section */
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;
-  margin:34px 0 16px;padding-top:4px}
+  margin:38px 0 18px;padding-top:4px}
 .section-head h2{font-family:Michroma,sans-serif;font-weight:400;font-size:13px;
   letter-spacing:.2em;margin:0}
 .section-head span{color:var(--dim);font-size:12px}
 
-.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;min-height:260px;
-  padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:18px;
+/* Poster deck */
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{position:relative;display:block;min-height:430px;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;isolation:isolate;
+  box-shadow:0 14px 40px rgba(0,0,0,.4);
+  transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:rgba(231,178,74,.55);
+  box-shadow:0 30px 70px rgba(0,0,0,.6);outline:none}
+.card .poster{position:absolute;inset:0;background-size:cover;background-position:center;
+  z-index:-2;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.card:hover .poster{transform:scale(1.07)}
+.card .scrim{position:absolute;inset:0;z-index:-1;
   background:
-    radial-gradient(ellipse 70% 90% at 90% 8%,rgba(226,75,47,.16),transparent 55%),
-    radial-gradient(ellipse 60% 80% at 100% 100%,rgba(231,178,74,.12),transparent 60%),
-    linear-gradient(150deg,#1a1210,#0e0a09);
-  text-decoration:none;color:inherit;overflow:hidden;
-  transition:transform .2s,border-color .2s,box-shadow .2s}
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(231,178,74,.5);
-  box-shadow:0 24px 60px rgba(0,0,0,.5);outline:none}
-.card .tag{display:inline-flex;align-self:flex-start;font-family:Michroma,sans-serif;font-size:10px;
-  letter-spacing:.18em;color:var(--gold);border:1px solid rgba(231,178,74,.32);border-radius:999px;
-  padding:7px 13px;text-transform:uppercase}
-.card .big{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(24px,3.6vw,36px);
-  margin:20px 0 10px;line-height:1.04}
-.card p{font-size:14.5px;color:var(--muted);margin:0;max-width:470px}
-.card .meta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
-.chip{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:rgba(255,255,255,.02)}
-.card .go{margin-top:auto;padding-top:24px}
-.go-btn{display:inline-flex;align-items:center;gap:10px;font-family:Michroma,sans-serif;font-size:12px;
-  letter-spacing:.14em;color:#20100a;text-transform:uppercase;
-  background:linear-gradient(100deg,var(--gold-hi),var(--gold));padding:14px 22px;border-radius:10px;
+    linear-gradient(183deg,rgba(10,7,8,.12) 0%,rgba(10,7,8,.42) 44%,rgba(8,5,6,.92) 82%,#070506 100%),
+    radial-gradient(130% 80% at 100% 0,rgba(226,75,47,.22),transparent 55%)}
+.card .op{position:absolute;top:14px;left:14px;font-family:Michroma,sans-serif;font-size:10px;
+  letter-spacing:.2em;color:#efe4d6;background:rgba(10,7,8,.5);border:1px solid rgba(255,255,255,.16);
+  border-radius:7px;padding:6px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card .theatre{position:absolute;top:14px;right:14px;font-family:Michroma,sans-serif;font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:#0f0a07;border-radius:7px;padding:6px 11px;
+  background:linear-gradient(100deg,var(--gold-hi),var(--gold))}
+.card .body{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.6vw,26px);
+  display:flex;flex-direction:column;align-items:flex-start}
+.card .tag{display:inline-flex;font-family:Michroma,sans-serif;font-size:10px;
+  letter-spacing:.16em;color:var(--gold-hi);border:1px solid rgba(231,178,74,.4);border-radius:999px;
+  padding:6px 12px;text-transform:uppercase;background:rgba(10,7,8,.42)}
+.card .big{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(22px,3.2vw,30px);
+  margin:13px 0 9px;line-height:1.04;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+.card p{font-size:13.8px;color:#cfc2b4;margin:0;max-width:44ch;
+  text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#d6cabc;
+  border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:6px 10px;background:rgba(10,7,8,.4)}
+.card .go-btn{display:inline-flex;align-items:center;gap:10px;font-family:Michroma,sans-serif;font-size:12px;
+  letter-spacing:.14em;color:#20100a;text-transform:uppercase;margin-top:18px;
+  background:linear-gradient(100deg,var(--gold-hi),var(--gold));padding:13px 22px;border-radius:10px;
   box-shadow:0 10px 28px rgba(231,178,74,.3)}
 .card:hover .go-btn .arrow{transform:translateX(4px)}
-.go-btn .arrow{font-size:15px;transition:transform .18s}
+.card .go-btn .arrow{font-size:15px;transition:transform .18s}
 
-.flagrule{height:3px;border-radius:3px;margin:30px 0 0;
+/* Navy "coming" card */
+.card.soon{min-height:430px;border-style:dashed;display:flex;align-items:center;justify-content:center;
+  text-align:center;background:linear-gradient(160deg,#0f1420,#0a0d16)}
+.card.soon .poster{display:none}
+.card.soon .soon-in{padding:28px}
+.card.soon .theatre{position:static;display:inline-block;margin-bottom:14px}
+.card.soon .big{font-size:clamp(20px,3vw,26px);margin:6px 0 8px}
+.card.soon p{color:var(--muted);margin:0 auto;max-width:34ch}
+
+.flagrule{height:3px;border-radius:3px;margin:34px 0 0;
   background:linear-gradient(90deg,var(--saffron) 0 33%,rgba(255,255,255,.85) 33% 66%,var(--green) 66% 100%);
   opacity:.5}
 
@@ -135,7 +193,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .foot .links{display:flex;gap:18px;flex-wrap:wrap}
 .foot a{color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--ink)}
-.note{margin-top:14px;color:var(--dim);font-size:11.5px;line-height:1.6;max-width:740px}
+.note{margin-top:14px;color:var(--dim);font-size:11.5px;line-height:1.6;max-width:760px}
 .note code{color:var(--muted)}
 
 @media(max-width:640px){
@@ -143,6 +201,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
   .status span{display:none}
   .hb-cta{align-items:stretch;width:100%}
   .deploy-btn{justify-content:center}
+  .hero .hero-cap{padding-bottom:16px}
   .foot{flex-direction:column;align-items:flex-start;gap:12px}
 }
 </style>
@@ -157,72 +216,111 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 </header>
 
 <section class="hero">
-  <img class="art" src="/brand/warzone-keyart.jpg" alt="WARZONE Frontline — a Calibrex Game Studios production">
+  <img class="art" src="/brand/warzone-keyart.jpg" alt="WARZONE by Calibrex — a Calibrex Game Studios production">
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-cap">
+    <div>
+      <h1>Hold the line.</h1>
+      <p class="sub">Four theatres of browser-playable combat — and a salute to the forces who do it for real.</p>
+    </div>
+    <span class="opcount">Four operations · Navy inbound</span>
+  </div>
 </section>
 <div class="herobar">
   <div class="hb-text">
     <div class="hero-eyebrow"><span class="flagdot" aria-hidden="true"></span>Single-player · Browser Ops</div>
-    <p class="tag">Take the controls and run the frontline mission end to end — a living valley, AI squads and a route to clear. No account. No download. Just press deploy.</p>
+    <p class="tag">Pick an operation and drop straight in — living battlefields, AI foes and a mission to finish. No account. No download. Just press deploy.</p>
   </div>
   <div class="hb-cta">
     <a class="deploy-btn" href="/warzone-fpv.html">Deploy Now <span class="arrow">→</span></a>
-    <span class="cta-note">Runs in your browser · Keyboard + touch</span>
+    <span class="cta-note">Runs in your browser · Phone, tablet &amp; desktop</span>
   </div>
 </div>
 
+<section class="tribute" aria-labelledby="tribute-title">
+  <div class="eyebrow"><span class="flagdot" aria-hidden="true"></span>A Calibrex Tribute</div>
+  <h2 id="tribute-title">For those who hold the line.</h2>
+  <p>
+    WARZONE is a work of fiction — an arcade battleground you can jump into in seconds.
+    But the courage it salutes is real. From the frozen heights of Kargil to the seas,
+    skies and frontiers our forces guard every hour of every day, these operations are
+    Calibrex's small tribute to the soldiers, sailors and air warriors of the
+    <strong>Indian Armed Forces</strong>. We do not speak for them, and we never could —
+    we only stand, like the rest of the country, in gratitude. <span class="jaihind">Jai Hind.</span>
+  </p>
+  <div class="branches" aria-label="The three services">
+    <span class="branch-chip army"><i></i>Indian Army</span>
+    <span class="branch-chip navy"><i></i>Indian Navy</span>
+    <span class="branch-chip air"><i></i>Indian Air Force</span>
+  </div>
+  <p class="disclaimer">A fictional, unofficial arcade tribute. Not affiliated with, endorsed by, or representing the Indian Armed Forces or the Government of India.</p>
+</section>
+
 <div class="section-head">
   <h2>Select Operation</h2>
-  <span>Four operations · more incoming</span>
+  <span>Four live · Navy inbound</span>
 </div>
 
 <section class="deck">
   <a class="card" href="/warzone-fpv.html">
-    <span class="tag">Story Campaign · Solo Ops</span>
-    <div class="big">Frontline Operations</div>
-    <p>Enter the campaign and complete the frontline mission. Assisted stability, arcade handling, no damage model — built to be finished in one sitting.</p>
-    <div class="meta">
-      <span class="chip">Browser 3D</span>
-      <span class="chip">Keyboard + Touch</span>
-      <span class="chip">No install</span>
+    <div class="poster" style="background-image:url(/brand/posters/frontline.jpg)"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <span class="op">OP 01</span><span class="theatre">Ground</span>
+    <div class="body">
+      <span class="tag">Story Campaign · Solo Ops</span>
+      <div class="big">Frontline Operations</div>
+      <p>Enter the campaign and complete the frontline mission. Assisted handling, arcade feel — built to be finished in one sitting.</p>
+      <div class="meta"><span class="chip">Browser 3D</span><span class="chip">Touch + Keyboard</span><span class="chip">No install</span></div>
+      <span class="go-btn">Deploy Now <span class="arrow">→</span></span>
     </div>
-    <div class="go"><span class="go-btn">Deploy Now <span class="arrow">→</span></span></div>
   </a>
 
   <a class="card" href="/ironhold.html">
-    <span class="tag">Tactical FPS · Solo vs AI</span>
-    <div class="big">Operation Ironhold</div>
-    <p>Ten hostiles hold a container yard and you have three minutes. First-person tactical combat — M4, shotgun, sidearm and marksman rifle, armour and a live minimap.</p>
-    <div class="meta">
-      <span class="chip">Browser 3D</span>
-      <span class="chip">Mouse + Keyboard</span>
-      <span class="chip">No install</span>
+    <div class="poster" style="background-image:url(/brand/posters/ironhold.jpg)"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <span class="op">OP 02</span><span class="theatre">Ground</span>
+    <div class="body">
+      <span class="tag">Tactical FPS · Solo vs AI</span>
+      <div class="big">Operation Ironhold</div>
+      <p>Ten hostiles hold a container yard and you have three minutes. First-person tactical combat — M4, shotgun, sidearm and marksman rifle.</p>
+      <div class="meta"><span class="chip">Browser 3D</span><span class="chip">Touch + Mouse</span><span class="chip">No install</span></div>
+      <span class="go-btn">Breach Now <span class="arrow">→</span></span>
     </div>
-    <div class="go"><span class="go-btn">Breach Now <span class="arrow">→</span></span></div>
   </a>
 
   <a class="card" href="/fire-season.html">
-    <span class="tag">Air Combat · Dogfight</span>
-    <div class="big">Fire Season</div>
-    <p>Scramble a fighter jet through towering limestone islands. Boost, roll and flip, and shoot down the raiders before they burn the village below.</p>
-    <div class="meta">
-      <span class="chip">Browser 3D</span>
-      <span class="chip">Keyboard</span>
-      <span class="chip">No install</span>
+    <div class="poster" style="background-image:url(/brand/posters/fire-season.jpg)"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <span class="op">OP 03</span><span class="theatre">Air</span>
+    <div class="body">
+      <span class="tag">Air Combat · Dogfight</span>
+      <div class="big">Fire Season</div>
+      <p>Scramble a fighter through towering limestone islands. Boost, roll and flip, and shoot down the raiders before they burn the village below.</p>
+      <div class="meta"><span class="chip">Browser 3D</span><span class="chip">Touch + Keyboard</span><span class="chip">No install</span></div>
+      <span class="go-btn">Take Flight <span class="arrow">→</span></span>
     </div>
-    <div class="go"><span class="go-btn">Take Flight <span class="arrow">→</span></span></div>
   </a>
 
   <a class="card" href="/safed-sagar/">
-    <span class="tag">Air Combat · MiG-21 · Kargil</span>
-    <div class="big">Safed Sagar</div>
-    <p>Fly a MiG-21 over the real Himalayan terrain of the Kargil heights — strike ground targets and survive. Rendered with WebGPU where available, WebGL 2 otherwise.</p>
-    <div class="meta">
-      <span class="chip">Browser 3D</span>
-      <span class="chip">WebGPU / WebGL2</span>
-      <span class="chip">No install</span>
+    <div class="poster" style="background-image:url(/brand/posters/safed-sagar.jpg)"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <span class="op">OP 04</span><span class="theatre">Air · IAF</span>
+    <div class="body">
+      <span class="tag">Air Combat · MiG-21 · Kargil</span>
+      <div class="big">Safed Sagar</div>
+      <p>Fly a MiG-21 over the real Himalayan terrain of the Kargil heights — strike ground targets and survive. Built for phones with full touch controls.</p>
+      <div class="meta"><span class="chip">Browser 3D</span><span class="chip">Touch · WebGL2</span><span class="chip">No install</span></div>
+      <span class="go-btn">Scramble <span class="arrow">→</span></span>
     </div>
-    <div class="go"><span class="go-btn">Scramble <span class="arrow">→</span></span></div>
   </a>
+
+  <div class="card soon" aria-label="Naval operation coming soon">
+    <div class="soon-in">
+      <span class="theatre">Sea</span>
+      <div class="big">Naval Operation</div>
+      <p>A warship command is joining the fleet. The Navy takes the sea — inbound.</p>
+    </div>
+  </div>
 </section>
 
 <div class="flagrule" aria-hidden="true"></div>
@@ -237,6 +335,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
     <a href="https://calibrex.org/" rel="noopener">Calibrex</a>
   </div>
 </footer>
-<p class="note">Runs entirely in your browser — nothing is downloaded or installed. Built on open-source 3D technology; third-party components retain their own licenses (see <code>THIRD_PARTY_LICENSES</code>).</p>
+<p class="note">Runs entirely in your browser — nothing is downloaded or installed. A fictional, unofficial tribute, not affiliated with the Indian Armed Forces. Built on open-source 3D technology; third-party components retain their own licenses (see <code>THIRD_PARTY_LICENSES</code>).</p>
 
 </main></body></html>
