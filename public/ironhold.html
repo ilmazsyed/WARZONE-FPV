@@ -297,6 +297,17 @@
 </style>
 </head>
 <body>
+<div class="wz-rotate" aria-hidden="true"><div class="wz-rotate-dev">⟲</div><div class="wz-rotate-t">Rotate your device</div><div class="wz-rotate-s">WARZONE operations run in landscape.</div></div>
+<style>
+.wz-rotate{display:none}
+@media (orientation:portrait) and (pointer:coarse){
+.wz-rotate{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:radial-gradient(circle at 50% 38%,#0c1116,#05070a 78%);color:#e9f3ee;font-family:'Courier New',ui-monospace,monospace;letter-spacing:.06em}
+.wz-rotate-dev{font-size:56px;color:#6dffb8;animation:wzRot 2.4s ease-in-out infinite}
+.wz-rotate-t{font-size:18px;font-weight:700;text-transform:uppercase}
+.wz-rotate-s{font-size:12.5px;color:#9fdabf;max-width:24ch;line-height:1.5}
+}
+@keyframes wzRot{0%,55%{transform:rotate(0)}75%,100%{transform:rotate(90deg)}}
+</style>
 
 <canvas id="c"></canvas>
 
