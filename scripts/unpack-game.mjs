@@ -51,7 +51,7 @@ writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
 for (const old of ["apple-touch-icon.png", "apple-touch-icon-precomposed.png", "brand/calibrex-games-apple-touch.png", "brand/warzone-apple-touch.png"])
   copyFileSync(join(brandDir, "app-icon-180.png"), resolve(output, old));
 
-const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "huntersub/index.html", "velocity-isle/index.html", "voltline/index.html"]
+const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "huntersub/index.html", "velocity-isle/index.html", "voltline/index.html", "volt-4wd/index.html", "saltline/index.html", "wave-riders/index.html", "akiyama-line/index.html", "skyward/index.html"]
   .map(page => resolve(output, page));
 
 // Every page saves to a phone's home screen as the same app.

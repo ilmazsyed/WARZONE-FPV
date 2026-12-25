@@ -1,0 +1,131 @@
+/* Every screen: room for the longer English words. */
+.title-cn { letter-spacing: .02em; white-space: nowrap; font-size: clamp(40px, 5.6vw, 84px); }
+.title-en, .menu-sub { display: none; }
+.menu-facts .fact:nth-child(-n+3) { display: none; }
+.menu-utils { flex-wrap: wrap; justify-content: flex-end; }
+.menu-facts .fact, .menu-utils .chip-btn { white-space: nowrap; }
+.hud-help span:nth-child(n+7) { display: none; }
+.hud-help { left: 50%; right: auto; width: max-content; transform: translateX(-50%); bottom: 6px; }
+@media (min-width: 721px) and (pointer: fine) { .hud-bottom { bottom: 34px; } }
+
+/* Phone layout: a slim strip on top, a lever under each thumb, the road clear in between. */
+.touch .lever { display: none; }
+.touch-ui .modal-panel { zoom: 1.18; max-height: calc((100dvh - 16px) / 1.18) !important; }
+.touch-ui .rotate-hint { z-index: 90; }
+.touch-help { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; padding: 2px 0; }
+.touch-help b { color: var(--amber-soft); font-size: 12px; } .touch-help p { margin: 2px 0 0; color: var(--ink-soft); font-size: 11px; line-height: 1.45; }
+@media (max-height: 560px) {
+  .touch-ui.bare .hud > *, .touch-ui.bare .touch { opacity: 0 !important; }
+  /* menu */
+  .touch-ui .menu { display: grid; grid-template-rows: 1fr auto; padding: calc(16px + var(--safe-top)) calc(22px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(22px + var(--safe-left)); overflow: hidden; }
+  .touch-ui .menu.hidden { display: none; }
+  .touch-ui .menu-top, .touch-ui .title-en, .touch-ui .menu-guide, .touch-ui .menu-facts, .touch-ui .menu-hints { display: none; }
+  .touch-ui .menu-main { width: 100%; max-width: 900px; margin: auto; padding: 0; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); column-gap: 30px; grid-template-rows: auto auto auto 1fr; align-items: start; }
+  .touch-ui .menu-main > * { grid-column: 2; margin: 0; }
+  .touch-ui .menu-main .title-cn { grid-column: 1; grid-row: 1; font-size: clamp(34px, 6.4vw, 54px); letter-spacing: 0; line-height: 1; white-space: nowrap; }
+  .touch-ui .menu-main .eyebrow { grid-column: 1; grid-row: 2; margin-top: 8px; font-size: 11px; letter-spacing: .03em; }
+  .touch-ui .menu-main .menu-actions { grid-column: 1; grid-row: 3 / 6; margin-top: 16px; display: grid; gap: 8px; width: 100%; }
+  .touch-ui .menu-main .menu-actions .btn { width: 100%; min-height: 42px; font-size: 13px; letter-spacing: .02em; flex-direction: row; justify-content: center; gap: 10px; }
+  .touch-ui .menu-main .menu-actions .btn.hidden { display: none; }
+  .touch-ui .menu-main .menu-actions #startBtn { min-height: 48px; font-size: 15px; }
+  .touch-ui .menu-main .menu-mode { grid-row: 1; align-self: center; }
+  .touch-ui .menu-mode-btn { min-height: 34px; font-size: 12px; letter-spacing: 0; }
+  .touch-ui .menu-main .scenario-picker { grid-row: 2 / 4; margin-top: 8px; }
+  .touch-ui .scenario-chip { min-height: 52px; flex: 1; background: rgba(8,13,16,.72); } .touch-ui .menu-main .scenario-desc { color: #e9eeee; text-shadow: 0 1px 6px #000; } .touch-ui .scenario-extra .btn, .touch-ui .menu-mode-btn { background: rgba(8,13,16,.6); } .touch-ui .scenario-chip b { font-size: 13px; letter-spacing: 0; } .touch-ui .scenario-chip small { font-size: 11px; letter-spacing: 0; }
+  .touch-ui .menu-main .scenario-desc { grid-row: 4; margin-top: 8px; font-size: 12px; min-height: 32px; }
+  .touch-ui .menu-main .scenario-actions { grid-row: 5; margin-top: 8px; display: block; }
+  .touch-ui #morePlayBtn { display: none; }
+  .touch-ui .scenario-extra, .touch-ui .scenario-extra.hidden { display: flex !important; flex-wrap: wrap; gap: 6px; }
+  .touch-ui .scenario-extra .btn { flex: 0 0 auto; min-height: 32px; padding: 0 11px; font-size: 11.5px; letter-spacing: 0; }
+  .touch-ui .menu-bottom { display: block; margin: 8px 0 0; width: 100%; }
+  .touch-ui .menu-utils { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  .touch-ui .menu-utils .chip-btn { flex: none; height: 32px; padding: 0 11px; font-size: 11.5px; letter-spacing: 0; }
+  .touch-ui #codexBtn { display: none; }
+  .touch-ui #careerBtn small { display: none; }
+
+  /* driving: top strip */
+  .touch-ui .hud-top { top: calc(8px + var(--safe-top)); left: calc(10px + var(--safe-left)); right: calc(104px + var(--safe-right)); display: flex; flex-direction: row; justify-content: flex-start; gap: 6px; align-items: stretch; }
+  .touch-ui .line-card, .touch-ui .status-card { width: auto; height: 34px; padding: 0 11px; display: flex; flex-direction: row; align-items: center; gap: 10px; border-radius: 17px; background: rgba(7,13,17,.56); }
+  .touch-ui .line-head, .touch-ui .line-map, .touch-ui .mission-strip, .touch-ui .career-shift-strip, .touch-ui .cab-readout-label, .touch-ui .cab-stop-brake, .touch-ui .cab-door-readout { display: none !important; }
+  .touch-ui .line-next { margin: 0; padding: 0; border: 0; gap: 8px; font-size: 12px; white-space: nowrap; }
+  .touch-ui .line-next b { font-size: 12.5px; }
+  .touch-ui .cab-stop-readout { margin: 0; padding: 0; border: 0; gap: 8px; flex-wrap: nowrap; white-space: nowrap; }
+  .touch-ui .cab-stop-readout.hidden { display: none; }
+  .touch-ui #cabStopDist { display: none; }
+  .touch-ui #cabStopNotch { font-size: 12px; color: var(--amber-soft); } .touch-ui #cabStopDelta { font-size: 11px; }
+  .touch-ui .status-card .status-row { flex: none; border: 0 !important; padding: 0 !important; }
+  .touch-ui .status-copy { display: none; }
+  .touch-ui .signal-icon { flex-direction: row; width: auto; height: 20px; padding: 0 5px; gap: 3px; border-radius: 10px; }
+  .touch-ui .limit-sign { width: 26px; height: 26px; border-width: 3px; font-size: 10.5px; }
+  .touch-ui .hud-bottom, .touch-ui .hud.cab-view .hud-bottom { display: block; left: 50%; right: auto; bottom: calc(10px + var(--safe-bottom)); transform: translateX(-50%); }
+  .touch-ui .lever-card, .touch-ui .gauge-card, .touch-ui .speed-track, .touch-ui .speed-sub { display: none; }
+  .touch-ui .speed-card { width: auto; min-width: 92px; padding: 3px 14px; border-radius: 17px; background: rgba(7,13,17,.56); text-align: center; }
+  .touch-ui .speed-main { justify-content: center; } .touch-ui .speed-main b { font-size: 24px; line-height: 28px; } .touch-ui .speed-main span { font-size: 11px; }
+
+  /* driving: thumbs */
+  .touch-ui .touch-left, .touch-ui .touch-right { display: none; }
+  .touch-ui .touch .lever { display: flex; flex-direction: column; align-items: center; gap: 4px; position: absolute; bottom: calc(10px + var(--safe-bottom)); padding: 0 8px; pointer-events: auto; touch-action: none; }
+  .touch-ui .lever.brake { left: calc(8px + var(--safe-left)); --c: #ff8d74; } .touch-ui .lever.power { right: calc(8px + var(--safe-right)); --c: #67d7a0; }
+  .touch-ui .lever em { font-style: normal; font-size: 11px; color: #fff; text-shadow: 0 1px 4px #000; }
+  .touch-ui .lever .slot { position: relative; width: 50px; height: min(44vh, 168px); padding: 21px 0; border-radius: 25px; border: 1px solid rgba(255,255,255,.22); background: rgba(7,13,17,.42); display: flex; flex-direction: column-reverse; justify-content: space-between; align-items: center; }
+  .touch-ui .lever i { width: 16px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.28); } .touch-ui .lever i.on { background: var(--c); }
+  .touch-ui .lever b { position: absolute; left: 4px; bottom: calc(3px + var(--v, 0) * (100% - 46px)); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(240,244,244,.92); color: #10181c; font: 700 15px var(--mono); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .touch-ui .lever.held b { background: var(--c); }
+  .touch-ui .touch-mid { position: static; transform: none; display: contents; }
+  .touch-ui .touch-mid > button { position: absolute; width: 40px; height: 40px; border-radius: 50%; padding: 0; font-size: 0; display: grid; place-items: center; background: rgba(7,13,17,.5); pointer-events: auto; }
+  .touch-ui .touch-mid > button::before { content: ''; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .touch-ui [data-touch="pause"] { top: calc(5px + var(--safe-top)); right: calc(10px + var(--safe-right)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5h3v14H7zM14 5h3v14h-3z'/%3E%3C/svg%3E"); }
+  .touch-ui [data-touch="camera"] { top: calc(5px + var(--safe-top)); right: calc(56px + var(--safe-right)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+  .touch-ui [data-touch="horn"] { bottom: calc(12px + var(--safe-bottom)); right: calc(82px + var(--safe-right)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 10v4h4l8 5V5L7 10zM18.5 9a4 4 0 0 1 0 6'/%3E%3C/svg%3E"); }
+  .touch-ui .touch-mid > .more { bottom: calc(60px + var(--safe-bottom)); right: calc(82px + var(--safe-right)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E"); }
+  .touch-ui [data-touch="emergency"] { bottom: calc(12px + var(--safe-bottom)); left: calc(82px + var(--safe-left)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2h8l6 6v8l-6 6H8l-6-6V8zM7 10.5v3h10v-3z' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+  .touch-ui [data-touch="door"] { bottom: calc(60px + var(--safe-bottom)); left: calc(82px + var(--safe-left)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 3h7v18H4zM13 3h7v18h-7zM8 11v3M16 11v3'/%3E%3C/svg%3E"); }
+  .touch-ui .touch-mid > [data-touch="reverser"] { display: none; }
+  .touch-ui #app:has(.hud.shunt-mode) [data-touch="reverser"] { display: grid; bottom: calc(108px + var(--safe-bottom)); left: calc(82px + var(--safe-left)); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cpath d='M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4'/%3E%3C/svg%3E"); }
+  .touch-ui .cab-switches { display: none !important; z-index: 40; right: calc(132px + var(--safe-right)); bottom: calc(12px + var(--safe-bottom)); top: auto; transform: none; width: 268px; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 8px; border-radius: 14px; background: rgba(7,13,17,.86); }
+  .touch-ui .cab-switches.open { display: grid !important; }
+  .touch-ui .cab-switches button { width: auto; min-height: 36px; padding: 0 4px; font-size: 11px; letter-spacing: 0; }
+
+  /* driving: things that come and go */
+  .touch-ui .hud-side-left { left: 50%; right: auto; top: calc(48px + var(--safe-top)); bottom: auto; transform: translateX(-50%); width: 240px; }
+  .touch-ui .stop-guide { background: rgba(7,13,17,.56); } .touch-ui .guide-head span, .touch-ui .guide-tip { font-size: 11px; } .touch-ui .guide-head b { font-size: 13px; } .touch-ui .guide-brake { display: none; }
+  .touch-ui .toasts, .touch-ui .hud .toasts { top: calc(50px + var(--safe-top)); width: auto; max-width: 56vw; }
+  .touch-ui .stop-guide:not(.hidden) { margin: 0; } .touch-ui .hud:has(.stop-guide:not(.hidden)) .toasts { top: calc(122px + var(--safe-top)); }
+  .touch-ui .toast { font-size: 11.5px; } .touch-ui .toasts .toast:nth-last-child(n+2) { display: none; }
+  .touch-ui .pa-banner, .touch-ui .hud.cab-view .pa-banner { top: auto; bottom: calc(56px + var(--safe-bottom)); max-width: 46vw; font-size: 11.5px; border-radius: 14px; }
+  .touch-ui .tutorial-panel { top: calc(50px + var(--safe-top)); bottom: auto; width: min(400px, 54vw); padding: 9px 12px; background: rgba(7,13,17,.8); }
+  .touch-ui .tutorial-panel span { display: none; } .touch-ui .tutorial-panel p { font-size: 11.5px; } .touch-ui .tutorial-actions .btn { min-height: 32px; font-size: 11px; }
+  .touch-ui .hud:has(.tutorial-panel:not(.hidden)) .toasts, .touch-ui .hud:has(.tutorial-panel:not(.hidden)) .hud-side-left { display: none; }
+  .touch-ui .doors-panel, .touch-ui .hud.cab-view .doors-panel { bottom: calc(54px + var(--safe-bottom)); width: min(390px, 52vw); padding: 8px 12px; background: rgba(7,13,17,.72); }
+  .touch-ui .doors-stats > div:nth-child(3), .touch-ui .doors-stats > div:nth-child(4), .touch-ui .doors-note { display: none; }
+  .touch-ui .doors-head .btn { min-height: 36px; font-size: 12px; } .touch-ui .doors-head span { font-size: 13px; } .touch-ui .doors-stats { justify-content: space-between; gap: 8px; } .touch-ui .doors-stats span { font-size: 10px; letter-spacing: 0; } .touch-ui .doors-stats b { font-size: 12px; } .touch-ui .doors-note { font-size: 11px; }
+  .touch-ui .hud:has(.doors-panel:not(.hidden)) .pa-banner { display: none; }
+  .touch-ui .depart-hint { bottom: calc(56px + var(--safe-bottom)); font-size: 11.5px; } .touch-ui .hud:has(.pa-banner:not(.hidden)) .depart-hint { display: none; }
+  .touch-ui .shunt-panel { top: calc(48px + var(--safe-top)); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: min(400px, 52vw); padding: 8px 12px; background: rgba(7,13,17,.62); }
+  .touch-ui .shunt-meta span:nth-child(n+3), .touch-ui .shunt-contract, .touch-ui .shunt-guide { display: none; } .touch-ui .shunt-panel p { font-size: 11.5px; margin: 4px 0; } .touch-ui .shunt-meta { font-size: 11px; }
+  .touch-ui .shunt-panel .cab-door-btn { min-height: 34px; font-size: 12px; }
+  .touch-ui kbd { display: none; }
+  .touch-ui .overspeed-fx { font-size: 20px; }
+  .touch-ui .hud.cab-view .doors-panel:not(.hidden) { display: block !important; }
+  .touch-ui .doors-panel { animation: none; opacity: 1; z-index: 20; }
+  .touch-ui .combo-badge { top: 7px; right: auto; left: calc(100% + 6px); white-space: nowrap; font-size: 10.5px; }
+
+  /* windows */
+  .touch-ui .modal-panel { padding: 12px 18px; }
+  .touch-ui .modal-head { margin-bottom: 6px; } .touch-ui .modal-head h2, .touch-ui .modal-panel > h2 { font-size: 20px; letter-spacing: 0; margin: 0; }
+  .touch-ui .modal-eyebrow { display: none; }
+  .touch-ui .modal-close { width: 32px; height: 32px; position: absolute; top: 10px; right: 12px; z-index: 2; }
+  .touch-ui .help-panel { zoom: 1; max-height: calc(100dvh - 16px) !important; }
+  .touch-ui .help-scroll { max-height: none; overflow: visible; } .touch-ui .help-panel { overflow-y: auto; }
+  .touch-ui .help-panel .btn { min-height: 34px; font-size: 12px; }
+  .touch-ui .incident-panel { width: min(600px, 80vw); } .touch-ui .incident-panel > p { font-size: 11.5px; line-height: 1.45; margin: 4px 0 8px; }
+  .touch-ui .incident-options { grid-auto-flow: column; grid-auto-columns: 1fr; } .touch-ui .incident-option { padding: 9px 10px; align-content: start; } .touch-ui .incident-option span { font-size: 11px; line-height: 1.4; }
+  .touch-ui .pause-panel { width: min(460px, 84vw); } .touch-ui .pause-sub { display: none; }
+  .touch-ui .pause-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; } .touch-ui .pause-actions .btn { width: 100%; min-height: 36px; letter-spacing: 0; } .touch-ui .pause-actions .btn.primary { grid-column: 1 / -1; }
+  .touch-ui .audio-mix { padding: 6px 12px; gap: 3px; margin-top: 8px; width: 100%; } .touch-ui .audio-mix label { grid-template-columns: 92px 1fr 34px; letter-spacing: 0; }
+  .touch-ui .campaign-panel { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 4px 14px; width: min(620px, 80vw); height: calc((100dvh - 16px) / 1.18); overflow: hidden; }
+  .touch-ui .campaign-panel > h2, .touch-ui .campaign-panel > .modal-sub { grid-column: 1 / -1; margin: 0; font-size: 18px; } .touch-ui .campaign-panel > .modal-sub { font-size: 10.5px; }
+  .touch-ui .campaign-list { grid-column: 1; grid-row: 3 / 5; height: auto; max-height: none; margin: 4px 0 0; overflow-y: auto; }
+  .touch-ui .campaign-detail { grid-column: 2; grid-row: 3; margin: 4px 0 0; overflow-y: auto; } .touch-ui .campaign-detail ul li:nth-child(n+3) { display: list-item; } .touch-ui .campaign-detail p:last-child { display: block; }
+  .touch-ui .campaign-start { grid-column: 2; grid-row: 4; margin: 4px 0 0; }
+}

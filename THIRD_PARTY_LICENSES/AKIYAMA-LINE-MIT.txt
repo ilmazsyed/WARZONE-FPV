@@ -1,0 +1,55 @@
+Akiyama Line
+Changes: Translated into English; phone controls added.
+
+MIT License
+
+Copyright (c) 2026 Akiyama Line contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Akiyama Line: 3D models and textures
+Changes to all of them: simplified, compressed and recoloured for the game.
+Licence for each: Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+  “Transperth_a-series_90s_emu” by Mtafan, based on work by JoTrain, licensed under CC BY 4.0.
+    https://sketchfab.com/3d-models/transperth-a-series-90s-emu-742f4a075a4d4cb5803ef5dda5ec818e
+  “Bench Model Free” by Nicholas 3D, licensed CC BY 4.0.
+    https://www.fab.com/listings/e44502a7-c3dc-4bf2-896f-01396c5560ee
+  “Vintage Street Trash Bin” by dimension Dazzle, licensed CC BY 4.0.
+    https://www.fab.com/listings/12b2c3c9-1edd-4e91-acd4-df2ebaf3c4fa
+  “Street Lamp” by dimension Dazzle, licensed CC BY 4.0.
+    https://www.fab.com/listings/fa4d389e-818e-46d3-a78b-35eaa30de5bc
+  “Realistic Trees Pack of 2 Free” by Nicholas 3D, licensed CC BY 4.0.
+    https://www.fab.com/listings/b988606a-788e-4032-abf4-f50fccada472
+  “Bicycle Collection Free” by Nicholas 3D, licensed CC BY 4.0.
+    https://www.fab.com/listings/0dd4f277-143a-48ea-b9d4-025e7e2b2084
+  “[FREE] Pothos Potted Plant - Money Plant” by AllQuad, licensed CC BY 4.0.
+    https://www.fab.com/listings/e4628735-9b65-48de-8fec-751e2257aa69
+  “Queensland Rail EMU (Low Poly)” by Joshua Grech, licensed CC BY 4.0.
+    https://www.fab.com/listings/30085791-fb00-4e83-a3cc-f545f2659afb
+  “Dirty leaking concrete wall” by SKRUNDA, licensed CC BY 4.0.
+    https://www.fab.com/listings/3b5bc07b-fadb-488b-a9b8-9cf23084487a
+  “Train Ticket Gate” by nheitzman, licensed CC BY 4.0.
+    https://www.fab.com/listings/f5a534ea-e532-4bcc-8782-d4920300a1e2
+  “Low poly suitcase prop pack (5 variants)” by Lizard3D, licensed CC BY 4.0.
+    https://www.fab.com/listings/1b967312-b5f3-4b6b-8a5f-5bcd12f5f89d
+  “Bedside Wooden Clock” by Glowbox3D, licensed CC BY 4.0.
+    https://www.fab.com/listings/cd92a19a-013b-455a-9c0e-9b874e834ec0
+
+Background people by Quaternius, CC0 (https://quaternius.com/packs/backgroundposedhumans.html).

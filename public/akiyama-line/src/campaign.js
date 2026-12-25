@@ -1,0 +1,135 @@
+export const CAMPAIGN_STORAGE_KEY = 'akiyama-campaign-v1';
+
+// Ten short, ordered challenges. Each level has required goals (the gate to the
+// next level) and optional goals (stars). Settings feed buildCustomScenario().
+export const CAMPAIGN_LEVELS = [
+  {
+    id: 'begin',
+    title: 'First departure',
+    subtitle: 'Aokawa → Chabata → Kumomine',
+    settings: { start: 0, stops: 2, weather: 'clear', time: 'dusk', difficulty: 'standard', faults: 'off' },
+    hint: 'Set off gently with W. When the stopping guide appears, brake with A and put the front of the train by the mark. Press T for the doors.',
+    goals: [
+      { key: 'complete', label: 'Make two stops', required: true },
+      { key: 'score', label: 'Score 120 / 200', value: 120 },
+      { key: 'stop', label: 'Average stop error within 8 m', value: 8 },
+    ],
+  },
+  {
+    id: 'precision',
+    title: 'Precise stops',
+    subtitle: 'Four stations to practise your braking point',
+    settings: { start: 0, stops: 4, weather: 'clear', time: 'dusk', difficulty: 'standard', faults: 'off' },
+    hint: 'Brake lightly from 100 to 200 m out. The slower you go, the smaller the changes. Do not add power near the mark.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'score', label: 'Score 260 / 400', value: 260, required: true },
+      { key: 'stop', label: 'Average stop error within 4 m', value: 4 },
+      { key: 'overspeed', label: 'Never break the limit' },
+    ],
+  },
+  {
+    id: 'punctual',
+    title: 'On time',
+    subtitle: 'Four stations by the clock',
+    settings: { start: 0, stops: 4, weather: 'clear', time: 'dusk', difficulty: 'tight', faults: 'off' },
+    hint: 'Watch the door countdown and leave as soon as they close. Being on time matters more than top speed.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'punc', label: 'Average punctuality of 70', value: 70, required: true },
+      { key: 'score', label: 'Score 300 / 400', value: 300 },
+      { key: 'satisfaction', label: 'Average happiness of 70', value: 70 },
+    ],
+  },
+  {
+    id: 'rain',
+    title: 'Driving in rain',
+    subtitle: 'Wet rails, longer braking',
+    settings: { start: 0, stops: 4, weather: 'rain', time: 'dusk', difficulty: 'standard', faults: 'standard' },
+    hint: 'Less grip in the rain, so brake earlier than usual. Wipers start by themselves and headlights help.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'score', label: 'Score 280 / 400', value: 280, required: true },
+      { key: 'satisfaction', label: 'Average happiness of 65', value: 65 },
+      { key: 'overspeed', label: 'Never break the limit' },
+    ],
+  },
+  {
+    id: 'night',
+    title: 'Night Run',
+    subtitle: 'Headlights and station lamps at 21:40',
+    settings: { start: 0, stops: 4, weather: 'clear', time: 'night', difficulty: 'standard', faults: 'standard' },
+    hint: 'You see less at night. Turn on the lights early and remember where to brake for each station.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'score', label: 'Score 280 / 400', value: 280, required: true },
+      { key: 'emergency', label: 'Never use the emergency brake' },
+      { key: 'stop', label: 'Average stop error within 6 m', value: 6 },
+    ],
+  },
+  {
+    id: 'fault',
+    title: 'Handling faults',
+    subtitle: 'Frequent faults: learn to reset with F',
+    settings: { start: 0, stops: 4, weather: 'clear', time: 'dusk', difficulty: 'standard', faults: 'high' },
+    hint: 'Read each call from control before you choose. Reset power or door faults with F.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'score', label: 'Score 260 / 400', value: 260, required: true },
+      { key: 'incident', label: 'Handle at least one incident', value: 1 },
+      { key: 'satisfaction', label: 'Average happiness of 65', value: 65 },
+    ],
+  },
+  {
+    id: 'express',
+    title: 'Express on time',
+    subtitle: 'Two stops, tighter times',
+    settings: { base: 'express', start: 0, weather: 'clear', time: 'dusk', difficulty: 'tight', faults: 'off' },
+    hint: 'You only get two chances: run steadily between stations, then get both stops and times right.',
+    goals: [
+      { key: 'complete', label: 'Make both express stops', required: true },
+      { key: 'punc', label: 'Average punctuality of 75', value: 75, required: true },
+      { key: 'score', label: 'Score 160 / 200', value: 160 },
+      { key: 'stop', label: 'Average stop error within 3 m', value: 3 },
+    ],
+  },
+  {
+    id: 'fog',
+    title: 'Fog Loop',
+    subtitle: 'Poor visibility, signals show up late',
+    settings: { start: 0, stops: 4, weather: 'fog', time: 'dusk', difficulty: 'standard', faults: 'standard' },
+    hint: 'You cannot see far signals in fog. Slow down, leave more room to brake and keep the lights on.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'score', label: 'Score 300 / 400', value: 300, required: true },
+      { key: 'overspeed', label: 'Never break the limit' },
+      { key: 'satisfaction', label: 'Average happiness of 70', value: 70 },
+    ],
+  },
+  {
+    id: 'nightrain',
+    title: 'Rainy night',
+    subtitle: 'Rain and dark over the four hardest stations',
+    settings: { start: 0, stops: 4, weather: 'rain', time: 'night', difficulty: 'tight', faults: 'standard' },
+    hint: 'Everything at once: lights, wipers, wet braking and the clock. Prepare early for every station.',
+    goals: [
+      { key: 'complete', label: 'Make all four stops', required: true },
+      { key: 'score', label: 'Score 320 / 400', value: 320, required: true },
+      { key: 'satisfaction', label: 'Average happiness of 70', value: 70 },
+      { key: 'stop', label: 'Average stop error within 5 m', value: 5 },
+    ],
+  },
+  {
+    id: 'master',
+    title: 'Loop master',
+    subtitle: 'All six stations, aiming for 540',
+    settings: { start: 0, stops: 6, weather: 'clear', time: 'dusk', difficulty: 'standard', faults: 'standard' },
+    hint: 'The last level is about being steady: six stops, on time, on the mark, without the emergency brake.',
+    goals: [
+      { key: 'complete', label: 'Make all six stops', required: true },
+      { key: 'score', label: 'Score 540 / 600', value: 540, required: true },
+      { key: 'stop', label: 'Average stop error within 2 m', value: 2 },
+      { key: 'satisfaction', label: 'Average happiness of 85', value: 85 },
+    ],
+  },
+];

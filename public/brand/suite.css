@@ -72,6 +72,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; text
 .shelf { margin-top: 38px; padding: 26px 0 20px; display: grid; grid-template-columns: minmax(250px, 23vw) minmax(0, 1fr); align-items: center; }
 .shelf.action { background: linear-gradient(100deg, #b80f22 0, #5c0a1c 24%, #1b0713 52%, transparent 80%); }
 .shelf.racing { background: linear-gradient(100deg, #d9560b 0, #6b1f07 24%, #1e0a0b 52%, transparent 80%); }
+.shelf.trains { background: linear-gradient(100deg, #1273c9 0, #0b3d78 24%, #08182e 52%, transparent 80%); }
 .shelf.cards { background: linear-gradient(100deg, #0b8a6a 0, #064b45 24%, #071c20 52%, transparent 80%); }
 .shelf.casino { background: linear-gradient(100deg, #6d1fc4 0, #4a0f55 24%, #1b0720 52%, transparent 80%); }
 .shelf .say { padding: 0 12px 0 var(--gut); }
@@ -161,6 +162,7 @@ dialog::backdrop { background: #030205d9; }
   .shelf { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; padding: 22px 0 14px; }
   .shelf.action { background: linear-gradient(170deg, #b80f22 0, #4a0917 34%, transparent 88%); }
   .shelf.racing { background: linear-gradient(170deg, #d9560b 0, #571806 34%, transparent 88%); }
+  .shelf.trains { background: linear-gradient(170deg, #1273c9 0, #0a3263 34%, transparent 88%); }
   .shelf.cards { background: linear-gradient(170deg, #0b8a6a 0, #053c39 34%, transparent 88%); }
   .shelf.casino { background: linear-gradient(170deg, #6d1fc4 0, #3c0d4a 34%, transparent 88%); }
   .shelf .say { padding: 0 var(--gut); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; }
@@ -175,8 +177,8 @@ dialog::backdrop { background: #030205d9; }
   .flag { width: 76px; order: -1; }
   .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .foot span { flex: 1 0 100%; }
-  .tabs { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: #0b0810f7; border-top: 1px solid #ffffff17; }
-  .tabs a, .tabs button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11.5px; font-weight: 700; color: #978da6; text-decoration: none; }
+  .tabs { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); background: #0b0810f7; border-top: 1px solid #ffffff17; }
+  .tabs a, .tabs button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11px; font-weight: 700; color: #978da6; text-decoration: none; }
   .tabs svg { width: 24px; height: 24px; }
   .tabs [aria-current] { color: #fff; }
   .tabs [aria-current] svg { color: var(--red2); }
@@ -186,6 +188,7 @@ dialog::backdrop { background: #030205d9; }
 }
 @media (max-width: 720px) and (min-width: 480px) { .floor .grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-height: 520px) and (orientation: landscape) {
+  .btns .btn { min-height: 42px; padding: 0 16px; font-size: 14.5px; }
   .hero { min-height: 0; padding: 84px var(--gut) 36px; }
   .hero h1 { font-size: 40px; max-width: 9em; }
   .hero-t { max-width: 46vw; }
@@ -207,3 +210,5 @@ dialog::backdrop { background: #030205d9; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+@media (min-width: 721px) and (max-width: 980px) { .top nav { gap: 16px; font-size: 14px; } .top .logo img { height: 24px; } }
+.top nav a { white-space: nowrap; }

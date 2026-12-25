@@ -1,11 +1,11 @@
 # WARZONE by Calibrex
 
-**WARZONE** is a suite of forty-three browser games by **Calibrex Game Studios**, in four sections: **Action**,
-**Racing**, **Cards** and **Casino**. Nothing to download and no account.
+**WARZONE** is a suite of forty-eight browser games by **Calibrex Game Studios**, in five sections: **Action**,
+**Racing**, **Trains & Flight**, **Cards** and **Casino**. Nothing to download and no account.
 
 ## Play
 
-- `/` is the suite: all four sections, search, and a page for each game
+- `/` is the suite: all five sections, search, and a page for each game
 - `/casino/` holds only the casino games
 
 Both pages share `public/brand/suite.css` and `public/brand/suite.js`. The list of games, with their titles,
@@ -23,6 +23,14 @@ descriptions and links, is at the top of `suite.js`.
 
 - **Velocity Isle**, `/velocity-isle/`: open-world driving and quick races; source in `racing/velocity-isle/`
 - **Voltline**, `/voltline/`: combat racing on five tracks, solo; see `upstream/README.md`
+- **Volt 4WD**, `/volt-4wd/`: electric model cars on neon tracks
+- **Saltline**, `/saltline/`: comic-book coast racing
+- **Wave Riders**, `/wave-riders/`: boats on a moving sea
+
+**Trains & Flight** (see `upstream/README.md`)
+
+- **Akiyama Line**, `/akiyama-line/`: drive a commuter train round a lake
+- **Skyward**, `/skyward/`: fly between islands, through gates and into land
 
 **Cards** (`/cards/`, see `upstream/README.md`)
 

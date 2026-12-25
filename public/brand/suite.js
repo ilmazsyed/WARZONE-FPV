@@ -1,6 +1,6 @@
 /* WARZONE suite: the game list, the shelves on both pages, the game sheet and search. */
 (function () {
-  var A = 'Action', R = 'Racing', K = 'Cards', C = 'Casino';
+  var A = 'Action', R = 'Racing', T = 'Trains & Flight', K = 'Cards', C = 'Casino';
   // id, title, short label, where it lives, players and place, what it is, extra line, media
   var GAMES = [
     ['frontline', 'Frontline Operations', 'Story campaign', '/warzone-fpv.html', A, 'Fight through a first-person campaign across ground missions, then stay for the arcade modes.', '1 player · Touch, keyboard and mouse', 'video'],
@@ -10,6 +10,11 @@
     ['huntersub', 'Hunter Sub', 'Submarine', '/huntersub/', A, 'Stalk convoys from periscope depth. Read the bearing, lead the target, fire.', '1 player · Touch, keyboard and mouse', 'video'],
     ['velocity-isle', 'Velocity Isle', 'Open-world racing', '/velocity-isle/', R, 'Explore a whole island at speed, or line up for a quick race. Drift, use nitro and outrun the police.', '1 player · Touch, keyboard and gamepad', 'poster'],
     ['voltline', 'Voltline', 'Combat racing', '/voltline/', R, 'Five rivals, five tracks and a gun on the roof. Drift to charge your nitro, then open fire.', '1 player · Touch, keyboard and gamepad', 'poster'],
+    ['volt-4wd', 'Volt 4WD', 'Model car racing', '/volt-4wd/', R, 'Build a pocket-size electric racer and send it round neon tracks. Boost on the straights, hold on in the bends.', '1 player · Touch and keyboard', 'poster'],
+    ['saltline', 'Saltline', 'Comic-book racing', '/saltline/', R, 'Eight cars, sunny coast roads and a drawn world. Drift, slipstream and climb the grid.', '1 player · Touch and keyboard', 'poster'],
+    ['wave-riders', 'Wave Riders', 'Boat racing', '/wave-riders/', R, 'Real swell, real spray. Pick a boat, time your jumps and race out of the harbour.', '1 player · Touch and keyboard', 'poster'],
+    ['akiyama-line', 'Akiyama Line', 'Train driving', '/akiyama-line/', T, 'Take a commuter train round a lake in autumn. Read the signals, brake early and stop right on the mark.', '1 player · Touch, keyboard and gamepad', 'poster'],
+    ['skyward', 'Skyward', 'Free flight', '/skyward/', T, 'Fly a light aircraft between islands, thread the gates, then bring it home and land.', '1 player · Touch and keyboard', 'poster'],
     ['hearts', 'Hearts', 'Trick-taking', '/cards/hearts/', K, 'Dodge every heart and the queen of spades, or take them all and shoot the moon.', '4 players · Solo against bots, or with friends by room code', 'shot'],
     ['spades', 'Spades', 'Trick-taking', '/cards/spades/', K, 'Bid your tricks with a partner, then make them. Spades are always trump.', '4 players · Solo against bots, or with friends by room code', 'shot'],
     ['klondike', 'Klondike', 'Solitaire', '/cards/klondike/', K, 'The solitaire everyone knows, with a fresh deal every day.', '1 player · New deal every day', 'shot'],
@@ -74,7 +79,7 @@
   $$('.wall').forEach(function (w) {
     var c = w.getAttribute('data-cat'), all = [], html = '';
     /* on the main page, one from each section in turn, so no section crowds out the rest */
-    var sets = (c ? [c] : [A, C, R, K, C, A, K]).map(function (k) { return GAMES.filter(function (g) { return g.cat === k; }); });
+    var sets = (c ? [c] : [A, C, R, K, T, A, K]).map(function (k) { return GAMES.filter(function (g) { return g.cat === k; }); });
     for (var n = 0; all.length < 35; n++) { var set = sets[n % sets.length]; all.push(set[(Math.floor(n / sets.length) * (c || set.length < 3 ? 1 : 2) + (c ? 0 : n % sets.length)) % set.length]); }
     for (var col = 0; col < 5; col++) {
       html += '<div>';
@@ -157,7 +162,7 @@
   var look = function () {
     var q = box.value.trim().toLowerCase();
     var hit = GAMES.filter(function (g) { return !q || (g.title + ' ' + g.kind + ' ' + g.cat + ' ' + g.text).toLowerCase().replace('’', '').indexOf(q.replace(/['’]/g, '')) >= 0; });
-    res.innerHTML = hit.map(icon).join('') || '<p class="none">No game matches that. Try “racing”, “solitaire” or “slot”.</p>';
+    res.innerHTML = hit.map(icon).join('') || '<p class="none">No game matches that. Try “racing”, “train” or “solitaire”.</p>';
   };
   box.addEventListener('input', look);
   $('form', find).addEventListener('submit', function (e) { if (document.activeElement === box) { e.preventDefault(); var f = $('a', res); if (f && box.value) f.click(); } });

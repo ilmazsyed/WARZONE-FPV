@@ -1,0 +1,1111 @@
+1|Akiyama Line
+2|View from the train cab
+3|Akiyama Line
+4|Laying the track…
+5|Photo mode
+6|C to leave · drag to look · scroll to zoom
+7|Aokawa · 16:20
+8|Akiyama Line · Departure
+9|Train driving
+10|Akiyama Loop · 7.1 km · 6 stations
+11|Dusk 16:20 · Clear · Good visibility
+12|Train driving
+13|One commuter train, one line around the lake.
+14|Take the controls and make every stop land right on the mark.
+15|1 Pick a run
+16|2 Start driving
+17|3 Follow the guide
+18|Start driving
+19|Career levels
+20|Continue last run
+21|Kinds of run
+22|Loop
+23|Challenge
+24|Freight / branch
+25|Choose a run
+26|The full six-station loop, to the timetable.
+27|Dusk Loop
+28|6 stops · standard
+29|Dusk 16:20 · Clear · Express
+30|Aokawa, Matsutani and back. Two stops, tighter times.
+31|Express
+32|2 stops · tight
+33|Dusk 16:20 · Rain · Wet rails
+34|Six stations in steady rain. Wet rails need longer braking.
+35|Autumn Rain
+36|6 stops · wet rails
+37|Night 21:40 · Clear · Low visibility
+38|Six stations after dark, by station lamps and headlights.
+39|Night Run
+40|6 stops · night
+41|Dusk 16:20 · Clear · Matsutani yard
+42|Couple up, pull out, push into place and test the brakes. R changes direction.
+43|Yard Shunting
+44|Freight · shunting
+45|Dusk 16:20 · Clear · Matsutani branch
+46|Matsutani to the mine on a single track. Watch for the buffer stop at the end.
+47|Mine Branch
+48|Branch line
+49|More ▾
+50|Custom run
+51|Daily challenge
+52|Weekly challenge
+53|Best runs
+54|Upgrades
+55|Gold special
+56|Power
+57|Brake
+58|Drag
+59|Look
+60|View
+61|Photo
+62|Loop length
+63|Station gap
+64|Top limit
+65|Best score
+66|See achievements
+67|Achievements
+68|See collection
+69|Collection
+70|Beginner guide
+71|Daily goals
+72|Weekly goals
+73|Medals
+74|How to play
+75|Career shifts
+76|Weather: clear
+77|Sound: on
+78|Graphics: high
+79|Take the branch
+80|Lesson 1 / 4
+81|Next
+82|Skip
+83|Akiyama Loop
+84|Line map
+85|Close
+86|Next · Kumomine
+87|This run
+88|Stop at every station on time
+89|W for power, A to brake
+90|Stop mark
+91|Coast
+92|Brake —
+93|On time +0 s
+94|Doors open
+95|Boarding
+96|Close doors
+97|Signal
+98|Signal ahead
+99|Green · go
+100|Limit
+101|Next 120
+102|Kumomine
+103|Keep to the limit
+104|Braking distance
+105|Due —
+106|Driver tip
+107|Doors are open. Close them to get the departure signal.
+108|Score
+109|On time
+110|Grade 0.0‰
+111|Pull 0 kN
+112|Combo ×0
+113|Direction
+114|Direction lever
+115|Forward
+116|Neutral
+117|Reverse
+118|Power notch
+119|Brake notch
+120|Doors closed
+121|Hold to keep changing
+122|Brake pipe
+123|Cylinder
+124|Mode
+125|Safety on
+126|SHUNTING · MATSUTANI
+127|01 Couple
+128|Roll up to the wagons and stop just before the coupler (&lt; 0.5 m/s)
+129|To coupler
+130|Impact
+131|Cargo
+132|Damage
+133|Loading
+134|Empty
+135|Delivery
+136|Not yet
+137|Bay
+138|Queue
+139|Crane
+140|Idle
+141|Time
+142|Base pay
+143|Loading bonus
+144|Delivery bonus
+145|Damage cost
+146|Estimate
+147|Uncouple
+148|Load 0 s
+149|Unload
+150|Aokawa
+151|Spot on
+152|Close doors
+153|Stop error
+154|Time at stop
+155|On / off
+156|Happiness
+157|Passengers getting on and off…
+158|Pause
+159|Horn
+160|Doors
+161|Change direction
+162|Fault reset
+163|Headlights
+164|Wipers
+165|Cab light
+166|Pantograph
+167|Call for help
+168|Apologise
+169|Driver tip
+170|Control desk
+171|Space
+172|Emergency brake
+173|Cab switches
+174|Cab light
+175|Tip
+176|Doors closed · clear to depart
+177|Too fast
+178|Less power
+179|More power
+180|Direction
+181|Change view
+182|Stop
+183|Less brake
+184|More brake
+185|Your job
+186|Drive the commuter train around the Akiyama Loop: Chabata, Kumomine, Kohan, Tanihashi, Matsutani and back to Aokawa. The doors start closed, so add power to set off. At each station the doors open by themselves; close them with T once everyone is aboard. Mind the limits and signals, stop close to the mark, and be smooth and on time.
+187|01 Power
+188|change the power notch (0–8). Pull takes about 1.4 seconds to build, so start gently.
+189|02 Brake
+190|change the brake notch (0–7),
+191|releases quickly. Air brakes act with a delay both ways, so think ahead.
+192|03 Stop
+193|Watch the stopping guide as you near a station. At a standstill on the mark the doors open by themselves. Once boarding is done, press
+194|to close them and go.
+195|04 Emergency
+196|applies the emergency brake. When the train has stopped, press
+197|again to release it. Using it costs points.
+198|Gauges and signals
+199|Green means go, yellow means get ready to stop, red means stop. The departure signal clears once the doors are closed.
+200|Limits
+201|Limits change along the line. Going too fast sets off an alarm and costs points. Watch the boards and the next limit on screen.
+202|Brake pipe / cylinder
+203|The brake pipe sits at 600 kPa. More brake means lower pipe pressure and higher cylinder pressure. The emergency brake dumps it fast.
+204|Stopping
+205|Line the front of the train up with the stop mark. Within 0.5 m is perfect, 2 m is excellent, 5 m is good.
+206|Passengers
+207|Each station has its own crowd, which sets how long you wait. Accurate stops and fewer people left behind keep passengers happy. The clock starts when you first add power.
+208|Incidents
+209|You may meet signal faults, overheating, unwell passengers or a blocked crossing. Choose what to do when control calls. Delays, fines and happiness all count at the end.
+210|Shunting and other trains
+211|In Yard Shunting only,
+212|changes direction and
+213|uncouples. In normal service
+214|opens the control desk for the train ahead. Get too close and the train brakes itself and you are fined.
+215|Career shifts: plan three runs, then earn money and experience for score, happiness and energy use. Miss a station and the shift ends.
+216|Spend career money on upgrades in the depot. They last for good.
+217|Custom and daily
+218|Build your own run or take the daily challenge. Two people can share one device: one drives, the other presses
+219|to run the control desk.
+220|Views and more
+221|switches between the cab, outside and front views. Drag to look around the cab, scroll to zoom outside.
+222|Sound
+223|turns sound on or off.
+224|or
+225|pauses. The pause menu has volume, graphics and restart.
+226|Got it
+227|Level complete
+228|FIRST RUN
+229|Four things to get you moving
+230|Set off
+231|Hold
+232|to add power, then let go once the train is moving.
+233|Watch the signal
+234|Signals and limits are at the top right. Go on green, slow down early for yellow and red.
+235|Stop
+236|Watch the distance as you near a station, brake with
+237|and put the front of the train by the stop mark.
+238|Doors
+239|Once stopped, press
+240|to open the doors, and again when boarding is done:
+241|Press
+242|or the Tip button at any time for advice.
+243|Skip
+244|Paused
+245|The autumn wind waits outside the window.
+246|Carry on
+247|Weather: clear
+248|Sound: on
+249|Graphics: high
+250|Opening shot: on
+251|Restart
+252|Main menu
+253|Volume
+254|Main volume
+255|Music
+256|Announcements
+257|Tip: brakes take time to release, so do not let go too early at a station.
+258|CUSTOM RUN
+259|Pick the service, weather, time and timetable.
+260|Service
+261|Six stops
+262|Two-stop express
+263|Weather
+264|Clear
+265|Rain
+266|Fog
+267|Time
+268|Dusk
+269|Night
+270|Timetable
+271|Standard
+272|Tight
+273|Faults
+274|Frequent
+275|Stops
+276|6 stops
+277|4 stops
+278|2 stops
+279|Start at
+280|Aokawa
+281|Chabata
+282|Kumomine
+283|Kohan
+284|Tanihashi
+285|Matsutani
+286|Preset name
+287|Save preset
+288|Saved presets
+289|Load
+290|Delete
+291|Share code
+292|Custom run share code
+293|Make code
+294|Use code
+295|Two players: one drives, the other presses G to run the control desk.
+296|Start
+297|Cancel
+298|DEPOT
+299|Spend career money on improvements. They last for good and apply to every run.
+300|Money
+301|Back
+302|RECORDS
+303|Top five for each run, saved on this device.
+304|STATION MEDALS
+305|My best stops
+306|Your best stop at each station. Gold within 0.45 m, silver 0.9 m, bronze 1.5 m. Collect medals for rewards.
+307|Stations done
+308|DAILY GOALS
+309|Small goals for today
+310|Finish runs, make clean stops and earn money. New every day.
+311|Daily
+312|Weekly
+313|History
+314|COLLECTION
+315|Akiyama Line collection
+316|Trains, stations, cargo and lines you have seen. Rewards at 3, 6, 9 and 13.
+317|Found
+318|Entry
+319|Back to collection
+320|ACHIEVEMENTS
+321|Every perfect stop, punctual run and special job is kept here.
+322|Done
+323|Kinds of achievement
+324|All
+325|Freight
+326|Career
+327|SHIFT IN PROGRESS
+328|Give up this career shift?
+329|A single run clears your three-run plan and progress. Money and rank stay.
+330|Continue the shift
+331|Give up and start
+332|CAREER SHIFT
+333|Plan your shift
+334|Choose three runs. Each has its own pay and risk, settled at the end.
+335|Run 1
+336|Dusk Loop · ¥220
+337|Autumn Rain · ¥280
+338|Night Run · ¥320
+339|Express · ¥320
+340|Fog Loop · ¥300
+341|Run 2
+342|Run 3
+343|Start shift
+344|CONTROL DESK
+345|Other trains
+346|A train is running ahead.
+347|Our platform
+348|Platform 1
+349|Platform 2
+350|Back to automatic
+351|The other train runs at its usual speed
+352|Hold in the siding
+353|The other train gives way to you
+354|Let it go first
+355|The other train goes ahead, keep your distance
+356|Back to driving
+357|CONTROL CALLING
+358|Signal fault
+359|CAREER LEVELS
+360|Level by level, become an Akiyama driver
+361|Finish a level to open the next.
+362|Start level
+363|Loop complete
+364|Smooth and on time, like an old hand.
+365|Punctuality
+366|Speed
+367|Smoothness
+368|Total
+369|Energy
+370|Next level
+371|Next run
+372|Once more
+373|Please turn your phone
+374|The whole cab fits on a wide screen
+375|Mine End
+376|First departure
+377|Aokawa → Chabata → Kumomine
+378|Set off gently with W. When the stopping guide appears, brake with A and put the front of the train by the mark. Press T for the doors.
+379|Make two stops
+380|Score 120 / 200
+381|Average stop error within 8 m
+382|Precise stops
+383|Four stations to practise your braking point
+384|Brake lightly from 100 to 200 m out. The slower you go, the smaller the changes. Do not add power near the mark.
+385|Make all four stops
+386|Score 260 / 400
+387|Average stop error within 4 m
+388|Never break the limit
+389|On time
+390|Four stations by the clock
+391|Watch the door countdown and leave as soon as they close. Being on time matters more than top speed.
+392|Average punctuality of 70
+393|Score 300 / 400
+394|Average happiness of 70
+395|Driving in rain
+396|Wet rails, longer braking
+397|Less grip in the rain, so brake earlier than usual. Wipers start by themselves and headlights help.
+398|Score 280 / 400
+399|Average happiness of 65
+400|Headlights and station lamps at 21:40
+401|You see less at night. Turn on the lights early and remember where to brake for each station.
+402|Never use the emergency brake
+403|Average stop error within 6 m
+404|Handling faults
+405|Frequent faults: learn to reset with F
+406|Read each call from control before you choose. Reset power or door faults with F.
+407|Handle at least one incident
+408|Express on time
+409|Two stops, tighter times
+410|You only get two chances: run steadily between stations, then get both stops and times right.
+411|Make both express stops
+412|Average punctuality of 75
+413|Score 160 / 200
+414|Average stop error within 3 m
+415|Fog Loop
+416|Poor visibility, signals show up late
+417|You cannot see far signals in fog. Slow down, leave more room to brake and keep the lights on.
+418|Rainy night
+419|Rain and dark over the four hardest stations
+420|Everything at once: lights, wipers, wet braking and the clock. Prepare early for every station.
+421|Score 320 / 400
+422|Average stop error within 5 m
+423|Loop master
+424|All six stations, aiming for 540
+425|The last level is about being steady: six stops, on time, on the mark, without the emergency brake.
+426|Make all six stops
+427|Score 540 / 600
+428|Average stop error within 2 m
+429|Average happiness of 85
+430|First loop
+431|Finish one loop
+432|Textbook driver
+433|Earn an S grade
+434|To the millimetre
+435|Stop within 0.5 m
+436|Steady in the rain
+437|Finish Autumn Rain
+438|Finish the Express
+439|No emergencies
+440|Finish a loop without the emergency brake
+441|Every stop made
+442|Stop at every station on the run
+443|Night driver
+444|Finish the Night Run
+445|Happy passengers
+446|Average happiness of 95% in a run
+447|Shunter
+448|Finish one shunting job
+449|Star of the week
+450|Finish one weekly challenge
+451|Freight pro
+452|Meet one freight contract
+453|Well kept
+454|Service the train once
+455|First step
+456|Finish the first career level
+457|Akiyama graduate
+458|Finish all 10 career levels
+459|Branch driver
+460|Finish one Mine Branch run
+461|Load and deliver
+462|Load and unload once
+463|Akiyama collection
+464|Complete the collection
+465|Medal collector
+466|Earn a medal at all six stations
+467|Golden line
+468|Earn gold at all six stations
+469|The line's four-car commuter train.
+470|Mine Branch freight train
+471|Two cars between Matsutani and the mine.
+472|Take the junction at Matsutani.
+473|Six stations around the lake, from 16:20 at dusk.
+474|Matsutani to Mine End, single track, 430 m.
+475|Containers
+476|Standard boxes. 8 s to load, 6 s to unload.
+477|Load containers once.
+478|Steel coils
+479|Heavy. 10 s to load, 8 s to unload, and easily damaged by bumps.
+480|Load steel coils once.
+481|Precision gear
+482|Light. 12 s to load, 10 s to unload. No bumps at all.
+483|Load precision gear once.
+484|First look
+485|Regular
+486|Freight files
+487|The whole book
+488|Hold W to set off
+489|Hold W for power and let go at about 5 km/h. S takes power off.
+490|Read signals, brake early
+491|Signals and limits are at the top right. Near a station, brake with A and release with D. Aim to stop within 0.5 m.
+492|Open the doors
+493|Once stopped, open the doors with T and watch the boarding time.
+494|Close up and go
+495|When boarding is done, close the doors with T, then add power with W. Press ? for tips.
+496|Ore
+497|Mining gear
+498|Finish 10 runs
+499|Make 20 clean stops
+500|Earn ¥3000
+501|Finish 2 runs
+502|Make 5 clean stops
+503|Earn ¥600
+504|Collect 3 medals
+505|A medal at all six
+506|Gold at all six
+507|Trainee
+508|Second driver
+509|Driver
+510|Senior driver
+511|Instructor
+512|8 or fewer left behind
+513|Punctuality 70 or more
+514|Happiness 90% or more
+515|No speeding
+516|Storm pioneer
+517|Finish a gold storm special
+518|Fog rescuer
+519|Finish a night fog rescue special
+520|Gold special · Storm
+521|Gold special · Fog rescue
+522|Energy pack
+523|30% lower energy cost on every run
+524|Stronger brake pads
+525|Brakes build 18% faster and pull 6% harder
+526|Better traction
+527|6% more pull, easier starts uphill
+528|Comfort suspension
+529|35% less penalty for rough driving
+530|Signal fault · red
+531|The signal ahead has gone dark. Control asks what you want to do.
+532|Wait for the repair
+533|About 35 s late · no fine
+534|Control confirms the fault and lets you go after 35 seconds.
+535|Ask to pass it slowly
+536|40 km/h for 70 s · 5 s late · 12 point fine
+537|You pass the dead signal at 40 km/h. Control notes the risk.
+538|Power unit overheating
+539|The traction system keeps getting hotter. Full power may shut it down.
+540|Run on low power
+541|Less power for 45 s · 8 point fine
+542|Low power for 45 seconds cools the unit down.
+543|Stop and cool for 25 s
+544|About 25 s late · no fine · happiness +1
+545|The train stops to cool, then carries on.
+546|Unwell passenger
+547|A passenger has been taken ill. The guard asks you to decide.
+548|Stop at the nearest station
+549|About 30 s late · happiness -2
+550|The train stops at the nearest station and the passenger gets help.
+551|Ask for a doctor and carry on
+552|No delay · happiness -10 · 5 point fine
+553|The guard calls for a doctor on board as you carry on.
+554|Blocked crossing
+555|A car is stuck on the crossing ahead and the barriers are down.
+556|Emergency stop
+557|Emergency brake · no fine · happiness -2
+558|You stop before the crossing and go once it is clear.
+559|Sound the horn and creep past
+560|No delay · 15 point fine · happiness -8
+561|You creep over the crossing with the horn on. Control notes the risk.
+562|Overhead power lost
+563|The wire ahead has no power. Control asks what you want to do.
+564|Coast through and restart
+565|No power for 25 s · happiness -2
+566|The pantograph is back up after about 25 seconds.
+567|Wait for backup power
+568|About 70 s late · happiness +1
+569|Backup power is on, about 70 seconds late.
+570|Door fault · will not close
+571|A door on car 2 has jammed and will not lock.
+572|Reset it and close again
+573|About 15 s late · no fine
+574|The guard resets the door and you set off.
+575|Lock that door and carry on
+576|Room for 40 fewer · 8 point fine · happiness -6
+577|The door on car 2 is locked off and you carry on with less room.
+578|Wheels slipping
+579|The wheels spin on the wet rails and the train loses pull.
+580|Sand the rails, less power
+581|Less power for 8 s · 6 km/h lost · happiness -1
+582|Sand brings the grip back.
+583|Keep the power on
+584|15 km/h lost · 5 point fine · happiness -3
+585|The wheels keep spinning, the train slows and maintenance takes note.
+586|Connecting passengers
+587|Eight passengers are running to change trains. Can you wait a moment?
+588|Wait 18 seconds
+589|About 18 s late · happiness +4 · no fine
+590|All eight make it, and thank you from the carriage.
+591|Leave on time
+592|No delay · happiness −6 · 3 point fine
+593|You leave on time and they take the next train.
+594|Wheelchair passenger
+595|A passenger with a wheelchair needs time for the ramp.
+596|Put down the ramp
+597|About 15 s late · happiness +3 · no fine
+598|The staff put the ramp down and the passenger is safely aboard.
+599|Close at the usual time
+600|No delay · happiness −5 · 2 point fine
+601|The doors close as usual and the passenger takes the next train.
+602|Train photographers
+603|Two people are photographing trains and hope you will slow down a little.
+604|Slow down for the photo
+605|About 8 s late · happiness +2 · no fine
+606|You roll gently past to the sound of shutters.
+607|Pass at normal speed
+608|No delay · happiness −1 · no fine
+609|You pass as normal and they put their cameras away.
+610|Six-station loop · to the timetable
+611|Aokawa, Matsutani and back · two stops · tight times
+612|Six stations · steady rain · longer braking
+613|Fog Loop · poor visibility · six stops
+614|Night run · low visibility · six stops
+615|Mine Branch · single track · mind the buffer stop
+616|Shunting · couple → pull out → push in → brake test
+617|{0} · add power gently to depart
+618|W power / A brake / T doors · ? or Tip for help
+619|{0}. Doors closed. The express is about to depart.
+620|{0}. Doors closed. The train is about to depart.
+621|{0} The next station is {1}.
+622|Train only {0} m ahead · keep your distance
+623|Too close to the train ahead · emergency brake applied
+624|Track ahead is busy · Control
+625|A train is on the track {0} m ahead. Follow at a distance, ask it to wait in the siding, or slow down.
+626|Follow at a distance
+627|Limited speed · no fine · no stop
+628|Follow at a distance. The train ahead keeps moving.
+629|Ask it to wait
+630|Control moves it aside · no delay
+631|The train ahead takes the siding. You may pass.
+632|Slow down and wait
+633|About 25 s late · happiness -2
+634|You slow down and carry on once the track is clear.
+635|Express
+636|Six stops
+637|Rain
+638|· tight times
+639|Preset {0}
+640|Preset saved · {0}
+641|Preset deleted · {0}
+642|Finish the level before this one first
+643|Level {0}/{1} · {2}
+644|You missed a stop. Brake earlier and check the front of the train is within 30 m of the mark.
+645|Average stop error {0} m. Start light braking 100–200 m out and finish with small changes.
+646|Not punctual enough. Set off as soon as the doors close and hold a steady speed.
+647|Happiness was low. Brake more gently and give people time to board.
+648|Speeding costs points. Watch the limit on screen.
+649|You used the emergency brake. Brake earlier and avoid the last moment.
+650|This level needs one incident. Watch for calls from control, or press Y to call them.
+651|All goals met. Try for more stars.
+652|Level complete · {0} · that was the last one!
+653|Level complete · {0} · next level open
+654|Weekly challenge · W{0}
+655|· harder this week
+656|Daily challenge · {0}/{1}
+657|· tight times today
+658|Control: the train ahead will wait in the siding
+659|Control: the other train goes first
+660|Control: the other train is back on automatic
+661|The train is in good shape
+662|Not enough money · service costs ¥{0}
+663|Serviced · -¥{0}
+664|Fitted · {0}
+665|Top rank
+666|Akiyama legend
+667|Gold driver
+668|Service star
+669|Reliable driver
+670|Trainee
+671|Thick fog
+672|Slippery rails
+673|Dark, low visibility
+674|Two stops, tight times
+675|Finish or give up your career shift first
+676|Gold fog special · 6 or fewer left behind
+677|Gold storm special · 6 or fewer left behind
+678|Gold special · Night fog rescue · 50% more passengers
+679|Gold special · Storm rush hour · 50% more passengers
+680|{0} people left from the last run join this one · busier first stop
+681|Gold · {0}
+682|Gold storm run · 40% more passengers · brake early
+683|Night storm and fog · rescue run · very low visibility
+684|This run's contract: {0}
+685|Career shift {0}/{1} · {2}
+686|Next run · {0}/{1} · {2}
+687|Next run
+688|Run not completed · no pay
+689|Promoted · {0} (Lv{1})
+690|Back up to the start of the branch and stop before rejoining the main line
+691|Back on the Akiyama Loop · mind the signals
+692|Stop near the Matsutani junction to take the branch
+693|On the Mine Branch · stop at Mine End to finish
+694|Mine Branch · single track to Mine End · stop before the buffers
+695|Branch safety
+696|Back to main line
+697|{0} · deliver safely (damage ≤ {1}%, within 240 s)
+698|Yard limit 15 km/h · {0} {1} t · damage ≤ {2}% · couple up, then R to reverse
+699|W to roll up, stop just before the coupler (< 0.5 m/s)
+700|Coupled · press U to connect the brake hose
+701|R for reverse, then W to pull out at least 35 m
+702|R for forward, then W to push the wagons to the Matsutani mark
+703|Hold brake notch 3 or more to finish the brake test
+704|Brake test passed · press U or Uncouple to finish
+705|02 Hose
+706|03 Pull out
+707|04 Push in
+708|05 Brake test
+709|06 Uncouple
+710|W to roll up, {0} m to the coupler, then stop (< 0.5 m/s)
+711|R for reverse, then W to pull out {0} / 35 m
+712|R for forward, then W to push, {0} m to the mark
+713|Hold brake notch 3 or more {0} / 3.0 s
+714|Loaded · freight pay +¥{0}
+715|Delivered · freight pay +¥{0}
+716|Coupled · impact {0} m/s{1}{2} · connect the hose
+717|· points lost for impact
+718|· cargo damaged
+719|Clear · go forward and push the wagons into place
+720|Past the mark · the wagons hit the buffers and the cargo is damaged
+721|In place · {0} m off · hold brake notch 3 or more for the test
+722|Brake test passed · press U to uncouple and finish
+723|Too fast for the yard · limit 15 km/h
+724|Stop before loading
+725|Loading · {0} · about {1} s
+726|Stop before unloading
+727|Unloading · about {0} s
+728|Hose connected · R for reverse, then W to pull out 35 m
+729|Wipers {0}{1}
+730|on
+731|off
+732|· no rain now
+733|Emergency brake is on · power and brake are locked
+734|People are boarding. Close the doors with T when the time is up.
+735|Doors closed. When the signal clears, add power with W.
+736|Once you are moving, the Tip button gives advice for your speed, signals and next station.
+737|The emergency brake is on. Stop, then press Space again to release it.
+738|Too fast. Take off power or brake down to the limit.
+739|{0} mark in {1} m. Brake lightly and line up.
+740|{0} ahead. Think about your braking distance and watch for the mark.
+741|Stopped. Add power with W. At stations, open the doors with T.
+742|Keep to the limit and watch for signals and new limits.
+743|Tip · {0}
+744|Pantograph down · no power
+745|Pantograph up · power ready
+746|dim
+747|bright
+748|Cab light · {0}
+749|Headlights {0}
+750|Power fault reset · back to normal
+751|Door reset · full room again (+8 s)
+752|Nothing to reset
+753|Job done, but bumps, speed or time could be better.
+754|A clean job: gentle coupling, steady push, brake test first time.
+755|Smooth shunting with good control of bumps and time.
+756|Done. Couple and push a little more gently.
+757|Done. Watch your speed and the coupler.
+758|{0}% of the cargo damaged.
+759|{0} m off the mark.
+760|Safe delivery
+761|Freight contract met +¥{0}.
+762|Freight contract missed (damage {0}%, {1} s) · ¥{2}.
+763|Loaded +¥{0}.
+764|Delivered +¥{0}.
+765|Too fast {0} times
+766|Passed
+767|Not finished
+768|Gold special · Night fog rescue
+769|Gold special · Storm rush hour
+770|Rain is starting · allow for wet rails
+771|The rain has stopped
+772|Direction is locked in passenger service
+773|Direction: {0}
+774|Reverse · side view
+775|Emergency brake released · add power gently
+776|Doors open · close them first (T)
+777|Emergency brake on
+778|Emergency brake released · brake notch held
+779|The train must stop before the emergency brake can be released
+780|Stop on the mark to open the doors
+781|Please wait for passengers ({0} s more)
+782|Clearing the doors · one moment
+783|Something is caught in the doors · they opened again, close them once more
+784|the first station
+785|Doors blocked · one moment, then close them
+786|· fewer can board ({0}%)
+787|Stopped · doors releasing, T opens them (automatic in 1.6 s){0}
+788|Off the mark · some doors miss the platform, fewer can board ({0}%)
+789|First station · passengers are boarding…
+790|Everyone is aboard. Close the doors to go.
+791|Helping a passenger aboard · {0} s longer{1}
+792|· slower in the rain
+793|On {0} · off {1}
+794|{0} · doors open too long, control is waiting (+{1} s)
+795|{0} · {1} s more
+796|{0} · boarding done, T closes the doors.
+797|Doors open too long · {0} point fine
+798|Doors closed · next {0}
+799|Doors closed. The express is about to depart.
+800|Doors closed. The train is about to depart.
+801|This is {0}. Please leave by the doors on the left and mind the gap.
+802|· combo ×{0}
+803|Stop {0}{1} m · time {2}{3} s · {4} points{5}
+804|Someone grumbles about the bumpy ride · comfort −{0}
+805|{0} people could not board and will take the next train
+806|Helping a passenger aboard · {0} s longer
+807|{0} people from the last run have joined this one
+808|{0} complete · adding up
+809|Missed the mark
+810|{0} {1} · 0 points
+811|A bit of a scramble. The next lap will go better.
+812|Textbook driving: on time, smooth and exactly on the mark.
+813|Smooth and on time, like an old hand.
+814|Good overall. The stops could be a little tighter.
+815|Loop complete, but take the brakes and limits more calmly.
+816|Not completed: a station was missed, so there is no pay.
+817|Combo ×{0} · bonus +¥{1}.
+818|New best score!
+819|{0} points
+820|{0} points{1}
+821|· {0} left behind
+822|You can speak again in {0} s
+823|You apologise · passengers calm down (happiness +{0})
+824|You apologise · passengers settle (next stop +3)
+825|This run's incident is done or under way
+826|Stop before calling for help
+827|Call for help · Control
+828|The train has stopped. Try again, or send a rescue train?
+829|Try again
+830|Cancel · happiness -3
+831|Control notes a cancelled rescue.
+832|Wait for the rescue train
+833|90 s late · happiness -6
+834|The rescue train is on its way. Wait 90 seconds.
+835|Understood, control.
+836|A station on the Akiyama Loop.
+837|Make a stop at {0}.
+838|New in {0} h {1} min
+839|New in {0} min
+840|New in {0} d {1} h
+841|New in {0} h
+842|Goals met {0} days in a row · bonus +¥{1}
+843|Weekly goal done · {0} · +¥{1}
+844|All weekly goals done
+845|Medal reward · {0} · +¥{1}
+846|All medal rewards earned
+847|Daily goal done · {0} · +¥{1}
+848|All goals for today done
+849|Collection reward · {0} · +¥{1}
+850|Akiyama collection complete
+851|Added to collection · {0}
+852|The saved run cannot be used. Please start a new one.
+853|Last run restored
+854|Green
+855|Red
+856|Yellow
+857|Passed a red signal{0} · emergency brake applied · 30 point fine
+858|· signal {0}
+859|Line up with the mark, brake lightly
+860|Nearly there, hold the brake steady
+861|Start braking
+862|Hold this brake
+863|Try notch {0}
+864|On time {0}{1} s
+865|Shunting in progress.
+866|Boarding. You can close the doors in {0} s.
+867|Everyone is aboard. Close the doors with T for the departure signal.
+868|The emergency brake is on. Stop, then press Space again to release it.
+869|Too fast! Take off power and brake now.
+870|Wet rails · less grip, so brake early.
+871|Mind the limit. There may be checks ahead.
+872|Doors are open, so power is locked.
+873|Stopped. Add power to set off; it takes a moment to build.
+874|60 km/h in the tunnel. Watch the signals.
+875|Brake early. The stop mark is on the right of the platform.
+876|High power notch. Do not go over the limit.
+877|Keep the brake on so the train cannot roll, then go on the signal.
+878|Keep to the limit and watch for signals and new limits.
+879|Mine End · unloading {0} · {1} s
+880|Branch run done · {0} · {1} m off · {2} s · +¥{3}
+881|Departing · next {0}
+882|Speed control · brakes applied
+883|Too fast! Limit {0} km/h
+884|We will soon arrive at {0}. Please get ready to leave the train.
+885|{0} m to the mark · {1}
+886|get ready to stop
+887|brake harder
+888|watch your braking point
+889|No overhead power
+890|Low power
+891|Safety brake
+892|Ready
+893|Choose a run to start
+894|W for power, A to brake, T for the doors.
+895|Level {0} / {1}
+896|To pass: {0}
+897|Shunting job
+898|Couple → pull out → push in → brake test
+899|Follow the steps in the panel. U connects the hose, R changes direction.
+900|Finished
+901|See the results and get ready for the next run
+902|Go to the main menu to pick a level or drive again.
+903|Finish this run on time
+904|W for power, A to brake.
+905|At the station
+906|{0} · boarding
+907|When the time is up, close the doors with T{0}
+908|Ready to go
+909|{0} · doors closed
+910|Wait for the signal, then add power with W.
+911|Stop at {0} stations on time
+912|Next {0} · {1} m · brake with A at the mark
+913|Autumn
+914|Surveying the loop…
+915|Loading stone, grass and stations…
+916|Planting trees and filling the lake…
+917|Building the train and cab…
+918|Ready
+919|Aokawa · {0}
+920|{0} · Departure
+921|Cab view
+922|Carriage view
+923|Outside view
+924|Front view
+925|Controller connected · LT power / RT brake / A horn / B doors / Y view / Start pause
+926|Could not load: {0}
+927|Line limit
+928|Tunnel limit
+929|Curve limit
+930|Station limit
+931|Temporary limit
+932|Akiyama Loop · Timetable
+933|Driver's cab · check the notices
+934|AKIYAMA LINE
+935|Emergency exit
+936|In an emergency press the button by the door
+937|Train monitor
+938|Normal
+939|Speed
+940|Power
+941|Brake
+942|Open
+943|Mode
+944|Coast
+945|Akiyama Loop
+946|Next {0}
+947|Waiting
+948|Due
+949|Timing
+950|Curve limit
+951|Tight curve
+952|Perfect stop
+953|Good stop
+954|Off the mark
+955|Missed the mark
+956|To the second
+957|Slightly off
+958|Late
+959|Very late
+960|Code made
+961|Code not valid
+962|Code loaded
+963|Less ▴
+964|{0}
+965|{0} notch {1}
+966|· next stop
+967|{0} km away{1}
+968|Due {0}
+969|Not on this run
+970|Akiyama Loop · {0} km · {1} stations
+971|Not found
+972|Keep driving and exploring to find this.
+973|How to unlock: {0}
+974|Keep driving and exploring.
+975|Found
+976|Fitted
+977|Train service
+978|Wear {0}% · emergency stops and speeding add wear
+979|Good shape
+980|Nothing yet. Finish a run first.
+981|¥{0} · {1} Lv{2} · XP {3}/{4} · {5} · contracts in a row {6} · badges {7} · rain, night and express pay more
+982|No presets yet
+983|· at {0} ({1} s)
+984|· next {0} in about {1} m
+985|Train ahead about {0} m · {1} km/h{2} · you have platform {3}
+986|All {0} levels done · ★ {1} / {2} · go for three stars
+987|{0} / {1} levels done · ★ {2} / {3} · finish a level to open the next
+988|· best {0}
+989|Last level ·
+990|Next up
+991|Play again
+992|Choose
+993|Preview
+994|Level {0} / 10
+995|To pass
+996|Extra goals
+997|Night
+998|{0} stops
+999|Faults
+1000|Best score {0}
+1001|Not finished yet
+1002|Finish the one before
+1003|Play again
+1004|GOAL HISTORY
+1005|WEEKLY GOALS
+1006|Goals you have claimed
+1007|Small goals for the week
+1008|Last {0} claims, ¥{1} in all.
+1009|Finish runs, make clean stops and earn money. New every Monday.
+1010|{0} more days in a row for ¥{1}
+1011|All streak rewards earned
+1012|{0} days in a row
+1013|Done today ·
+1014|Nothing claimed yet. Finished goals are kept here.
+1015|{1} / {2} · reward ¥{3}
+1016|Claimed
+1017|Claim
+1018|Going
+1019|Gold
+1020|Silver
+1021|Bronze
+1022|Average best
+1023|Best stop: {0} · {1} m (1st)
+1024|No stops yet. Your first one goes on the board.
+1025|Rewards
+1026|Paid at once
+1027|G
+1028|S
+1029|B
+1030|None yet
+1031|Shunting
+1032|W forward
+1033|U connect
+1034|R + W back
+1035|04 Push in
+1036|R + W forward
+1037|05 Brakes
+1038|A ≥ notch 3
+1039|Loading
+1040|Loaded
+1041|Unloading
+1042|Delivered
+1043|Bay {0}
+1044|Busy
+1045|Connect hose
+1046|Loading {0} / {1} s
+1047|Load
+1048|Unloading {0} / {1} s
+1049|Opening shot: {0}
+1050|Continue shift {0}/{1}
+1051|¥{0} · {1} · {2} runs done
+1052|Lesson {0} / {1}
+1053|Achievement
+1054|Best stop {0} m
+1055|Sound: off
+1056|Sound: {0}
+1057|Weather: {0}
+1058|Weather: {0}
+1059|High
+1060|Medium
+1061|Low
+1062|Graphics: {0}
+1063|Graphics: {0}
+1064|Next · {0}{1}
+1065|· platform {0}
+1066|Yellow · get ready to stop
+1067|Red · stop
+1068|{0} m ahead · {1}
+1069|Grade {0}‰
+1070|Pull {0} kN
+1071|Combo ×{0}
+1072|Brake {0} m
+1073|{0} mark
+1074|Due {0} · {1}
+1075|Doors open · power locked
+1076|· {0} s over
+1077|↑{0} / ↓{1} · aboard {2}{3}
+1078|· {0} left behind
+1079|· comfort −{0}
+1080|↑{0} / ↓{1} · {2}
+1081|Open doors
+1082|Boarding {0} s
+1083|Not completed · shift over · no pay · ¥{0} · {1} Lv{2}
+1084|{0} ¥{1} · +{2} XP · total ¥{3} · {4} Lv{5}{6}{7}
+1085|Shunting pay
+1086|Pay
+1087|· rank bonus +{0}%
+1088|· repairs ¥{0}
+1089|· contract “{0}” {1}{2} · streak {3}{4} · {5}
+1090|met
+1091|missed
+1092|· freight contract “{0}” {1}{2}
+1093|· special bonus +¥{0}
+1094|· new badge “{0}”
+1095|· shift done, ¥{0} in all
+1096|· run {0}/{1}
+1097|All levels done. Go for three stars.
+1098|Level {0} is open.
+1099|Not passed yet. Check the goals and try again.
+1100|Incidents · {0}
+1101|· -{0} points
+1102|Next run · {0}
+1103|STOP MARK
+1104|AKIYAMA LINE
+1105|Matsutani Yard
+1106|DRINKS
+1107|AKIYAMA LINE
+1108|On time · smooth · every stop
+1109|CROSSING
+1110|Loop train
+1111|Next  {0}
