@@ -95,6 +95,84 @@
     w.innerHTML = html;
   });
 
+  /* ---- the featured slideshow on the home page ----
+     Safed Sagar always opens it. The other places go to the best-looking games in LOOKERS: a new line-up every day, by itself.
+     To feature another game, add its id to LOOKERS and a 1600 x 900 picture at brand/hero/<id>.webp. */
+  var STAR = 'safed-sagar', EACH = 3000, PLACES = 5;
+  var LOOKERS = ['last-rites', 'akiyama-line', 'whisker-valley', 'volt-4wd', 'meridian-line', 'apex-descent', 'felt-and-brass', 'saltline'];
+  // where to centre the picture on a phone, which only shows the middle part of it
+  var FOCUS = { 'last-rites': 50, 'akiyama-line': 86, 'whisker-valley': 54, 'volt-4wd': 72, 'meridian-line': 66, 'apex-descent': 72, 'felt-and-brass': 56, saltline: 50 };
+  $$('.show').forEach(function (el) {
+    var now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    var list = [STAR];
+    for (var i = 0; i < PLACES; i++) list.push(LOOKERS[(day * PLACES + i) % LOOKERS.length]);
+    var box = $('.slides', el);
+    list.slice(1).forEach(function (id) {
+      var g = by[id];
+      box.insertAdjacentHTML('beforeend', '<div class="slide" role="group" aria-roledescription="slide" aria-label="' + g.title + '"><img data-src="/brand/hero/' + id + '.webp" alt="" width="1600" height="900" style="object-position:' + (FOCUS[id] || 50) + '% 50%"><a class="over" href="' + g.url + '" data-g="' + id + '" aria-label="About ' + g.title + '"></a>' +
+        '<div class="cap"><h2>' + g.title + '</h2><p class="kind">' + g.kind + '</p><p class="txt">' + g.text + '</p><a class="btn red" href="' + g.url + '" data-play="' + id + '">Play now</a></div></div>');
+    });
+    var bar = document.createElement('div');
+    bar.className = 'dots';
+    bar.innerHTML = '<button class="hold"></button>' + list.map(function (id) { return '<button class="dot" aria-label="Show ' + by[id].title + '"><i></i></button>'; }).join('');
+    el.appendChild(bar);
+    var slides = $$('.slide', box), dots = $$('.dot', bar), hold = $('.hold', bar), at = 0, timer = 0, stopped = calm, near = true, turn = 0;
+    var PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
+    var GO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+    var load = function (n) { var m = $('img', slides[n]); if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } return m; };
+    var next = function (n) { return (n + slides.length) % slides.length; };
+    // the 3 seconds only count while someone can see the slideshow
+    var idle = function () { return stopped || !near || document.hidden || !!$('dialog[open]') || !!el.querySelector('.slides :focus-visible'); };
+    var run = function () {
+      clearTimeout(timer);
+      var wait = idle();
+      dots.forEach(function (d, n) { d.className = 'dot' + (n === at ? ' on' : ''); if (n === at) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      el.classList.toggle('still', wait);
+      hold.innerHTML = stopped ? GO : PAUSE;
+      hold.setAttribute('aria-label', stopped ? 'Play the slideshow' : 'Pause the slideshow');
+      if (wait) return;
+      void dots[at].offsetWidth; // start the line again from nothing
+      dots[at].classList.add('go');
+      load(next(at + 1));
+      timer = setTimeout(function () { go(at + 1); }, EACH);
+    };
+    var go = function (n) {
+      n = next(n);
+      var mine = ++turn, m = load(n);
+      clearTimeout(timer);
+      var show = function () {
+        if (mine !== turn) return;
+        at = n;
+        slides.forEach(function (s, k) { s.classList.toggle('on', k === at); s.inert = k !== at; });
+        run();
+      };
+      // never fade to a picture that has not arrived; one that cannot be loaded is passed over
+      if (m.complete && m.naturalWidth) show();
+      else if (m.decode) m.decode().then(show, function () { if (mine === turn && !m.naturalWidth && n !== 0) go(n + 1); else show(); });
+      else show();
+    };
+    slides.forEach(function (s, k) { s.inert = k !== 0; });
+    dots.forEach(function (d, n) { d.onclick = function () { go(n); }; });
+    hold.onclick = function () { stopped = !stopped; run(); };
+    var x0 = null, y0 = 0, swiped = false;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; go(at + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+    box.addEventListener('click', function (e) { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+    $$('[data-play]', box).forEach(function (a) { a.addEventListener('click', function () { played(a.getAttribute('data-play')); }); });
+    document.addEventListener('visibilitychange', run);
+    document.addEventListener('close', function () { setTimeout(run); }, true);
+    document.addEventListener('click', function () { setTimeout(function () { if ($('dialog[open]')) run(); }); });
+    box.addEventListener('focusin', run);
+    box.addEventListener('focusout', function () { setTimeout(run); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var on = es[es.length - 1].intersectionRatio > 0.3; if (on !== near) { near = on; run(); } }, { threshold: [0, 0.3, 0.6] }).observe(el);
+    run();
+  });
+
   /* ---- arrows on wide screens ---- */
   $$('.rail').forEach(function (r) {
     var host = r.closest('.row');
