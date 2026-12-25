@@ -34,15 +34,30 @@ authored directly in each file's `<head>`. Neither game exposes a competing stud
 credit in its interface; the required upstream MIT copyright notices are retained in a source comment
 and in `THIRD_PARTY_LICENSES/`.
 
-## Build and deploy
-
-The Vite build is the deployment pipeline. Render static-site settings:
-
-- Build: `npm install && npm run build`
-- Publish directory: `dist`
+## Build
 
 `npm run build` type-checks, runs Vite (which copies `public/` into `dist/`), then unpacks the game
-archive and applies the release branding.
+archive and applies the release branding. The built site is `dist/` (publish directory for any static
+host).
+
+## Deploy — Cloudflare Worker at games.calibrex.org
+
+The site is served by a Cloudflare Worker with Static Assets (`wrangler.jsonc`, Worker `warzone`,
+custom domain `games.calibrex.org`).
+
+Deploy with GitHub Actions (`.github/workflows/deploy-games.yml`): add a repository secret
+`CLOUDFLARE_API_TOKEN` (scopes: Account › *Workers Scripts: Edit*, and for the custom domain
+Zone › *Workers Routes: Edit* + *DNS: Edit* on `calibrex.org`), then run the **Deploy
+games.calibrex.org** workflow (or push to `main`). To deploy locally instead:
+
+```sh
+npm run build
+CLOUDFLARE_API_TOKEN=<token> npx wrangler deploy
+```
+
+> Deploy cannot run from the Claude Code sandbox: its egress proxy rewrites the `Authorization`
+> header on Cloudflare API calls, which invalidates wrangler's short-lived asset-upload token
+> (`POST /workers/assets/upload` → 401). GitHub Actions and local machines are unaffected.
 
 ## Licensing and attribution
 

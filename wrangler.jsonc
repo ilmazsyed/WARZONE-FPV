@@ -1,0 +1,23 @@
+{
+  // WARZONE by Calibrex — static site served by a Cloudflare Worker (Static Assets)
+  // on https://games.calibrex.org.
+  //
+  // Deploy does NOT run from the Claude sandbox: its egress proxy rewrites the
+  // Authorization header on every Cloudflare API call, which clobbers the
+  // short-lived asset-upload token wrangler needs (POST /workers/assets/upload
+  // -> 401). Deploy from GitHub Actions (.github/workflows/deploy-games.yml) or
+  // locally: `npm run build && npx wrangler deploy` with a CLOUDFLARE_API_TOKEN
+  // that has "Workers Scripts: Edit" (and, for the custom domain, "Workers
+  // Routes: Edit" + "DNS: Edit" on the calibrex.org zone).
+  "name": "warzone",
+  "account_id": "c28fbe321ea919d0a2c9f4bffb5e6eb6",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "games.calibrex.org", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,38 @@
+name: Deploy games.calibrex.org
+
+# Builds the WARZONE by Calibrex site and deploys it to the `warzone` Cloudflare
+# Worker (Static Assets), served at https://games.calibrex.org.
+#
+# Requires one repository secret: CLOUDFLARE_API_TOKEN — a Cloudflare API token
+# with "Account › Workers Scripts: Edit" and, so the custom domain can be
+# created, "Zone › Workers Routes: Edit" and "Zone › DNS: Edit" on calibrex.org.
+# The account id is set in wrangler.jsonc.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - public/**
+      - scripts/**
+      - wrangler.jsonc
+      - package.json
+      - package-lock.json
+      - .github/workflows/deploy-games.yml
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
