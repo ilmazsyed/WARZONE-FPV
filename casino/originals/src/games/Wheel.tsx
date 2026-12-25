@@ -81,7 +81,7 @@ export default function Wheel() {
               ))}
               <circle cx="100" cy="100" r="91" fill="url(#shade)" />
               <circle cx="100" cy="100" r="22" fill="url(#hub)" stroke="#5a3407" strokeWidth="2" />
-              <path d="M90 93l4 14 6-11 6 11 4-14" fill="none" stroke="#a1172a" strokeWidth="3.600" strokeLinejoin="round" strokeLinecap="round" />
+              <path d="M8.3 11.2Q0.0 0.0 13.9 0.0L58.5 0.0Q62.0 0.0 64.1 2.8L132.9 95.8Q136.0 100.0 132.9 104.2L64.1 197.2Q62.0 200.0 58.5 200.0L13.9 200.0Q0.0 200.0 8.3 188.8L70.9 104.2Q74.0 100.0 70.9 95.8ZM136.2 2.4Q138.0 0.0 141.0 0.0L188.1 0.0Q200.0 0.0 192.9 9.6L145.3 73.9Q140.5 80.4 135.7 73.9L112.1 42.1Q109.5 38.5 112.1 34.9ZM112.1 165.1Q109.5 161.5 112.1 157.9L135.7 126.1Q140.5 119.6 145.3 126.1L192.9 190.4Q200.0 200.0 188.1 200.0L141.0 200.0Q138.0 200.0 136.2 197.6Z" transform="translate(89 89) scale(.11)" fill="#a1172a" />
             </svg>
           </div>
           {out.node}

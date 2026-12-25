@@ -233,7 +233,7 @@ export default function App() {
   const statusColor = { hosting: 'bg-emerald-400', connected: 'bg-emerald-400', connecting: 'bg-amber-300', reconnecting: 'bg-rose-400' }[status];
   const share = async () => {
     try {
-      if (navigator.share) await navigator.share({ title: "WARZONE Casino", text: `Join my poker room ${game.roomCode}`, url });
+      if (navigator.share) await navigator.share({ title: "Games.calibrex", text: `Join my poker room ${game.roomCode}`, url });
       else {
         await navigator.clipboard.writeText(url);
         setToast({ text: 'Invite link copied', error: false });

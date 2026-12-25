@@ -10,3 +10,4 @@
 @keyframes wzRot{0%,55%{transform:rotate(0)}75%,100%{transform:rotate(90deg)}}
 
 .project-links{display:none!important}
+.about-panel{display:none!important}@media (pointer:coarse) and (max-height:520px){.menu-shell{padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));gap:12px;align-content:start}.menu-shell .hero-panel,.menu-shell .guide-panel{padding:14px 20px}.menu-shell h1{font-size:30px;line-height:1.1;margin:0}.menu-shell .brand-row p{margin:2px 0 0;font-size:13px}.menu-shell .game-intro{margin:8px 0 0;font-size:14px;line-height:1.4;max-width:none}.menu-shell .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;margin:12px 0}.menu-shell .check-row{align-self:end;min-height:42px}}

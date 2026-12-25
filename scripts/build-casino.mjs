@@ -45,7 +45,7 @@ const vendor = (name, dir, to, env) => {
   rmSync(join(out, to), { recursive: true, force: true });
   cpSync(join(dir, 'dist'), join(out, to), { recursive: true });
   const file = join(out, to, 'index.html');
-  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('@@SHELL@@', '/casino/shell.js').replaceAll('https://games.calibrex.org/brand/warzone-', '/brand/warzone-'));
+  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('@@SHELL@@', '/casino/shell.js').replaceAll(/https:\/\/games\.calibrex\.org(\/brand\/calibrex-games-(?:favicon|icon))/g, '$1'));
 };
 for (const g of ['poker', 'blackjack']) vendor(g, join(src, 'cards', g), g);
 for (const g of ['house-of-ra', 'samurai', 'stellar-sevens']) vendor(g, join(src, 'slots', g), `slots/${g}`, { GAME_BASE: `/casino/slots/${g}/` });

@@ -19,9 +19,9 @@ writeFileSync(launcherPath, launcherHtml, "utf8");
 // shipped from public/brand/ (Vite copies them to dist/brand/).
 const brandDir = resolve(output, "brand");
 
-// Root favicon fallback → WARZONE app icon.
-const warzoneIco = join(brandDir, "warzone-favicon.ico");
-if (existsSync(warzoneIco)) copyFileSync(warzoneIco, resolve(output, "favicon.ico"));
+// Root favicon fallback → Games.calibrex icon.
+const siteIco = join(brandDir, "calibrex-games-favicon.ico");
+if (existsSync(siteIco)) copyFileSync(siteIco, resolve(output, "favicon.ico"));
 
 // One installable app for the whole site: it opens on the suite and carries the Games.calibrex icon.
 const APP_NAME = "Games.calibrex";
@@ -168,6 +168,11 @@ function patchHtml(dir) {
       if (isGamePage) {
         html = brandGamePage(html);
         html = brandCredit(html);
+        // Installing gives the whole suite, so the game no longer asks phones to install it before playing.
+        html = html.replace("function pwaGate(start){", "function pwaGate(start){return false;");
+        html = html.replace("const pwaCan=()=>", "const pwaCan=()=>false&&");
+        // Vercel analytics does not exist on this host.
+        html = html.replace(/<script[^>]*_vercel\/insights[^>]*><\/script>\s*/gi, "");
       }
 
       html = addAppTags(html, file);

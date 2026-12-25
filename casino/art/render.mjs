@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = join(import.meta.dirname, '../..');
-const TYPES = { html: 'text/html', js: 'text/javascript', png: 'image/png' };
+const TYPES = { html: 'text/html', js: 'text/javascript', png: 'image/png', svg: 'image/svg+xml' };
 const srv = createServer((q, r) => {
   try {
     const p = decodeURIComponent(q.url.split('?')[0]);

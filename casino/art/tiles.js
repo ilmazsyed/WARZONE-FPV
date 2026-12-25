@@ -70,7 +70,7 @@ function chip(color, n = 1) {
     }
     if (i === n - 1) {
       c.add(mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.285, 64), mat('#ffffff')));
-      const t = tex(512, 512, (x) => { x.fillStyle = '#17091f'; x.fillRect(0, 0, 512, 512); x.drawImage(LOGO, 66, 66, 380, 380); });
+      const t = tex(512, 512, (x) => { x.fillStyle = '#17091f'; x.fillRect(0, 0, 512, 512); x.drawImage(LOGO, 116, 116, 280, 280); });
       c.add(mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.3, 64), [mat('#17091f'), mat('#fff', { map: t }), mat('#17091f')], [0, 0, 0], [0, Math.PI / 2, 0]));
     }
     c.position.set((i % 3 - 1) * 0.03, i * 0.275, (i % 2) * 0.03);
@@ -94,10 +94,8 @@ function coin(face, back) {
     c.fillStyle = '#808080'; c.fillRect(0, 0, 1024, 1024);
     c.fillStyle = '#fff'; c.strokeStyle = '#fff'; c.lineWidth = 26;
     c.beginPath(); c.arc(512, 512, 400, 0, 7); c.stroke();
-    if (face === 'W') {
-      c.lineWidth = 46; c.lineJoin = 'round';
-      c.beginPath(); c.moveTo(512, 210); c.lineTo(745, 290); c.lineTo(745, 520); c.quadraticCurveTo(730, 720, 512, 830); c.quadraticCurveTo(294, 720, 279, 520); c.lineTo(279, 290); c.closePath(); c.stroke();
-      c.lineWidth = 62; c.beginPath(); c.moveTo(375, 395); c.lineTo(435, 640); c.lineTo(512, 455); c.lineTo(589, 640); c.lineTo(649, 395); c.stroke();
+    if (face === 'X') {
+      c.save(); c.translate(292, 292); c.scale(2.2, 2.2); c.fill(new Path2D('M8.3 11.2Q0.0 0.0 13.9 0.0L58.5 0.0Q62.0 0.0 64.1 2.8L132.9 95.8Q136.0 100.0 132.9 104.2L64.1 197.2Q62.0 200.0 58.5 200.0L13.9 200.0Q0.0 200.0 8.3 188.8L70.9 104.2Q74.0 100.0 70.9 95.8ZM136.2 2.4Q138.0 0.0 141.0 0.0L188.1 0.0Q200.0 0.0 192.9 9.6L145.3 73.9Q140.5 80.4 135.7 73.9L112.1 42.1Q109.5 38.5 112.1 34.9ZM112.1 165.1Q109.5 161.5 112.1 157.9L135.7 126.1Q140.5 119.6 145.3 126.1L192.9 190.4Q200.0 200.0 188.1 200.0L141.0 200.0Q138.0 200.0 136.2 197.6Z')); c.restore();
     } else {
       c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 125 : 300; c.lineTo(512 + r * Math.cos(a), 530 + r * Math.sin(a)); } c.fill();
     }
@@ -218,7 +216,7 @@ const ART = {
     const B = [[7, '#e11d2e', -1.35, 1.2, 0, 1.45], [21, '#7c3aed', 1.45, 0.95, -0.4, 1.3], [3, '#f59e0b', 0.35, -1.25, 1, 1.42], [38, '#2563eb', -2.0, -1.65, 0, 1.0], [14, '#db2777', 2.35, -1.55, 0.1, 0.9]];
     for (const [n, c, x, y, z, k] of B) { const b = ball(n, c); const g = place(group(b), [x, y, z], [y * 0.06, -x * 0.09, x * -0.07], k); s.add(g); }
   }],
-  coinflip: ['#ffb02e', '#7a2606', (s) => { s.add(place(coin('S', true), [1.25, 1.2, -1.3], [1.15, 0.2, -0.55], 1.12), place(coin('W'), [-0.4, -0.35, 0.8], [1.33, 0, 0.32], 1.5)); }],
+  coinflip: ['#ffb02e', '#7a2606', (s) => { s.add(place(coin('S', true), [1.25, 1.2, -1.3], [1.15, 0.2, -0.55], 1.12), place(coin('X'), [-0.4, -0.35, 0.8], [1.33, 0, 0.32], 1.5)); }],
   poker: ['#ff4256', '#3d0418', (s) => {
     [['10', '♠'], ['J', '♠'], ['Q', '♠'], ['K', '♠'], ['A', '♠']].forEach(([r, u], i) => { const a = (2 - i) * 0.25; s.add(place(card(r, u), [-Math.sin(a) * 3.6, Math.cos(a) * 3.6 - 3.05, i * 0.09 - 0.3], [0, 0, a], 1.22)); });
     s.add(place(chip('#7c3aed', 4), [-1.75, -2.75, 1.5], [0.5, 0.2, 0.05], 0.82), place(chip('#f0a51f', 2), [0.35, -2.75, 2.2], [0.5, 0.5, 0], 0.82), place(chip('#1d9bf0', 1), [2.05, -2.2, 1.7], [1.15, 0, -0.35], 0.8));
@@ -274,8 +272,8 @@ window.shoot = (name) => {
   R.render(s, cam);
 };
 const img = new Image();
-img.src = '/public/brand/warzone-icon-512.png';
-await img.decode().catch(async () => { img.src = '/public/brand/warzone-icon-192.png'; await img.decode(); });
+img.src = '/public/brand/calibrex-games-mark.svg';
+await img.decode();
 LOGO = img;
 await document.fonts.load('800 40px Manrope', 'AJQK×');
 window.ready = true;

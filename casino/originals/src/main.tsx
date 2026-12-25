@@ -17,7 +17,7 @@ const Game = games[document.documentElement.dataset.game ?? ''] ?? games.roulett
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Suspense fallback={<div className="boot"><img src="/brand/warzone-icon-192.png" alt="" /></div>}>
+    <Suspense fallback={<div className="boot"><img src="/brand/calibrex-games-mark.svg" alt="" /></div>}>
       <Game />
     </Suspense>
   </StrictMode>,

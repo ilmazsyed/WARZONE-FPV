@@ -41,7 +41,7 @@ function deal() {
 
 const CardView = ({ c, up }: { c?: Card; up: boolean }) => (
   <div className={`card ${up ? 'up' : ''} ${c && (c.s === 1 || c.s === 2) ? 'redc' : ''}`}>
-    <div className="back-f"><img src="/brand/warzone-icon-192.png" alt="" /></div>
+    <div className="back-f"><img src="/brand/calibrex-games-mark.svg" alt="" /></div>
     <div className="front-f">{c && <><b>{RANK[c.r]}<i>{SUIT[c.s]}</i></b><em>{SUIT[c.s]}</em></>}</div>
   </div>
 );
