@@ -245,10 +245,15 @@ html{scroll-behavior:smooth}
 .deploy-btn{animation:ctaGlow 3.4s ease-in-out infinite}
 @keyframes ctaGlow{0%,100%{box-shadow:0 12px 34px rgba(231,178,74,.32),inset 0 0 0 1px rgba(255,255,255,.2)}
   50%{box-shadow:0 14px 48px rgba(231,178,74,.6),inset 0 0 0 1px rgba(255,255,255,.34)}}
+/* autoplay hero trailer + per-card trailers */
+.hero .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.card .card-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .45s ease}
+.card.playing .card-vid,.card:hover .card-vid{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
   .js .deck .card{opacity:1}
+  .hero .hero-vid,.card .card-vid{display:none!important}
 }
 </style>
 </head>
@@ -265,6 +270,9 @@ html{scroll-behavior:smooth}
 
 <section class="hero">
   <img class="art" src="/brand/warzone-keyart.jpg" alt="WARZONE by Calibrex — a Calibrex Game Studios production">
+  <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="/brand/warzone-keyart.jpg" aria-hidden="true">
+    <source src="/brand/video/hero-montage.mp4" type="video/mp4">
+  </video>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-cap">
     <div>
@@ -312,6 +320,7 @@ html{scroll-behavior:smooth}
 <section class="deck">
   <a class="card" href="/warzone-fpv.html">
     <div class="poster" style="background-image:url(/brand/posters/frontline.jpg)"></div>
+    <video class="card-vid" muted loop playsinline preload="none" poster="/brand/posters/frontline.jpg" aria-hidden="true"><source src="/brand/video/frontline.mp4" type="video/mp4"></video>
     <div class="scrim" aria-hidden="true"></div>
     <span class="op">OP 01</span><span class="theatre">Ground</span>
     <div class="body">
@@ -338,6 +347,7 @@ html{scroll-behavior:smooth}
 
   <a class="card" href="/fire-season.html">
     <div class="poster" style="background-image:url(/brand/posters/fire-season.jpg)"></div>
+    <video class="card-vid" muted loop playsinline preload="none" poster="/brand/posters/fire-season.jpg" aria-hidden="true"><source src="/brand/video/fire-season.mp4" type="video/mp4"></video>
     <div class="scrim" aria-hidden="true"></div>
     <span class="op">OP 03</span><span class="theatre">Air</span>
     <div class="body">
@@ -364,6 +374,7 @@ html{scroll-behavior:smooth}
 
   <a class="card" href="/stormbreakers/">
     <div class="poster" style="background-image:url(/brand/posters/stormbreakers.jpg)"></div>
+    <video class="card-vid" muted loop playsinline preload="none" poster="/brand/posters/stormbreakers.jpg" aria-hidden="true"><source src="/brand/video/stormbreakers.mp4" type="video/mp4"></video>
     <div class="scrim" aria-hidden="true"></div>
     <span class="op">OP 05</span><span class="theatre">Sea</span>
     <div class="body">
@@ -377,6 +388,7 @@ html{scroll-behavior:smooth}
 
   <a class="card" href="/huntersub/">
     <div class="poster" style="background-image:url(/brand/posters/huntersub.jpg)"></div>
+    <video class="card-vid" muted loop playsinline preload="none" poster="/brand/posters/huntersub.jpg" aria-hidden="true"><source src="/brand/video/huntersub.mp4" type="video/mp4"></video>
     <div class="scrim" aria-hidden="true"></div>
     <span class="op">OP 06</span><span class="theatre">Sea · Sub</span>
     <div class="body">
@@ -413,6 +425,27 @@ html{scroll-behavior:smooth}
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:.12});
   io.observe(deck);
+})();
+/* card trailers: hover-to-play on desktop, autoplay-in-view on touch */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var vids=[].slice.call(document.querySelectorAll('.card-vid'));
+  if(!vids.length) return;
+  vids.forEach(function(v){ v.muted=true; });
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    vids.forEach(function(v){
+      var card=v.closest('.card'); if(!card) return;
+      card.addEventListener('pointerenter',function(){ card.classList.add('playing'); var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
+      card.addEventListener('pointerleave',function(){ card.classList.remove('playing'); v.pause(); try{v.currentTime=0;}catch(e){} });
+    });
+  } else if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v=e.target, card=v.closest('.card');
+      if(e.isIntersecting){ if(card)card.classList.add('playing'); var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+      else { if(card)card.classList.remove('playing'); v.pause(); }
+    }); },{threshold:.6});
+    vids.forEach(function(v){ io2.observe(v); });
+  }
 })();
 </script>
 </body></html>
