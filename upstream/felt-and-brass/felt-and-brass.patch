@@ -1,0 +1,77 @@
+diff --git a/index.html b/index.html
+index f179778..3ce19e0 100644
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c4a2e' stroke='%23e5be5e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f6eed9'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='18' fill='%23121210'%3E8%3C/text%3E%3C/svg%3E" />
+-    <title>FELT &amp; BRASS — Parlor Billiards Roguelike</title>
++    <title>Felt &amp; Brass</title>
+   </head>
+   <body>
+     <div id="app">
+@@ -57,7 +57,6 @@
+             <span class="for-touch"><strong>Tap a ball</strong> Aim</span>
+             <span class="for-touch"><strong>Pull down, let go</strong> Shoot</span>
+           </div>
+-          <a id="maker" class="maker" href="https://mergestorm.ai/?utm_source=felt-and-brass&amp;utm_medium=game&amp;utm_campaign=built-by" target="_blank" rel="noopener">Built by <b>Mergestorm</b></a>
+         </div>
+       </div>
+ 
+diff --git a/src/main.ts b/src/main.ts
+index a28d9be..402a2b6 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -899,14 +899,6 @@ class FeltAndBrassApp {
+   private bindUiEvents(): void {
+     document.getElementById('btn-play-run')!.addEventListener('click', () => this.startNewRun(false));
+     document.getElementById('btn-play-daily')!.addEventListener('click', () => this.startNewRun(true));
+-    // The arcade's frame blocks new tabs, so there the arcade opens the link. Enter on it must not start a run.
+-    const maker = document.getElementById('maker') as HTMLAnchorElement;
+-    maker.addEventListener('click', (e) => {
+-      if (window.OWA?.open?.(maker.href)) e.preventDefault();
+-    });
+-    maker.addEventListener('keydown', (e) => {
+-      if (e.code === 'Enter' || e.code === 'NumpadEnter') e.stopPropagation();
+-    });
+     document.getElementById('btn-play-again')!.addEventListener('click', () => this.startNewRun(this.sim.isDaily));
+     document.getElementById('btn-end-daily')!.addEventListener('click', () => this.startNewRun(true));
+     document.getElementById('btn-endless')!.addEventListener('click', () => {
+diff --git a/src/style.css b/src/style.css
+index e1d79c9..4560c82 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -334,22 +334,6 @@ body,
+   margin-right: 4px;
+ }
+ 
+-/* The studio line. It leaves at once with the title, so it takes no key or click during play. */
+-.maker {
+-  display: block;
+-  width: max-content;
+-  margin: 8px auto -4px;
+-  padding: 3px 8px;
+-  font-size: 12px;
+-  line-height: 1.2;
+-  letter-spacing: 0.05em;
+-  color: var(--ivory-muted);
+-  text-decoration: none;
+-}
+-.maker b { font-weight: 600; }
+-.maker:hover,
+-.maker:focus-visible { color: var(--brass-bright); }
+-.overlay-screen.hidden .maker { visibility: hidden; }
+ 
+ /* =====================================================================
+    ACTIVE PARLOR HUD (Brushed Brass & Deep Emerald Enamel Plaques)
+@@ -1220,3 +1204,9 @@ body,
+   .overlay-screen > *,
+   .coach { transition-property: opacity, visibility; }
+ }
++
++/* Calibrex phone screen: the panels keep to the corners, off the table */
++@media (max-height: 480px) and (orientation: landscape) {
++  #hud .plaque-power { zoom: 0.78; width: 230px; }
++  #hud .plaque-score { zoom: 0.86; top: max(8px, env(safe-area-inset-top)); }
++}

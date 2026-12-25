@@ -1,0 +1,118 @@
+diff --git a/game/index.html b/game/index.html
+index 8f5c3b0..8564144 100644
+--- a/game/index.html
++++ b/game/index.html
+@@ -8,7 +8,7 @@
+     <meta name="apple-mobile-web-app-capable" content="yes" />
+     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+     <meta name="apple-mobile-web-app-title" content="APEX DESCENT" />
+-    <title>APEX DESCENT — SSX-Inspired Alpine Freeride</title>
++    <title>Apex Descent</title>
+     <link rel="manifest" href="./manifest.webmanifest" />
+     <link rel="apple-touch-icon" href="./icon-192.png" />
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306101d'/%3E%3Cpath d='M10 46 32 12l22 34z' fill='%23ff6a1a'/%3E%3Cpath d='m22 46 10-18 10 18z' fill='%2316d6ff'/%3E%3C/svg%3E" />
+@@ -152,7 +152,7 @@
+         </button>
+         <div class="menu-content">
+           <div class="menu-left">
+-            <div class="brand-kicker"><span class="dot"></span> <span id="menu-kicker">SSX-INSPIRED ALPINE FREERIDE</span></div>
++            <div class="brand-kicker"><span class="dot"></span> <span id="menu-kicker">ALPINE FREERIDE</span></div>
+             <h1 class="brand">
+               <span class="brand-line1">APEX</span>
+               <span class="brand-line2"><em>DESCENT</em></span>
+diff --git a/game/src/hud.js b/game/src/hud.js
+index ba058cc..0db2369 100644
+--- a/game/src/hud.js
++++ b/game/src/hud.js
+@@ -109,7 +109,7 @@ export function createHUD(handlers = {}) {
+   }
+ 
+   function showTrick(name, points, quality = 'clean') {
+-    // Highlight the final word in magenta like SSX trick callouts.
++    // Highlight the final word in magenta like arcade trick callouts.
+     const parts = String(name).trim().split(' ');
+     let html = String(name);
+     if (parts.length > 1) {
+diff --git a/game/src/main.js b/game/src/main.js
+index d7f1535..3193f1b 100644
+--- a/game/src/main.js
++++ b/game/src/main.js
+@@ -353,7 +353,7 @@ function computeChaseTarget(outPos, outLook) {
+   const speedN = clamp(player.speed / 44, 0, 1.25);
+   const boostN = player.boosting ? 1 : 0;
+   // Camera sits slightly left of the rider so the rider reads ~18-20% right of centre,
+-  // matching the SSX chase framing, with the fall line and lift still visible.
++  // matching the chase framing, with the fall line and lift still visible.
+   const dist = 4.55 + speedN * 0.55 + boostN * 0.32 - (player.airborne ? 0.32 : 0) + (player.grinding ? 0.15 : 0);
+   const height = 2.66 + speedN * 0.18 + boostN * 0.04 - (player.airborne ? 0.22 : 0) + (player.grinding ? 0.08 : 0);
+   outPos.set(
+@@ -1627,14 +1627,8 @@ function syncFullscreenUi() {
+ 
+   const hint = document.getElementById('fs-hint');
+   if (hint) {
+-    if (!isTouchDevice() || standalone) hint.textContent = '';
+-    else if (!supported) {
+-      hint.textContent = isIOS
+-        ? 'IPHONE/IPAD: SHARE → ADD TO HOME SCREEN FOR TRUE FULLSCREEN'
+-        : 'FULLSCREEN UNAVAILABLE · ADD TO HOME SCREEN FOR APP MODE';
+-    } else if (isIOS) {
+-      hint.textContent = 'TIP: TAP DROP IN FOR FULLSCREEN · OR ADD TO HOME SCREEN';
+-    } else {
++    hint.textContent = '';
++    if (isTouchDevice() && !standalone && supported) {
+       hint.textContent = 'TIP: TAP DROP IN FOR FULLSCREEN';
+     }
+   }
+@@ -1693,7 +1687,7 @@ document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+ // ---------------------------------------------------------------------------
+ // Debug / automation API
+ // ---------------------------------------------------------------------------
+-window.__SSX__ = {
++window.__APEX__ = {
+   get mode() {
+     return mode;
+   },
+diff --git a/game/src/style.css b/game/src/style.css
+index 4d7f973..f702cd2 100644
+--- a/game/src/style.css
++++ b/game/src/style.css
+@@ -552,3 +552,10 @@ body.touch-device[data-state='playing'] #touch-controls { display: block; }
+   .results-actions .btn-primary { padding: 7px 20px 7px 16px; }
+   .results-actions .btn-ghost { padding: 8px 14px; font-size: 10px; min-width: 0; }
+ }
++
++/* Calibrex phone screen: smaller panels, no map behind the buttons */
++@media (orientation: landscape) and (max-height: 430px) {
++  body.touch-device .hud-event, body.touch-device .hud-left { zoom: 0.8; }
++  body.touch-device .hud-score { zoom: 0.84; }
++  body.touch-device .minimap-panel { display: none; }
++}
+diff --git a/game/src/terrain.js b/game/src/terrain.js
+index 00051c5..5d09816 100644
+--- a/game/src/terrain.js
++++ b/game/src/terrain.js
+@@ -41,9 +41,9 @@ export const COURSE = COURSE_ID === 2
+       slug: 'alpine-freeride',
+       name: 'ALPINE FREERIDE',
+       resultsTitle: 'APEX DESCENT',
+-      kicker: 'SSX-INSPIRED ALPINE FREERIDE',
++      kicker: 'ALPINE FREERIDE',
+       tagline: '2.2 KILOMETRES OF PRISTINE POWDER. ONE LINE. NO MERCY.',
+-      startSub: 'DROP IN  •  SSX-INSPIRED FREERIDE',
++      startSub: 'DROP IN  •  ALPINE FREERIDE',
+       footer: 'ALPINE FREERIDE · SINGLE RUN · 120 SECONDS',
+       bestKey: 'apex-descent-best',
+     };
+diff --git a/public/manifest.webmanifest b/public/manifest.webmanifest
+index cfc46ef..2a6be20 100644
+--- a/public/manifest.webmanifest
++++ b/public/manifest.webmanifest
+@@ -1,7 +1,7 @@
+ {
+   "name": "APEX DESCENT",
+   "short_name": "APEX DESCENT",
+-  "description": "SSX-inspired procedural alpine freeride snowboard game.",
++  "description": "Alpine freeride snowboard game.",
+   "start_url": "./",
+   "scope": "./",
+   "display": "fullscreen",

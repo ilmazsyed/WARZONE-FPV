@@ -1,11 +1,11 @@
 # WARZONE by Calibrex
 
-**WARZONE** is a suite of forty-eight browser games by **Calibrex Game Studios**, in five sections: **Action**,
-**Racing**, **Trains & Flight**, **Cards** and **Casino**. Nothing to download and no account.
+**WARZONE** is a suite of fifty-four browser games by **Calibrex Game Studios**, in seven sections: **Action**,
+**Racing**, **Trains & Flight**, **Sports**, **Adventure & Strategy**, **Cards** and **Casino**. Nothing to download and no account.
 
 ## Play
 
-- `/` is the suite: all five sections, search, and a page for each game
+- `/` is the suite: all seven sections, search, and a page for each game
 - `/casino/` holds only the casino games
 
 Both pages share `public/brand/suite.css` and `public/brand/suite.js`. The list of games, with their titles,
@@ -18,6 +18,7 @@ descriptions and links, is at the top of `suite.js`.
 - **Fire Season**, `/fire-season.html`: arcade air combat, self-contained WebGL 2
 - **Safed Sagar**, `/safed-sagar/`: MiG-21 air combat over the real Kargil terrain
 - **Hunter Sub**, `/huntersub/`: submarine attack simulation
+- **Last Rites**, `/last-rites/`: one-on-one fighting, solo or two players; see `upstream/README.md`
 
 **Racing**
 
@@ -31,6 +32,17 @@ descriptions and links, is at the top of `suite.js`.
 
 - **Akiyama Line**, `/akiyama-line/`: drive a commuter train round a lake
 - **Skyward**, `/skyward/`: fly between islands, through gates and into land
+
+**Sports** (see `upstream/README.md`)
+
+- **Apex Descent**, `/apex-descent/`: snowboarding down a whole mountain
+- **Felt & Brass**, `/felt-and-brass/`: billiards, eight tables and lucky relics
+
+**Adventure & Strategy** (see `upstream/README.md`)
+
+- **Whisker Valley**, `/whisker-valley/`: a wizard, seven spells and fourteen cats
+- **Castle Defense**, `/castle-defense/`: tower defense on three battlefields
+- **Meridian Line**, `/meridian-line/`: space shooter in three missions
 
 **Cards** (`/cards/`, see `upstream/README.md`)
 
@@ -57,6 +69,7 @@ WARZONE assets.
 The whole site installs as one app, **Games.calibrex**: `scripts/unpack-game.mjs` writes the manifest and adds the app
 icon (`public/brand/app-icon-*.png`) to every page. The app opens on the suite. `public/brand/app.js` gives the action games
 an "All games" button on their turn-your-phone screen, because an installed app has no browser back button.
+`public/brand/turn.js` draws that screen for the games that have none (`TURN_PAGES` in `scripts/unpack-game.mjs`).
 
 Brand assets live in `public/brand/` (WARZONE by Calibrex logo, key art, app icon and favicons). The
 launcher (`index.html`) is authored directly against them. The game page (`warzone-fpv.html`) ships

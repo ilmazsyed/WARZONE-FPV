@@ -35,7 +35,7 @@ writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
   id: "/",
   name: APP_NAME,
   short_name: APP_NAME,
-  description: "Twenty browser games from Calibrex: action across land, air and sea, and a free-chip casino.",
+  description: "Browser games from Calibrex: action, racing, sports, adventure, trains and flight, cards and a free-chip casino.",
   start_url: "/",
   scope: "/",
   display: "standalone",
@@ -51,8 +51,10 @@ writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
 for (const old of ["apple-touch-icon.png", "apple-touch-icon-precomposed.png", "brand/calibrex-games-apple-touch.png", "brand/warzone-apple-touch.png"])
   copyFileSync(join(brandDir, "app-icon-180.png"), resolve(output, old));
 
-const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "huntersub/index.html", "velocity-isle/index.html", "voltline/index.html", "volt-4wd/index.html", "saltline/index.html", "wave-riders/index.html", "akiyama-line/index.html", "skyward/index.html"]
+const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "huntersub/index.html", "velocity-isle/index.html", "voltline/index.html", "volt-4wd/index.html", "saltline/index.html", "wave-riders/index.html", "akiyama-line/index.html", "skyward/index.html", "last-rites/index.html", "apex-descent/index.html", "felt-and-brass/index.html", "whisker-valley/index.html", "castle-defense/index.html", "meridian-line/index.html"]
   .map(page => resolve(output, page));
+// These have no "turn your phone" screen of their own.
+const TURN_PAGES = ["felt-and-brass/index.html", "whisker-valley/index.html", "castle-defense/index.html"].map(page => resolve(output, page));
 
 // Every page saves to a phone's home screen as the same app.
 function addAppTags(html, file) {
@@ -65,6 +67,7 @@ function addAppTags(html, file) {
     `<meta name="apple-mobile-web-app-title" content="${APP_NAME}">` +
     '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">';
   if (ACTION_PAGES.includes(file)) tags += '<script src="/brand/app.js" defer></script>';
+  if (TURN_PAGES.includes(file)) tags += '<script src="/brand/turn.js" defer></script>';
   html = html.replace(/<\/head>/i, tags + "</head>");
   // A policy that starts from 'none' has to allow the manifest by name.
   html = html.replace(/(Content-Security-Policy" content=")([^"]*)(")/i, (match, start, policy, end) =>
