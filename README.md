@@ -33,6 +33,9 @@ Several earlier standalone mode pages (`team-deathmatch.html`, `battle-royale.ht
 
 ## Branding
 
+The suite pages (`/` and `/casino/`) carry the **Calibrex Games** logo: `public/brand/calibrex-games-logo.svg`
+(`-light.svg` for light backgrounds), with matching icons and share image. The games keep their WARZONE assets.
+
 Brand assets live in `public/brand/` (WARZONE by Calibrex logo, key art, app icon and favicons). The
 launcher (`index.html`) is authored directly against them. The game page (`warzone-fpv.html`) ships
 inside `WARZONE-FPV-UNDER-25MB.zip`; its WARZONE-by-Calibrex release branding — logo, favicons, PWA
