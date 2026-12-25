@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>window.__viBootT0 = performance.now();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Velocity Isle · Games by Calibrex</title>
+  <meta name="description" content="Open-world 3D racing: a 6 km island, 16 circuits, 12 cars, drifting and split screen. Plays in the browser." />
+  <meta name="theme-color" content="#0a141a" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="./fonts/lexend.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <noscript><style>#loading { display: none; } #about { display: block !important; }</style></noscript>
+</head>
+<body>
+  <canvas id="game" aria-label="Velocity Isle 3D game view"></canvas>
+
+  <!-- Per-player heads-up displays -->
+  <div id="hud-layer" class="hidden">
+    <div class="hud" id="hud-0"></div>
+    <div class="hud" id="hud-1"></div>
+    <div id="hud-center"></div>
+    <div id="hud-divider" class="hidden"></div>
+  </div>
+
+  <!-- Menus & overlays -->
+  <div id="ui-layer">
+    <div id="screen" class="screen"></div>
+  </div>
+
+  <div id="loading">
+    <h1 class="logo">VELOCITY <span>ISLE</span></h1>
+    <p class="tagline">Free 3D car racing game in your browser</p>
+    <div class="bar" aria-hidden="true"></div>
+    <!-- No role=status here: the percentage text changes per resource and would
+         chatter in a screen reader. The play-loading phase line keeps role=status. -->
+    <div class="sub">Loading…</div>
+    <div class="skel-wrap" aria-hidden="true">
+      <div class="skel row"><span class="skel"></span><span class="skel"></span></div>
+      <div class="skel btn"></div>
+      <div class="skel btn"></div>
+      <div class="skel line short"></div>
+    </div>
+  </div>
+
+  <!-- PLAY loading overlay: shown while the world builds after PLAY (or a race
+       starts), with the real phase in .sub so the wait is never a frozen screen.
+       Shares #loading's styling; the bar animates on transform only, so it keeps
+       moving even while the main thread is busy building. -->
+  <div id="play-loading" class="hidden">
+    <h1 class="logo">VELOCITY <span>ISLE</span></h1>
+    <div class="bar" aria-hidden="true"></div>
+    <div class="sub" role="status">Building world…</div>
+  </div>
+
+  <!-- Real download progress for the loading screen above: the module graph and
+       assets arrive as separate resources, so report them as they land instead of
+       leaving a frozen "Loading engine…" on a slow connection. The bar's sweep
+       keeps moving regardless; the text shows real bytes + percent against the
+       expected menu wire size (PERF-TOTAL, updated by the dist build). If nothing
+       lands for 8 s it says so instead of looking stuck. -->
+  <script>
+    (function () {
+      var TOTAL = 272088; // PERF-TOTAL: expected menu wire bytes (gzipped JS+CSS); updated by tools/build-dist.mjs
+      var loaded = 0, lastName = '', stallTimer = null, lastProgressAt = Date.now(), bootStartAt = Date.now();
+      var sub = document.querySelector('#loading .sub');
+      function fmt(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
+      function render() {
+        if (!sub || window.__viModuleStarted) return;   // module is running: its own text wins
+        var pct = Math.min(99, Math.round(loaded / TOTAL * 100));
+        sub.textContent = 'Downloading… ' + pct + '% · ' + fmt(loaded) + (lastName ? ' · ' + lastName : '');
+      }
+      function armStall() {
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(function () { if (sub && !window.__viModuleStarted) sub.textContent = 'Still downloading… slow connection, please wait'; }, 8000);
+      }
+      try {
+        var po = new PerformanceObserver(function (list) {
+          for (var e of list.getEntries()) {
+            if (e.transferSize) loaded += e.transferSize;
+            var name = (e.name.split('/').pop() || '').split('?')[0];
+            if (name) lastName = name;
+          }
+          lastProgressAt = Date.now();
+          render(); armStall();
+        });
+        po.observe({ type: 'resource', buffered: true });
+        armStall();
+      } catch (e) { /* PerformanceObserver unavailable: the static text stays */ }
+      window.__viLoadDone = function () { try { po.disconnect(); } catch (e) {} clearTimeout(stallTimer); clearTimeout(watchdog); };
+      // Boot watchdog: if the module graph never runs (old Safari import maps,
+      // a stale/missing dist file), say so instead of loading forever.
+      var watchdog = setTimeout(function checkBoot() {
+        if (window.__viBooted || !document.getElementById('loading')) return;
+        // Slow-but-working boots (resources still landing, or the module graph
+        // already running) get more time instead of a false failure message;
+        // a genuinely hung boot still reports, by 60 s at the latest.
+        var progressing = Date.now() - lastProgressAt < 10000 || window.__viModuleStarted;
+        if (progressing && Date.now() - bootStartAt < 60000) { watchdog = setTimeout(checkBoot, 5000); return; }
+        if (sub) sub.textContent = 'Velocity Isle could not start. Please reload the page, or try a current version of Chrome, Edge, Firefox or Safari.';
+        // W6-11: the module graph never ran, so nothing else unhides About:
+        // show it (FAQ/legal links reachable) with the failure notice, and
+        // hide the loading overlay that covers it. Hidden, not removed: a
+        // very late boot still finds #loading, and main.js drops the notice.
+        var about = document.getElementById('about');
+        if (about) {
+          var panel = about.querySelector('.about-panel');
+          if (panel && !panel.querySelector('.boot-failure')) {
+            var notice = document.createElement('p');
+            notice.className = 'notice boot-failure';
+            notice.textContent = 'Velocity Isle could not start. Please reload the page, or try a current version of Chrome, Edge, Firefox or Safari.';
+            panel.insertBefore(notice, panel.firstChild);
+          }
+          about.classList.remove('hidden');
+        }
+        var loading = document.getElementById('loading');
+        if (loading) loading.style.display = 'none';
+      }, 20000);
+    })();
+  </script>
+
+  <!-- About the game: plain HTML so it works without JavaScript; the game moves it behind the
+       "About Velocity Isle" button on the main menu (see UI.initAbout in src/ui.js). -->
+  <!-- hidden until the menu opens it: its links must not be tabbable behind the
+       loading overlay. The noscript style in <head> unhides it without JS. -->
+  <section id="about" class="hidden" aria-labelledby="about-title">
+    <div class="about-panel">
+      <noscript>
+        <p class="notice">Velocity Isle needs JavaScript and WebGL to run. Please enable JavaScript (or use a
+        current version of Chrome, Edge, Firefox or Safari) and reload the page.</p>
+      </noscript>
+      <h2 id="about-title">About Velocity Isle</h2>
+      <p>Velocity Isle is a free browser racing game: a 3D car game you play instantly, with no download and no
+      sign-up. Drive an open world island in free roam, race on circuits and point-to-point stages, drift
+      through hairpins and earn coins to buy and upgrade your cars.</p>
+      <p>Two players can race in split screen on the same keyboard (WASD and the arrow keys) or with two
+      gamepads. The game is built with WebGL and Three.js, runs on desktop browsers and works on phones and
+      tablets with on-screen touch controls.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Open-world free roam: an island about 6 km across with a city, farmland, forest, desert, an alpine pass and a coast road.</li>
+        <li>16 original circuits with elevation.</li>
+        <li>4 point-to-point stages of 6–10 km: hillclimb, coastal highway, desert and forest rally.</li>
+        <li>12 cars, from a 1960s roadster, a 90s GT coupe and V8 muscle cars to a rally car, supercars, a hypercar and an open-wheel car.</li>
+        <li>2-player split screen on one keyboard or with two gamepads.</li>
+        <li>Time trial with a ghost car of your best lap.</li>
+        <li>Proper drifting with the handbrake, tyre smoke and skid marks.</li>
+        <li>A career with four championships, prize money, garages and upgrades; progress saves in your browser.</li>
+      </ul>
+
+      <h3>Controls</h3>
+      <div class="about-table">
+        <table>
+          <thead><tr><th>Action</th><th>Player 1</th><th>Player 2</th><th>Gamepad</th></tr></thead>
+          <tbody>
+            <tr><td>Accelerate</td><td><kbd>W</kbd></td><td><kbd>↑</kbd></td><td>RT / A</td></tr>
+            <tr><td>Brake / reverse</td><td><kbd>S</kbd></td><td><kbd>↓</kbd></td><td>LT / X</td></tr>
+            <tr><td>Steer</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Left stick</td></tr>
+            <tr><td>Handbrake (drift)</td><td><kbd>Shift</kbd> / <kbd>Space</kbd></td><td><kbd>Right Shift</kbd> / <kbd>Right Ctrl</kbd></td><td>B / RB</td></tr>
+            <tr><td>Reset to track</td><td><kbd>R</kbd></td><td><kbd>.</kbd></td><td>Y</td></tr>
+            <tr><td>Pause</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td><td>Start</td></tr>
+            <tr><td>Free roam: map</td><td><kbd>M</kbd> / <kbd>Tab</kbd></td><td></td><td>Back / Select</td></tr>
+            <tr><td>Free roam: start event</td><td><kbd>Enter</kbd> / <kbd>E</kbd></td><td></td><td>A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On phones and tablets, touch controls appear automatically, with four layouts to choose from: slide your thumb to steer, an on-screen steering wheel, tilt (gyro) steering, or two-thumb left/right buttons with a gear lever that drives the car for you. <span id="about-fullscreen-note">Play with the phone sideways; the game goes full screen when you start driving.</span></p>
+
+      <h3>FAQ</h3>
+      <details>
+        <summary>Is Velocity Isle free?</summary>
+        <p id="about-free-answer">Yes. The whole game is free to play, with no in-app purchases and no account.</p>
+      </details>
+      <details>
+        <summary>Do I need to download anything?</summary>
+        <p>No. It runs directly in your web browser. You need a browser with JavaScript and WebGL, which every current version of Chrome, Edge, Firefox and Safari has.</p>
+      </details>
+      <details>
+        <summary>Does it work on mobile?</summary>
+        <p>Yes. On phones and tablets touch controls appear automatically. A recent device gives the smoothest frame rate; you can switch graphics to Low in Settings.</p>
+      </details>
+      <details>
+        <summary>Can two people play?</summary>
+        <p>Yes, on a computer or a tablet. Split Screen mode lets two players race on one screen: Player 1 uses WASD, Player 2 the arrow keys, or each player uses a gamepad. It isn't offered on phones, where the screen is too small to share.</p>
+      </details>
+      <details>
+        <summary>Where is my progress saved?</summary>
+        <p id="about-save-answer">In your browser's local storage on this device. Nothing is uploaded. Clearing site data or using a private window starts a fresh career.</p>
+      </details>
+
+    </div>
+  </section>
+
+  <script type="module" src="./game/main.js"></script>
+  <div id="turn-phone"><b>⟲</b>Turn your phone sideways</div>
+</body>
+</html>

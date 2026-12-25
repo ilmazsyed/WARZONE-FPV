@@ -1,0 +1,1193 @@
+diff --git a/data/audio.json b/data/audio.json
+index 3a14460..ab4e395 100644
+--- a/data/audio.json
++++ b/data/audio.json
+@@ -19,54 +19,54 @@
+   "layerRampPerSec": 4,
+   "layers": {
+     "idle": {
+-      "file": "sfx/elevenlabs/idle.mp3",
++      "file": "sfx/car/idle.wav",
+       "gain": 0.3,
+-      "start": 0.5,
+-      "end": 9.5,
++      "start": 0.2,
++      "end": 5.8,
+       "fade": 0.8
+     },
+     "roar": {
+-      "file": "sfx/elevenlabs/engine_roar.mp3",
++      "file": "sfx/car/engine_roar.wav",
+       "gain": 0.4,
+-      "start": 7.5,
+-      "end": 9.9,
+-      "fade": 0.6
++      "start": 0.2,
++      "end": 5.8,
++      "fade": 0.8
+     },
+     "turbo": {
+-      "file": "sfx/elevenlabs/turbo.mp3",
++      "file": "sfx/car/turbo.wav",
+       "gain": 0.35,
+-      "start": 5.25,
+-      "end": 7.4,
+-      "fade": 0.5
++      "start": 0.2,
++      "end": 5.8,
++      "fade": 0.8
+     },
+     "crackle": {
+-      "file": "sfx/elevenlabs/crackle.mp3",
++      "file": "sfx/car/crackle.wav",
+       "gain": 0.45,
+-      "start": 0.5,
+-      "end": 9.5,
++      "start": 0.2,
++      "end": 5.8,
+       "fade": 0.8
+     },
+     "chatter": {
+-      "file": "sfx/elevenlabs/pit_chatter.mp3",
++      "file": "sfx/car/pit_chatter.wav",
+       "gain": 0.2,
+-      "start": 0.5,
+-      "end": 9.5,
++      "start": 0.2,
++      "end": 5.8,
+       "fade": 0.8
+     },
+     "wind": {
+-      "file": "sfx/elevenlabs/wind.mp3",
++      "file": "sfx/car/wind.wav",
+       "gain": 0.5,
+-      "start": 0.5,
+-      "end": 9.5,
++      "start": 0.2,
++      "end": 5.8,
+       "fade": 0.8
+     }
+   },
+   "oneShots": {
+     "impact": {
+-      "file": "sfx/elevenlabs/collision.mp3",
++      "file": "sfx/car/collision.wav",
+       "gain": 0.7,
+       "start": 0,
+-      "dur": 0.9,
++      "dur": 0.95,
+       "fadeIn": 0.01,
+       "fadeOut": 0.35
+     },
+@@ -75,34 +75,34 @@
+       "gain": 0.6
+     },
+     "screech": {
+-      "file": "sfx/elevenlabs/screech.mp3",
++      "file": "sfx/car/screech.wav",
+       "gain": 0.45,
+-      "start": 6.75,
+-      "dur": 1.8,
++      "start": 0,
++      "dur": 1.9,
+       "fadeIn": 0.1,
+       "fadeOut": 0.5
+     },
+     "squeal": {
+-      "file": "sfx/elevenlabs/brake_squeal.mp3",
++      "file": "sfx/car/brake_squeal.wav",
+       "gain": 0.4,
+-      "start": 1.25,
+-      "dur": 1.6,
++      "start": 0,
++      "dur": 1.8,
+       "fadeIn": 0.1,
+       "fadeOut": 0.5
+     },
+     "launch": {
+-      "file": "sfx/elevenlabs/accel_rush.mp3",
++      "file": "sfx/car/accel_rush.wav",
+       "gain": 0.55,
+       "start": 0,
+-      "dur": 1.4,
++      "dur": 1.5,
+       "fadeIn": 0.02,
+       "fadeOut": 0.6
+     },
+     "shift": {
+-      "file": "sfx/elevenlabs/gear_shift.mp3",
++      "file": "sfx/car/gear_shift.wav",
+       "gain": 6,
+       "start": 0,
+-      "dur": 0.6,
++      "dur": 0.55,
+       "fadeIn": 0.01,
+       "fadeOut": 0.2
+     },
+@@ -224,4 +224,4 @@
+     "toSec": 0.6,
+     "pitch": 1.5
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/data/tracks/ardennes.json b/data/tracks/ardennes.json
+index 253d422..094f19c 100644
+--- a/data/tracks/ardennes.json
++++ b/data/tracks/ardennes.json
+@@ -549,9 +549,9 @@
+     "armco": {
+       "model": "models/props_monaco/armco_4m.glb",
+       "adModels": [
+-        "models/props_monaco/armco_ad_emesoft.glb",
+-        "models/props_monaco/armco_ad_capturemann.glb",
+-        "models/props_monaco/armco_ad_craftmann.glb",
++        "models/props_monaco/armco_ad_calibrex.glb",
++        "models/props_monaco/armco_ad_gamesite.glb",
++        "models/props_monaco/armco_ad_racenight.glb",
+         "models/props_monaco/armco_ad_voltline.glb"
+       ],
+       "lateralM": 19.5,
+@@ -749,7 +749,7 @@
+       "t": 0.1763
+     },
+     {
+-      "model": "models/props_spa/footbridge_craftmann.glb",
++      "model": "models/props_spa/footbridge_racenight.glb",
+       "t": 0.9662
+     }
+   ],
+diff --git a/data/tracks/cong_hoa.json b/data/tracks/cong_hoa.json
+index 81b11b5..3326e0c 100644
+--- a/data/tracks/cong_hoa.json
++++ b/data/tracks/cong_hoa.json
+@@ -426,17 +426,17 @@
+       "note": "Trackside sponsor banners (8 x 2 m, both faces printed). Long axis parallel to the road: yawDeg is the world rotation to apply.",
+       "items": [
+         {
+-          "model": "models/props/sponsor_banner_emesoft.glb",
++          "model": "models/props/sponsor_banner_calibrex.glb",
+           "position": [20, 0, -60],
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_craftmann.glb",
++          "model": "models/props/sponsor_banner_racenight.glb",
+           "position": [-20, 0, -60],
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_capturemann.glb",
++          "model": "models/props/sponsor_banner_gamesite.glb",
+           "position": [20, 0, -100],
+           "yawDeg": 90
+         },
+@@ -446,12 +446,12 @@
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_craftmann.glb",
++          "model": "models/props/sponsor_banner_racenight.glb",
+           "position": [20, 0, -140],
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_emesoft.glb",
++          "model": "models/props/sponsor_banner_calibrex.glb",
+           "position": [-20, 0, -140],
+           "yawDeg": 90
+         },
+@@ -461,22 +461,22 @@
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_capturemann.glb",
++          "model": "models/props/sponsor_banner_gamesite.glb",
+           "position": [-20, 0, -180],
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_emesoft.glb",
++          "model": "models/props/sponsor_banner_calibrex.glb",
+           "position": [90, 0, -1360],
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_craftmann.glb",
++          "model": "models/props/sponsor_banner_racenight.glb",
+           "position": [50, 0, -1360],
+           "yawDeg": 90
+         },
+         {
+-          "model": "models/props/sponsor_banner_capturemann.glb",
++          "model": "models/props/sponsor_banner_gamesite.glb",
+           "position": [90, 0, -1380],
+           "yawDeg": 90
+         },
+@@ -489,19 +489,19 @@
+     },
+     "rooftopBillboards": [
+       {
+-        "model": "models/props_xalo/billboard_capturemann.glb",
++        "model": "models/props_xalo/billboard_gamesite.glb",
+         "position": [30, 9, -300],
+         "yawDeg": 0,
+         "note": "stands on a shophouse roof (+9 m); ad faces oncoming traffic"
+       },
+       {
+-        "model": "models/props_xalo/billboard_craftmann.glb",
++        "model": "models/props_xalo/billboard_racenight.glb",
+         "position": [-14.9, 9, -640],
+         "yawDeg": 180,
+         "note": "stands on a shophouse roof (+9 m); ad faces oncoming traffic"
+       },
+       {
+-        "model": "models/props_xalo/billboard_emesoft.glb",
++        "model": "models/props_xalo/billboard_calibrex.glb",
+         "position": [100, 9, -1050],
+         "yawDeg": 0,
+         "note": "stands on a shophouse roof (+9 m); ad faces oncoming traffic"
+diff --git a/data/tracks/monte_carlo.json b/data/tracks/monte_carlo.json
+index eddc0b4..db8ddbb 100644
+--- a/data/tracks/monte_carlo.json
++++ b/data/tracks/monte_carlo.json
+@@ -519,9 +519,9 @@
+     "armco": {
+       "model": "models/props_monaco/armco_4m.glb",
+       "adModels": [
+-        "models/props_monaco/armco_ad_emesoft.glb",
+-        "models/props_monaco/armco_ad_capturemann.glb",
+-        "models/props_monaco/armco_ad_craftmann.glb",
++        "models/props_monaco/armco_ad_calibrex.glb",
++        "models/props_monaco/armco_ad_gamesite.glb",
++        "models/props_monaco/armco_ad_racenight.glb",
+         "models/props_monaco/armco_ad_voltline.glb"
+       ],
+       "lateralM": 6.6,
+diff --git a/data/tracks/pham_van_dong.json b/data/tracks/pham_van_dong.json
+index ff76555..1ee4f1f 100644
+--- a/data/tracks/pham_van_dong.json
++++ b/data/tracks/pham_van_dong.json
+@@ -598,17 +598,17 @@
+   "sponsors": {
+     "billboards": [
+       {
+-        "model": "models/props_xalo/billboard_craftmann.glb",
++        "model": "models/props_xalo/billboard_racenight.glb",
+         "position": [51.2, 0, -260],
+         "yawDeg": 0
+       },
+       {
+-        "model": "models/props_xalo/billboard_emesoft.glb",
++        "model": "models/props_xalo/billboard_calibrex.glb",
+         "position": [86, 0, -1250],
+         "yawDeg": 0
+       },
+       {
+-        "model": "models/props_xalo/billboard_capturemann.glb",
++        "model": "models/props_xalo/billboard_gamesite.glb",
+         "position": [54, 0, -1700],
+         "yawDeg": 180
+       },
+@@ -620,17 +620,17 @@
+     ],
+     "banners": [
+       {
+-        "model": "models/props/sponsor_banner_emesoft.glb",
++        "model": "models/props/sponsor_banner_calibrex.glb",
+         "position": [26, 0, -20],
+         "yawDeg": 90
+       },
+       {
+-        "model": "models/props/sponsor_banner_craftmann.glb",
++        "model": "models/props/sponsor_banner_racenight.glb",
+         "position": [-26, 0, -20],
+         "yawDeg": 90
+       },
+       {
+-        "model": "models/props/sponsor_banner_capturemann.glb",
++        "model": "models/props/sponsor_banner_gamesite.glb",
+         "position": [26, 0, -50],
+         "yawDeg": 90
+       },
+@@ -640,25 +640,25 @@
+         "yawDeg": 90
+       },
+       {
+-        "model": "models/props/sponsor_banner_craftmann.glb",
++        "model": "models/props/sponsor_banner_racenight.glb",
+         "position": [26, 0, -80],
+         "yawDeg": 90
+       },
+       {
+-        "model": "models/props/sponsor_banner_emesoft.glb",
++        "model": "models/props/sponsor_banner_calibrex.glb",
+         "position": [-26, 0, -80],
+         "yawDeg": 90
+       }
+     ],
+     "mallScreens": [
+       {
+-        "model": "models/props_pvd/mall_capturemann.glb",
++        "model": "models/props_pvd/mall_gamesite.glb",
+         "position": [125.5, 0, -1320],
+         "yawDeg": -90,
+         "note": "east side, LED screen faces the road"
+       },
+       {
+-        "model": "models/props_pvd/mall_craftmann.glb",
++        "model": "models/props_pvd/mall_racenight.glb",
+         "position": [-1, 0, -1420],
+         "yawDeg": 90,
+         "note": "west side"
+diff --git a/data/tracks/xa_lo_ha_noi.json b/data/tracks/xa_lo_ha_noi.json
+index 96e8267..41b4159 100644
+--- a/data/tracks/xa_lo_ha_noi.json
++++ b/data/tracks/xa_lo_ha_noi.json
+@@ -338,7 +338,7 @@
+       "name": "Riverside towers",
+       "fromT": 0.0988,
+       "toT": 0.2452,
+-      "note": "High-rise apartments, billboards (Emesoft, CaptureMann, CraftMann, VOLTLINE), metro viaduct on the left"
++      "note": "High-rise apartments, billboards (calibrex, gamesite, racenight, VOLTLINE), metro viaduct on the left"
+     },
+     {
+       "id": "C",
+@@ -465,12 +465,12 @@
+   "billboards": [
+     {
+       "position": [34, 0, -520],
+-      "model": "models/props_xalo/billboard_emesoft.glb",
++      "model": "models/props_xalo/billboard_calibrex.glb",
+       "facing": "outbound traffic"
+     },
+     {
+       "position": [43.4, 0, -820],
+-      "model": "models/props_xalo/billboard_capturemann.glb",
++      "model": "models/props_xalo/billboard_gamesite.glb",
+       "facing": "outbound traffic"
+     },
+     {
+@@ -485,7 +485,7 @@
+     },
+     {
+       "position": [124, 0, -1820],
+-      "model": "models/props_xalo/billboard_craftmann.glb",
++      "model": "models/props_xalo/billboard_racenight.glb",
+       "facing": "outbound traffic"
+     },
+     {
+@@ -495,17 +495,17 @@
+     },
+     {
+       "position": [-52, 0, -700],
+-      "model": "models/props_xalo/billboard_emesoft.glb",
++      "model": "models/props_xalo/billboard_calibrex.glb",
+       "facing": "inbound traffic"
+     },
+     {
+       "position": [-52, 0, -400],
+-      "model": "models/props_xalo/billboard_craftmann.glb",
++      "model": "models/props_xalo/billboard_racenight.glb",
+       "facing": "inbound traffic"
+     },
+     {
+       "position": [38, 0, -1400],
+-      "model": "models/props_xalo/billboard_capturemann.glb",
++      "model": "models/props_xalo/billboard_gamesite.glb",
+       "facing": "inbound traffic"
+     }
+   ],
+diff --git a/index.html b/index.html
+index a35c314..efb1978 100644
+--- a/index.html
++++ b/index.html
+@@ -3,74 +3,19 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+-    <meta name="mobile-web-app-capable" content="yes" />
+-    <meta name="apple-mobile-web-app-capable" content="yes" />
+-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+-    <meta name="apple-mobile-web-app-title" content="VOLTLINE" />
+     <meta name="theme-color" content="#0e1116" />
+-    <title>VOLTLINE | Free 3D Arcade Combat Racer in Your Browser</title>
+-    <meta name="description" content="VOLTLINE is a free 3D arcade combat racer that runs in your browser. Drift to charge nitro, shoot rivals with your roof gun and win 3-lap races through Cat Lai Port, Cong Hoa Boulevard and Hanoi Highway. Keyboard, gamepad and mobile." />
+-    <meta name="keywords" content="VOLTLINE, browser racing game, 3D combat racer, arcade racing, drift, nitro, free online game, WebGL, Vietnam" />
+-    <meta name="author" content="VOLTLINE" />
+-    <meta name="robots" content="index, follow, max-image-preview:large" />
+     <meta name="color-scheme" content="dark" />
+-    <link rel="canonical" href="https://racing.craftmann.app/" />
+-    <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml" />
+-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+-    <link rel="apple-touch-icon" href="/branding/apple_touch_icon_180.png" />
+-    <link rel="manifest" href="/site.webmanifest" />
+-
+-    <meta property="og:type" content="website" />
+-    <meta property="og:site_name" content="VOLTLINE" />
+-    <meta property="og:title" content="VOLTLINE | Free 3D Arcade Combat Racer" />
+-    <meta property="og:description" content="Drift, shoot and race 5 AI rivals through Cat Lai Port, Cong Hoa Boulevard and Hanoi Highway. Plays in your browser, on desktop and mobile." />
+-    <meta property="og:url" content="https://racing.craftmann.app/" />
+-    <meta property="og:image" content="https://racing.craftmann.app/og-image.png" />
+-    <meta property="og:image:type" content="image/png" />
+-    <meta property="og:image:width" content="1200" />
+-    <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="VOLTLINE gameplay: a car racing under the quay cranes of Cat Lai Port in daylight with a roof gun, HUD and minimap" />
+-    <meta property="og:locale" content="en_US" />
+-
+-    <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="VOLTLINE | Free 3D Arcade Combat Racer" />
+-    <meta name="twitter:description" content="Drift, shoot and race 5 AI rivals through three maps. Plays in your browser." />
+-    <meta name="twitter:image" content="https://racing.craftmann.app/og-image.png" />
+-    <meta name="twitter:image:alt" content="VOLTLINE gameplay: a car racing under the quay cranes of Cat Lai Port in daylight" />
+-
+-    <script type="application/ld+json">
+-      {
+-        "@context": "https://schema.org",
+-        "@type": "VideoGame",
+-        "name": "VOLTLINE",
+-        "description": "VOLTLINE is a free 3D arcade combat racer that runs in your browser. Drift to charge nitro, shoot rivals with your roof gun and win 3-lap races through Cat Lai Port, Cong Hoa Boulevard and Hanoi Highway. Keyboard, gamepad and mobile.",
+-        "url": "https://racing.craftmann.app/",
+-        "image": "https://racing.craftmann.app/og-image.png",
+-        "genre": ["Racing", "Action"],
+-        "gamePlatform": "Web browser",
+-        "applicationCategory": "Game",
+-        "operatingSystem": "Any",
+-        "inLanguage": "en",
+-        "playMode": "SinglePlayer",
+-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+-      }
+-    </script>
+-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-    <link
+-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+-      rel="stylesheet"
+-    />
++    <title>Voltline · Games by Calibrex</title>
++    <meta name="description" content="Combat racing: drift to charge nitro, fire the roof gun and beat five rivals on five tracks. Plays in the browser." />
++    <link rel="icon" href="/voltline/branding/favicon.svg" type="image/svg+xml" />
++    <link rel="stylesheet" href="/voltline/fonts/fonts.css" />
+     <link rel="stylesheet" href="/src/ui/styles.css" />
+   </head>
+   <body>
+     <div id="stage"></div>
+     <div id="hud"></div>
+     <div id="screens"></div>
+-    <noscript>
+-      <h1>VOLTLINE</h1>
+-      <p>A free 3D arcade combat racer that runs in your browser. Enable JavaScript and WebGL to play.</p>
+-    </noscript>
++    <noscript><p>Voltline needs JavaScript and WebGL.</p></noscript>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/audio/AudioBus.ts b/src/audio/AudioBus.ts
+index 1a0bd30..6ead776 100644
+--- a/src/audio/AudioBus.ts
++++ b/src/audio/AudioBus.ts
+@@ -57,7 +57,7 @@ export class AudioBus {
+     await Promise.all(
+       [...new Set(files)].map(async (f) => {
+         try {
+-          const res = await fetch(`/assets/${f}`);
++          const res = await fetch(`/voltline/assets/${f}`);
+           if (!res.ok) throw new Error(`${res.status}`);
+           bus.buffers.set(f, await bus.ctx.decodeAudioData(await res.arrayBuffer()));
+         } catch (e) {
+diff --git a/src/core/Assets.ts b/src/core/Assets.ts
+index 51ba6fc..b4f816a 100644
+--- a/src/core/Assets.ts
++++ b/src/core/Assets.ts
+@@ -1,7 +1,8 @@
+ import * as THREE from 'three';
+ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
++import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+ 
+-const BASE = '/assets/';
++const BASE = '/voltline/assets/';
+ 
+ /**
+  * One texture per distinct embedded image (and sampler): many GLBs carry byte-identical copies of the same image (Map 9's
+@@ -93,7 +94,7 @@ export class Assets {
+     const total = paths.models.length + paths.textures.length;
+     let done = 0;
+     const tick = (): void => onProgress(total === 0 ? 1 : ++done / total);
+-    const gltf = new GLTFLoader();
++    const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+     const texLoader = new THREE.TextureLoader();
+     const models = new Map<string, THREE.Group>();
+     const textures = new Map<string, THREE.Texture>();
+@@ -127,7 +128,7 @@ export class Assets {
+     const total = models.length + textures.length;
+     let done = 0;
+     const tick = (): void => onProgress(total === 0 ? 1 : ++done / total);
+-    const gltf = new GLTFLoader();
++    const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+     const texLoader = new THREE.TextureLoader();
+     await Promise.all([
+       ...models.map(async (p) => {
+diff --git a/src/core/Data.ts b/src/core/Data.ts
+index 1938fd5..c6a8f2a 100644
+--- a/src/core/Data.ts
++++ b/src/core/Data.ts
+@@ -9,16 +9,10 @@ import lightingJson from '../../data/lighting.json';
+ import raceJson from '../../data/race.json';
+ import uiSoundsJson from '../../data/ui_sounds.json';
+ import congHoaJson from '../../data/tracks/cong_hoa.json';
+-import catLaiJson from '../../data/tracks/cat_lai.json';
+ import phamVanDongJson from '../../data/tracks/pham_van_dong.json';
+ import xaLoJson from '../../data/tracks/xa_lo_ha_noi.json';
+ import monteCarloJson from '../../data/tracks/monte_carlo.json';
+ import ardennesJson from '../../data/tracks/ardennes.json';
+-import suzukaJson from '../../data/tracks/suzuka_hills.json';
+-import marinaJson from '../../data/tracks/marina_bay.json';
+-import albertJson from '../../data/tracks/albert_park.json';
+-import shanghaiJson from '../../data/tracks/shanghai_jiading.json';
+-import silverstoneJson from '../../data/tracks/silverstone_airfield.json';
+ import { rotateToStartLine } from './startLine';
+ 
+ export type VehicleType = 'car' | 'apc8x8' | 'bike';
+@@ -614,36 +608,25 @@ export const COMBAT = combatJson;
+ /** Driver first-person view: camera feel, cockpit mirror and dash numbers (data/fpv.json). */
+ export const FPV = fpvJson;
+ export const AUDIO = audioJson;
+-export const CAT_LAI = loadTrack(catLaiJson);
++/** A map that is not part of this build: its id matches nothing, so its scenery is never built. */
++function absent(id: string): TrackDef {
++  return { id: `absent:${id}` } as TrackDef;
++}
++export const CAT_LAI = absent('CAT_LAI');
+ export const CONG_HOA = loadTrack(congHoaJson);
+ /** Every map, in menu order. */
+ export const XA_LO = loadTrack(xaLoJson);
+ export const PHAM_VAN_DONG = loadTrack(phamVanDongJson);
+ export const MONTE_CARLO = loadTrack(monteCarloJson);
+ export const ARDENNES = loadTrack(ardennesJson);
+-export const SUZUKA = loadTrack(suzukaJson);
+-export const MARINA = loadTrack(marinaJson);
+-export const ALBERT = loadTrack(albertJson);
+-export const SHANGHAI = loadTrack(shanghaiJson);
+-export const SILVERSTONE = loadTrack(silverstoneJson);
++export const SUZUKA = absent('SUZUKA');
++export const MARINA = absent('MARINA');
++export const ALBERT = absent('ALBERT');
++export const SHANGHAI = absent('SHANGHAI');
++export const SILVERSTONE = absent('SILVERSTONE');
+ /** Every map that exists, hidden ones included (data, colliders, tests and `?track=` links still reach them). */
+-export const ALL_TRACKS: readonly TrackDef[] = [
+-  CAT_LAI,
+-  CONG_HOA,
+-  XA_LO,
+-  PHAM_VAN_DONG,
+-  MONTE_CARLO,
+-  ARDENNES,
+-  SUZUKA,
+-  MARINA,
+-  ALBERT,
+-  SHANGHAI,
+-  SILVERSTONE,
+-];
+-/** Maps taken off the menus and the online lobby for now: their code and data stay in place. */
+-export const HIDDEN_TRACK_IDS: readonly string[] = [CONG_HOA.id, XA_LO.id, PHAM_VAN_DONG.id];
+-/** The maps a player can pick (menus, online lobby): every map except the hidden ones. */
+-export const TRACKS: readonly TrackDef[] = ALL_TRACKS.filter((t) => !HIDDEN_TRACK_IDS.includes(t.id));
++export const ALL_TRACKS: readonly TrackDef[] = [MONTE_CARLO, ARDENNES, CONG_HOA, XA_LO, PHAM_VAN_DONG];
++export const TRACKS: readonly TrackDef[] = ALL_TRACKS;
+ 
+ export function getTrack(id: string): TrackDef {
+   const t = ALL_TRACKS.find((x) => x.id === id);
+diff --git a/src/main.ts b/src/main.ts
+index 70adc36..3291eb8 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -2,11 +2,8 @@ import { Assets } from './core/Assets';
+ import { applyTrackRoster, rollRoster, type Rival } from './ai/Roster';
+ import { AI, ALL_TRACKS, ARDENNES, CARS, CAT_LAI, MARINA, MONTE_CARLO, SUZUKA, TRACKS, getTrack } from './core/Data';
+ import { Game, type GameConfig } from './core/Game';
+-import { NetClient } from './net/NetClient';
+ import { OnlineFlow } from './ui/onlineFlow';
+ import type { OnlineRace } from './net/OnlineRace';
+-import { OnlineSession } from './net/OnlineSession';
+-import { dataHash } from './shared/dataHash';
+ import { bestLapText, loadBestLap } from './core/Records';
+ import { applyMobileDefaults, loadSettings, updateSettings } from './core/Settings';
+ import { detectTouch, touchInput } from './core/TouchInput';
+@@ -43,7 +40,6 @@ import { XALO_METRO_MODELS } from './world/XaLoMetro';
+ import { XALO_STRUCTURE_MODELS } from './world/XaLoStructures';
+ import { XALO_TRAFFIC_MODELS } from './world/XaLoTraffic';
+ import { installAutoFullscreen } from './ui/touch/fullscreen';
+-import { installHint } from './ui/touch/installHint';
+ import { RotateScreen } from './ui/touch/rotate';
+ import { TouchHud } from './ui/touch/touchHud';
+ import './ui/styles.css';
+@@ -53,6 +49,25 @@ const FX_TEXTURES = ['spark', 'smoke', 'explosion_4x4', 'glow', 'muzzle_flash',
+   (n) => `textures/fx_${n}.png`,
+ );
+ 
++/** The three city maps share their props: loaded when one of them is picked, not at start. */
++const CITY_ASSETS = {
++  models: [
++    ...new Set([
++      ...CONG_HOA_MODELS,
++      ...PVD_MODELS,
++      ...SPONSOR_MODELS,
++      ...PVD_DRESSING_MODELS,
++      ...PVD_STRUCTURE_MODELS,
++      ...PVD_TRAFFIC_MODELS,
++      ...XALO_DRESSING_MODELS,
++      ...XALO_METRO_MODELS,
++      ...XALO_STRUCTURE_MODELS,
++      ...XALO_TRAFFIC_MODELS,
++    ]),
++  ],
++  textures: [...CONG_HOA_TEXTURES, ...XALO_TEXTURES, ...PVD_TEXTURES],
++};
++
+ type State =
+   | 'title'
+   | 'carSelect'
+@@ -95,18 +110,6 @@ async function boot(): Promise<void> {
+       models: [
+         ...CARS.map((c) => c.file),
+         ...TRACK_MODELS,
+-        ...CONG_HOA_MODELS,
+-        ...PVD_MODELS,
+-        ...new Set([
+-          ...SPONSOR_MODELS,
+-          ...PVD_DRESSING_MODELS,
+-          ...PVD_STRUCTURE_MODELS,
+-          ...PVD_TRAFFIC_MODELS,
+-          ...XALO_DRESSING_MODELS,
+-          ...XALO_METRO_MODELS,
+-          ...XALO_STRUCTURE_MODELS,
+-          ...XALO_TRAFFIC_MODELS,
+-        ]),
+         ...PICKUP_MODELS,
+         COCKPIT_RIG,
+         ROCKET_MODEL,
+@@ -114,9 +117,7 @@ async function boot(): Promise<void> {
+       textures: [
+         'textures/fx_nitro_flame.png',
+         ...TRACK_TEXTURES,
+-        ...CONG_HOA_TEXTURES,
+-        ...XALO_TEXTURES,
+-        ...PVD_TEXTURES,
++        'textures/day_sky_gradient.png',
+         ...FX_TEXTURES,
+       ],
+     },
+@@ -125,7 +126,6 @@ async function boot(): Promise<void> {
+ 
+   if (isTouch) {
+     installAutoFullscreen();
+-    installHint(document.body);
+   }
+   const rotate = new RotateScreen(document.body);
+   const touchHud = isTouch ? new TouchHud(document.body, touchInput) : null;
+@@ -193,7 +193,6 @@ async function boot(): Promise<void> {
+       createPreview,
+       bestLapText: bestText,
+       onRace: () => show('carSelect', carSelect),
+-      onOnline: () => online.open(),
+       onGarage: () => show('carSelect', carSelect),
+       onSettings: () => {
+         returnTo = 'title';
+@@ -330,50 +329,6 @@ async function boot(): Promise<void> {
+     show(next, next === 'title' ? title : carSelect);
+   }
+ 
+-  /** `?online=ws://host:port&room=ABC&name=Linh&car=kestrel_gt&track=cat_lai&laps=1&start=2` */
+-  async function runOnline(url: string): Promise<void> {
+-    const room = params.get('room') ?? 'DEV';
+-    const name = params.get('name') ?? 'Player';
+-    const laps = Math.max(1, Number(params.get('laps') ?? 1));
+-    const startAt = Number(params.get('start') ?? 0);
+-    const client = new NetClient(url);
+-    let session: OnlineSession | null = null;
+-    let launched = false;
+-    let started = false;
+-    let selfId = '';
+-    const rejected = new Promise<never>((_, reject) => {
+-      client.events.onReject = (reason) => reject(new Error(`server refused the join: ${reason}`));
+-    });
+-    const welcomed = new Promise<{ id: string; track: string }>((resolve) => {
+-      client.events.onWelcome = (m) => resolve({ id: m.id, track: m.track });
+-    });
+-    client.events.onSnapshot = (m) => session?.onSnapshot(m, performance.now() / 1000);
+-    client.events.onState = (m) => {
+-      // Dev convenience: the host starts the race once enough players are in.
+-      const me = m.roster.find((r) => r.id === selfId);
+-      if (m.phase === 'lobby' && startAt > 0 && me?.host && m.roster.length >= startAt && !started) {
+-        started = true;
+-        client.start();
+-      }
+-      if (m.phase === 'loading' && m.grid && session && !launched) {
+-        launched = true;
+-        const rivals: Rival[] = m.grid
+-          .filter((g) => g.id !== selfId)
+-          .map((g) => ({ id: g.id, name: g.name, car: g.car, laneOffsetM: 0, skill: 0.9 }));
+-        void startRace({ ...setup, carId, trackId: m.track, laps: m.laps }, 'race', {
+-          online: { client, session, selfId, grid: m.grid, closeOnDispose: true },
+-          rivals,
+-        });
+-      }
+-    };
+-    await client.connect();
+-    client.join(name, carId, room, dataHash(), requestedTrack ?? undefined, laps);
+-    const w = await Promise.race([welcomed, rejected]);
+-    selfId = w.id;
+-    session = new OnlineSession(w.id);
+-    client.id = w.id;
+-  }
+-
+   async function lazyAssetsFor(trackId: string): Promise<{ models: string[]; textures: string[] }> {
+     if (trackId === CAT_LAI.id)
+       return { models: [...CAT_LAI_MODELS, ...CAT_LAI_SHARED_MODELS], textures: CAT_LAI_TEXTURES };
+@@ -382,7 +337,7 @@ async function boot(): Promise<void> {
+     if (trackId === SUZUKA.id) return { models: suzukaModels(await loadSuzukaData()), textures: SUZUKA_TEXTURES };
+     if (trackId === MARINA.id) return { models: marinaModels(await loadMarinaData()), textures: MARINA_TEXTURES };
+     if (parkTheme(trackId)) return { models: parkModels(await loadParkData(trackId)), textures: parkTextures(trackId) };
+-    return { models: [], textures: [] };
++    return CITY_ASSETS;
+   }
+ 
+   async function startRace(
+@@ -474,13 +429,6 @@ async function boot(): Promise<void> {
+     };
+   }
+ 
+-  const onlineUrl = params.get('online');
+-  if (onlineUrl) {
+-    // Dev/internal build: join a room on the race server by URL (the lobby UI comes later).
+-    loading.hide();
+-    await runOnline(onlineUrl);
+-    return;
+-  }
+   if (quick) {
+     loading.hide();
+     await startRace({ ...setup }, params.get('mode') === 'practice' ? 'practice' : 'race');
+@@ -498,5 +446,5 @@ async function boot(): Promise<void> {
+ 
+ boot().catch((e: unknown) => {
+   console.error(e);
+-  document.body.textContent = `Failed to start: ${e instanceof Error ? e.message : String(e)}`;
++  document.body.textContent = 'VOLTLINE could not start. Reload the page, or try a current version of Chrome, Edge, Firefox or Safari.';
+ });
+diff --git a/src/ui/screens/loading.ts b/src/ui/screens/loading.ts
+index a9f2c7e..65a3474 100644
+--- a/src/ui/screens/loading.ts
++++ b/src/ui/screens/loading.ts
+@@ -3,7 +3,7 @@ import './menus.css';
+ 
+ const TIPS = [
+   'Every button shows its hotkey. You never need the mouse.',
+-  'Drift through the container chicane to fill nitro before the bridge jump.',
++  'Drift through the hairpins to fill nitro for the straight.',
+   'Guns are disabled while airborne — land first, then shoot.',
+   'Every MG hit charges a little nitro. Takedowns give a full bar.',
+   'Rockets home gently: line up the shot, then fire.',
+@@ -31,14 +31,13 @@ export class LoadingScreen implements Screen {
+       </svg>
+       <div class="logo">
+         <div class="mn-eyebrow">ARCADE COMBAT RACING</div>
+-        <h1 class="wordmark"><img src="/branding/voltline_logo_horizontal_on_dark.svg" alt="VOLTLINE" width="596" height="120" draggable="false" /></h1>
+-        <img class="endorse" src="/assets/brand/endorsement_craftmann_app_on_dark.svg" alt="a CraftMann app" width="130" height="24" draggable="false" />
++        <h1 class="wordmark"><img src="/voltline/branding/voltline_logo_horizontal_on_dark.svg" alt="VOLTLINE" width="596" height="120" draggable="false" /></h1>
+       </div>
+       <div class="bar">
+         <div class="track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill"></div></div>
+         <div class="meta mn-mono"><span class="label">Loading…</span><span class="pct">0%</span></div>
+       </div>
+-      <div class="tip"><span class="tiptext"></span><span class="mn-mono">v0.1 MVP</span></div>`;
++      <div class="tip"><span class="tiptext"></span><span class="mn-mono"></span></div>`;
+     root.appendChild(this.el);
+     const q = <T extends HTMLElement>(s: string): T => this.el.querySelector(s) as T;
+     this.fill = q('.fill');
+diff --git a/src/ui/screens/menus.css b/src/ui/screens/menus.css
+index 3fc3fb1..eabf50b 100644
+--- a/src/ui/screens/menus.css
++++ b/src/ui/screens/menus.css
+@@ -979,7 +979,7 @@ body:not(.is-touch) .mn-setup .slot {
+   width: min(360px, 100%);
+ }
+ 
+-/* Studio endorsement ("a CraftMann app"): the shipped SVG, unaltered, directly under the wordmark. */
++/* Studio endorsement ("a racenight app"): the shipped SVG, unaltered, directly under the wordmark. */
+ .endorse {
+   display: block;
+   height: auto;
+diff --git a/src/ui/screens/onlineCommon.ts b/src/ui/screens/onlineCommon.ts
+index 74d5e0a..9733100 100644
+--- a/src/ui/screens/onlineCommon.ts
++++ b/src/ui/screens/onlineCommon.ts
+@@ -25,15 +25,15 @@ export function pingLevel(ms: number): 0 | 1 | 2 | 3 | 4 {
+ export function pingHtml(ms: number): string {
+   const lvl = pingLevel(ms);
+   if (lvl === 0) return '<span class="ol-ping-ms">–</span>';
+-  return `<img class="ol-ping" src="/assets/${online.icons[`ping_${lvl}` as 'ping_1']}" alt="" width="20" height="20" /><span class="ol-ping-ms ping${lvl}">${ms} ms</span>`;
++  return `<img class="ol-ping" src="/voltline/assets/${online.icons[`ping_${lvl}` as 'ping_1']}" alt="" width="20" height="20" /><span class="ol-ping-ms ping${lvl}">${ms} ms</span>`;
+ }
+ 
+ export const icon = (name: keyof typeof online.icons, size = 18): string =>
+-  `<img class="ol-icon" src="/assets/${online.icons[name]}" alt="" width="${size}" height="${size}" aria-hidden="true" />`;
++  `<img class="ol-icon" src="/voltline/assets/${online.icons[name]}" alt="" width="${size}" height="${size}" aria-hidden="true" />`;
+ 
+ export const carName = (id: string): string => CARS.find((c) => c.id === id)?.name ?? id;
+ export const trackOf = (id: string): TrackDef => TRACKS.find((t) => t.id === id) ?? TRACKS[0];
+-export const trackPreview = (id: string): string => `/assets/ui/previews/${id}.jpg`;
++export const trackPreview = (id: string): string => `/voltline/assets/ui/previews/${id}.jpg`;
+ /** The laps a host can pick for a map: the same set as the single-player setup. */
+ export const lapOptions = (t: TrackDef): number[] => [...new Set([1, t.laps, 3, 5])].sort((a, b) => a - b);
+ 
+diff --git a/src/ui/screens/raceSetup.ts b/src/ui/screens/raceSetup.ts
+index 21670de..efaf37b 100644
+--- a/src/ui/screens/raceSetup.ts
++++ b/src/ui/screens/raceSetup.ts
+@@ -44,7 +44,7 @@ const MOBILE_NAMES: Record<string, string> = {
+ };
+ 
+ /** In-game renders of each map (from the design canvas), shown on the track card. */
+-const previewUrl = (t: TrackDef): string => `/assets/ui/previews/${t.id}.jpg`;
++const previewUrl = (t: TrackDef): string => `/voltline/assets/ui/previews/${t.id}.jpg`;
+ const kmText = (t: TrackDef): string => `${(t.lapLengthM / 1000).toFixed(1)} km`;
+ 
+ interface Section {
+diff --git a/src/ui/screens/settings.ts b/src/ui/screens/settings.ts
+index 50d3d0a..062f44b 100644
+--- a/src/ui/screens/settings.ts
++++ b/src/ui/screens/settings.ts
+@@ -292,7 +292,7 @@ export class SettingsScreen implements Screen {
+     const note = document.createElement('div');
+     note.className = 'st-footer-note';
+     note.innerHTML =
+-      '<span>Saved to this browser automatically.</span><span>Sound effects by elevenlabs.io</span><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span>';
++      '<span>Saved to this browser automatically.</span>';
+     left.append(reset, note);
+     const done = document.createElement('button');
+     done.type = 'button';
+diff --git a/src/ui/screens/title.ts b/src/ui/screens/title.ts
+index a172010..50682da 100644
+--- a/src/ui/screens/title.ts
++++ b/src/ui/screens/title.ts
+@@ -1,6 +1,5 @@
+ import { CARS, TRACKS } from '../../core/Data';
+ import { keyBar, labelWithKeys } from '../hotkeys';
+-import { str } from './onlineCommon';
+ import { enableMenuNav, focusFirst } from '../nav';
+ import type { CarPreview, PreviewFactory, Screen } from '../types';
+ import './menus.css';
+@@ -9,7 +8,6 @@ export interface TitleDeps {
+   createPreview: PreviewFactory;
+   bestLapText: () => string;
+   onRace(): void;
+-  onOnline(): void;
+   onGarage(): void;
+   onSettings(): void;
+   onControls(): void;
+@@ -32,21 +30,17 @@ export class TitleScreen implements Screen {
+       <div class="left">
+         <div>
+           <div class="mn-eyebrow">ARCADE COMBAT RACING</div>
+-          <h1 class="wordmark"><img src="/branding/voltline_logo_horizontal_on_dark.svg" alt="VOLTLINE" width="596" height="120" draggable="false" /></h1>
+-          <img class="endorse" src="/assets/brand/endorsement_craftmann_app_on_dark.svg" alt="a CraftMann app" width="130" height="24" draggable="false" />
++          <h1 class="wordmark"><img src="/voltline/branding/voltline_logo_horizontal_on_dark.svg" alt="VOLTLINE" width="596" height="120" draggable="false" /></h1>
+         </div>
+         <nav aria-label="Main menu">
+           <button type="button" class="item primary" data-act="race" data-hotkey="enter r" data-autofocus>${labelWithKeys('RACE', ['Enter', 'R'], true, `${TRACKS[0].name} · ${TRACKS[0].laps} laps`)}</button>
+-          <button type="button" class="item" data-act="online" data-hotkey="o">${labelWithKeys(str('title.online'), ['O'], false, str('title.online.sub'))}</button>
+           <button type="button" class="item" data-act="garage" data-hotkey="g">${labelWithKeys('GARAGE', ['G'])}</button>
+           <button type="button" class="item" data-act="settings" data-hotkey="s">${labelWithKeys('SETTINGS', ['S'])}</button>
+           <button type="button" class="item" data-act="controls" data-hotkey="c">${labelWithKeys('CONTROLS', ['C'])}</button>
+         </nav>
+         <div class="info">
+           <div>Best lap · <span class="mn-mono best"></span></div>
+-          <div>Keyboard or gamepad — no mouse needed.</div>
+-          <div class="credit">Sound effects by elevenlabs.io</div>
+-          <div class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
++          <div>Keyboard, gamepad or touch.</div>
+         </div>
+       </div>
+       <div class="right">
+@@ -54,7 +48,7 @@ export class TitleScreen implements Screen {
+         <div class="stripe"></div>
+         <div class="tonight">
+           <span class="mn-eyebrow">TODAY</span>
+-          <b>Cat Lai Port</b>
++          <b>${TRACKS[0].name}</b>
+           <span class="facts">6 racers · guns hot · ${(TRACKS[0].lapLengthM / 1000).toFixed(1)} km</span>
+         </div>
+       </div>
+@@ -63,7 +57,6 @@ export class TitleScreen implements Screen {
+           { keys: ['↑', '↓'], label: 'Navigate' },
+           { keys: ['Enter'], label: 'Select' },
+           { keys: ['R'], label: 'Race' },
+-          { keys: ['O'], label: 'Online' },
+           { keys: ['G'], label: 'Garage' },
+           { keys: ['S'], label: 'Settings' },
+           { keys: ['C'], label: 'Controls' },
+@@ -75,7 +68,6 @@ export class TitleScreen implements Screen {
+     this.preview = deps.createPreview(this.el.querySelector('.stage') as HTMLElement, CARS[0].id); // the first car of the garage
+     const act: Record<string, () => void> = {
+       race: deps.onRace,
+-      online: deps.onOnline,
+       garage: deps.onGarage,
+       settings: deps.onSettings,
+       controls: deps.onControls,
+diff --git a/src/ui/touch/rotate.ts b/src/ui/touch/rotate.ts
+index c602ab9..bc50cca 100644
+--- a/src/ui/touch/rotate.ts
++++ b/src/ui/touch/rotate.ts
+@@ -15,8 +15,7 @@ export class RotateScreen {
+         <path d="M100 104 l-9 -2 M100 104 l-2 -9" stroke="#FF6A1A" stroke-width="5" stroke-linecap="round"/>
+       </svg>
+       <h2>Turn your phone sideways</h2>
+-      <p>VOLTLINE is played in landscape.</p>
+-      <img class="endorse" src="/assets/brand/endorsement_craftmann_app_on_dark.svg" alt="a CraftMann app" width="130" height="24" draggable="false" />`;
++      <p>VOLTLINE is played in landscape.</p>`;
+     root.appendChild(this.el);
+   }
+ 
+diff --git a/src/ui/touch/touch.css b/src/ui/touch/touch.css
+index 5af3eaf..d233415 100644
+--- a/src/ui/touch/touch.css
++++ b/src/ui/touch/touch.css
+@@ -1061,3 +1061,31 @@ body.is-touch .race-ping {
+   border-color: #2ec5ff;
+   color: #0e1116;
+ }
++
++/* speed: one slim line along the bottom edge, so the car stays in full view */
++body.is-touch .hud-speed {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  width: auto;
++  min-width: 0;
++  padding: 2px 10px;
++  bottom: max(4px, env(safe-area-inset-bottom));
++  background: rgb(14 17 22 / 45%);
++  border-radius: 999px;
++}
++body.is-touch .hud-speed-val {
++  font-size: 19px;
++  line-height: 1.2;
++  min-width: 1.9em;
++  text-align: right;
++}
++body.is-touch .hud-speed-unit {
++  font-size: 8px;
++  margin: 0;
++  white-space: nowrap;
++}
++body.is-touch .hud-nitro {
++  width: 66px;
++  margin: 0;
++}
+diff --git a/src/ui/uiAudio.ts b/src/ui/uiAudio.ts
+index 44f9351..24d9283 100644
+--- a/src/ui/uiAudio.ts
++++ b/src/ui/uiAudio.ts
+@@ -199,7 +199,7 @@ class UiAudio {
+   private fetchRaw(file: string): Promise<ArrayBuffer | null> {
+     let p = this.raw.get(file);
+     if (!p) {
+-      p = fetch(`/assets/${file}`)
++      p = fetch(`/voltline/assets/${file}`)
+         .then((r) => (r.ok ? r.arrayBuffer() : null))
+         .catch(() => null);
+       this.raw.set(file, p);
+diff --git a/src/world/Ardennes.ts b/src/world/Ardennes.ts
+index 961b28e..64370f0 100644
+--- a/src/world/Ardennes.ts
++++ b/src/world/Ardennes.ts
+@@ -59,7 +59,7 @@ const PLACEMENTS = placementsJson as unknown as PlacementData;
+ const TERRAIN_META = terrainJson as unknown as TerrainMeta;
+ 
+ const ARMCO = mc('armco_4m');
+-const ARMCO_ADS = ['emesoft', 'capturemann', 'craftmann', 'voltline'].map((n) => mc(`armco_ad_${n}`));
++const ARMCO_ADS = ['calibrex', 'gamesite', 'racenight', 'voltline'].map((n) => mc(`armco_ad_${n}`));
+ const FENCE = mc('catch_fence_4m');
+ const TYRES = mc('tyre_wall_4m');
+ const TECPRO = spa('tecpro_4m');
+@@ -88,7 +88,7 @@ export const ARDENNES_MODELS: string[] = [
+     spa('pit_building_80m'),
+     spa('hillside_stand_40m'),
+     spa('footbridge_voltline'),
+-    spa('footbridge_craftmann'),
++    spa('footbridge_racenight'),
+     ...['la_source', 'eau_rouge', 'les_combes', 'pouhon', 'stavelot', 'blanchimont'].map((n) =>
+       spa(`corner_sign_${n}`),
+     ),
+diff --git a/src/world/CatLai.ts b/src/world/CatLai.ts
+index a74efe2..b0309ec 100644
+--- a/src/world/CatLai.ts
++++ b/src/world/CatLai.ts
+@@ -67,7 +67,7 @@ export const CAT_LAI_MODELS: string[] = [
+ /** The bus is Map 3's; the billboards are Map 2's. Loaded with Map 1 so it does not depend on boot order. */
+ export const CAT_LAI_SHARED_MODELS: string[] = [
+   ...Object.values(PLACEMENTS.models).filter((m) => !m.startsWith(MODELS)),
+-  ...['capturemann', 'craftmann', 'emesoft', 'voltline'].map((n) => `models/props_xalo/billboard_${n}.glb`),
++  ...['gamesite', 'racenight', 'calibrex', 'voltline'].map((n) => `models/props_xalo/billboard_${n}.glb`),
+ ];
+ 
+ /** Standalone textures; the props' own are embedded in their GLBs. */
+diff --git a/src/world/MarinaBay.ts b/src/world/MarinaBay.ts
+index a368170..289fbfc 100644
+--- a/src/world/MarinaBay.ts
++++ b/src/world/MarinaBay.ts
+@@ -60,7 +60,7 @@ export interface MarinaData {
+ let DATA: MarinaData | null = null;
+ 
+ /** The big data files are fetched the first time the map is raced (the OSM extract is 2.6 MB, the placements 0.7 MB). */
+-export async function loadMarinaData(base = '/assets/tracks/'): Promise<MarinaData> {
++export async function loadMarinaData(base = '/voltline/assets/tracks/'): Promise<MarinaData> {
+   if (DATA) return DATA;
+   const get = async <T>(name: string): Promise<T> => {
+     const res = await fetch(`${base}${name}`);
+diff --git a/src/world/MonteCarlo.ts b/src/world/MonteCarlo.ts
+index 113b44a..7448bde 100644
+--- a/src/world/MonteCarlo.ts
++++ b/src/world/MonteCarlo.ts
+@@ -36,7 +36,7 @@ type Rapier = typeof RAPIER;
+ const P = 'models/props_monaco/';
+ const m = (n: string): string => `${P}${n}.glb`;
+ const ARMCO = m('armco_4m');
+-const ARMCO_ADS = ['emesoft', 'capturemann', 'craftmann', 'voltline'].map((n) => m(`armco_ad_${n}`));
++const ARMCO_ADS = ['calibrex', 'gamesite', 'racenight', 'voltline'].map((n) => m(`armco_ad_${n}`));
+ const FENCE = m('catch_fence_4m');
+ const TYRES = m('tyre_wall_4m');
+ const KERB = m('kerb_4m');
+diff --git a/src/world/ParkCircuit.ts b/src/world/ParkCircuit.ts
+index 64bbd8e..0652a5e 100644
+--- a/src/world/ParkCircuit.ts
++++ b/src/world/ParkCircuit.ts
+@@ -67,7 +67,7 @@ export const parkTheme = (trackId: string): ParkTheme | undefined =>
+   [ALBERT_THEME, SHANGHAI_THEME, SILVERSTONE_THEME].find((t) => t.id === trackId);
+ 
+ /** The big data files are fetched the first time the map is raced. */
+-export async function loadParkData(id: string, base = '/assets/tracks/'): Promise<ParkData> {
++export async function loadParkData(id: string, base = '/voltline/assets/tracks/'): Promise<ParkData> {
+   const cached = DATA.get(id);
+   if (cached) return cached;
+   const get = async <T>(name: string): Promise<T> => {
+diff --git a/src/world/Sponsors.ts b/src/world/Sponsors.ts
+index cec29c3..80ea8d0 100644
+--- a/src/world/Sponsors.ts
++++ b/src/world/Sponsors.ts
+@@ -4,8 +4,8 @@ import type { Assets } from '../core/Assets';
+ import type { TrackDef } from '../core/Data';
+ import { mergePropMaterials } from '../vehicle/MergeMaterials';
+ 
+-const BANNERS = ['emesoft', 'capturemann', 'craftmann', 'voltline'].map((n) => `models/props/sponsor_banner_${n}.glb`);
+-const BILLBOARDS = ['capturemann', 'craftmann', 'emesoft', 'voltline'].map(
++const BANNERS = ['calibrex', 'gamesite', 'racenight', 'voltline'].map((n) => `models/props/sponsor_banner_${n}.glb`);
++const BILLBOARDS = ['gamesite', 'racenight', 'calibrex', 'voltline'].map(
+   (n) => `models/props_xalo/billboard_${n}.glb`,
+ );
+ 
+@@ -13,8 +13,8 @@ const BILLBOARDS = ['capturemann', 'craftmann', 'emesoft', 'voltline'].map(
+ export const SPONSOR_MODELS: string[] = [
+   ...BANNERS,
+   ...BILLBOARDS,
+-  'models/props_pvd/mall_capturemann.glb',
+-  'models/props_pvd/mall_craftmann.glb',
++  'models/props_pvd/mall_gamesite.glb',
++  'models/props_pvd/mall_racenight.glb',
+ ];
+ 
+ export interface SponsorPlacement {
+diff --git a/src/world/Suzuka.ts b/src/world/Suzuka.ts
+index 8ee4a68..5c7a1bc 100644
+--- a/src/world/Suzuka.ts
++++ b/src/world/Suzuka.ts
+@@ -51,7 +51,7 @@ export interface SuzukaData {
+ }
+ let DATA: SuzukaData | null = null;
+ 
+-export async function loadSuzukaData(base = '/assets/tracks/'): Promise<SuzukaData> {
++export async function loadSuzukaData(base = '/voltline/assets/tracks/'): Promise<SuzukaData> {
+   if (DATA) return DATA;
+   const get = async <T>(name: string): Promise<T> => {
+     const res = await fetch(`${base}${name}`);
+diff --git a/src/world/XaLoMetro.ts b/src/world/XaLoMetro.ts
+index 35c92fd..43d481f 100644
+--- a/src/world/XaLoMetro.ts
++++ b/src/world/XaLoMetro.ts
+@@ -26,7 +26,7 @@ const CAB = `${P}metro_car_cab.glb`;
+ const MID = `${P}metro_car_mid.glb`;
+ const GANTRY_OUT = `${P}sign_gantry_outbound.glb`;
+ const GANTRY_IN = `${P}sign_gantry_inbound.glb`;
+-const BILLBOARDS = ['emesoft', 'voltline', 'apartments', 'ev', 'capturemann', 'craftmann'].map(
++const BILLBOARDS = ['calibrex', 'voltline', 'apartments', 'ev', 'gamesite', 'racenight'].map(
+   (n) => `${P}billboard_${n}.glb`,
+ );
+ 
+diff --git a/src/world/catLaiLayout.ts b/src/world/catLaiLayout.ts
+index 62a04a5..5136ddb 100644
+--- a/src/world/catLaiLayout.ts
++++ b/src/world/catLaiLayout.ts
+@@ -880,7 +880,7 @@ export interface BillboardSite {
+   s: number;
+ }
+ 
+-const BILLBOARDS = ['capturemann', 'craftmann', 'emesoft', 'voltline'].map(
++const BILLBOARDS = ['gamesite', 'racenight', 'calibrex', 'voltline'].map(
+   (n) => `models/props_xalo/billboard_${n}.glb`,
+ );
+ 
+diff --git a/src/world/parkThemes.ts b/src/world/parkThemes.ts
+index 72e02a9..a28c37e 100644
+--- a/src/world/parkThemes.ts
++++ b/src/world/parkThemes.ts
+@@ -6,7 +6,7 @@ import { silverstoneBuildings, silverstoneWindowFor, venueRects } from './silver
+ import type { SuzukaPlacements, WindowCfg } from './suzukaLayout';
+ 
+ export interface ParkTheme {
+-  /** Track id: the scene group's name and the data files in `/assets/tracks/`. */
++  /** Track id: the scene group's name and the data files in `/voltline/assets/tracks/`. */
+   id: string;
+   groundY: number;
+   waterY: number;
+diff --git a/src/world/trackAssets.ts b/src/world/trackAssets.ts
+index 95207ab..4d11f83 100644
+--- a/src/world/trackAssets.ts
++++ b/src/world/trackAssets.ts
+@@ -44,8 +44,8 @@ export const PVD_MODELS: string[] = [
+   'cross_overpass',
+   'flood_sign',
+   'lane_separator',
+-  'mall_capturemann',
+-  'mall_craftmann',
++  'mall_gamesite',
++  'mall_racenight',
+   'poncho_rider_blue',
+   'poncho_rider_clear',
+   'poncho_rider_pink',
+diff --git a/vite.config.ts b/vite.config.ts
+index 875c285..2d2da81 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -1,11 +1,15 @@
+ import { defineConfig } from 'vite';
+ 
++/** Maps left out of this build: their placement data resolves to an empty object. */
++const absentMaps = {
++  name: 'absent-maps',
++  enforce: 'pre' as const,
++  resolveId: (id: string) => (/cat_lai_(osm|placements)\.json$/.test(id) ? '\0absent-map.js' : null),
++  load: (id: string) => (id === '\0absent-map.js' ? 'export default { models: {}, containerModels: {} }' : null),
++};
++
+ export default defineConfig({
+-  build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
+-  test: {
+-    include: ['tests/**/*.test.ts'],
+-    // The headless race tests keep a core busy for seconds; on a 2-core CI runner, parallel workers starve vitest's own
+-    // process and its "Timeout calling onTaskUpdate" fails a run whose tests all passed. Leave it a core.
+-    maxWorkers: process.env.CI ? 1 : undefined,
+-  },
++  base: '/voltline/',
++  plugins: [absentMaps],
++  build: { target: 'es2022', chunkSizeWarningLimit: 1500, outDir: '../voltline-out', emptyOutDir: true, copyPublicDir: false },
+ });
