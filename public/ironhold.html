@@ -6527,6 +6527,107 @@ function frame(now){
   blit(compMat, null);
 }
 requestAnimationFrame(frame);
+
+/* ===== Touch controls (mobile, phone-first) — added for WARZONE ===== */
+(function(){
+  var IS_TOUCH = (window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches)
+    || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  if (!IS_TOUCH) return;
+
+  /* Phones can't pointer-lock. Play without it: never request lock, never pause
+     for the lack of it. Look is fed straight into mouseDX/mouseDY below. */
+  requestLock = function(){ G.paused = false; if (G.started && !G.over) G.running = true;
+    try { UI.pause.classList.remove('on'); } catch(e){} };
+
+  var css = ''
+   + '#tControls{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;'
+   + 'font:800 10px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;color:#eaf2f5;'
+   + '-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'
+   + '#tControls.on{display:block}'
+   + '#tStick{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));'
+   + 'width:132px;height:132px;border-radius:50%;background:rgba(10,18,24,.32);border:1px solid rgba(255,255,255,.26);'
+   + 'pointer-events:auto;touch-action:none}'
+   + '#tNub{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;'
+   + 'background:rgba(217,229,237,.4);border:1px solid rgba(255,255,255,.55)}'
+   + '#tLook{position:absolute;right:0;top:0;width:58%;height:100%;pointer-events:auto;touch-action:none}'
+   + '.tBtn{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;background:rgba(16,32,43,.72);'
+   + 'border:1px solid rgba(255,255,255,.4);color:#fff;display:flex;align-items:center;justify-content:center;'
+   + 'text-align:center;font-weight:900;padding:0}'
+   + '.tBtn:active,.tBtn.on{background:rgba(70,120,150,.82);transform:scale(.95)}'
+   + '#tFire{right:calc(20px + env(safe-area-inset-right));bottom:calc(98px + env(safe-area-inset-bottom));width:88px;height:88px;'
+   + 'background:rgba(214,74,47,.82);border-color:#ff9b82;font-size:12px}'
+   + '#tAim{right:calc(120px + env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom));width:62px;height:62px;font-size:10px}'
+   + '#tJump{right:calc(28px + env(safe-area-inset-right));bottom:calc(198px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:10px}'
+   + '#tReload{right:calc(116px + env(safe-area-inset-right));bottom:calc(214px + env(safe-area-inset-bottom));width:54px;height:54px;font-size:9px}'
+   + '#tCrouch{right:calc(22px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:9px}'
+   + '#tWpn{right:calc(182px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));width:50px;height:50px;font-size:9px}'
+   + '@media (min-width:760px){#tStick{width:154px;height:154px}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var wrap = document.createElement('div'); wrap.id = 'tControls';
+  wrap.innerHTML =
+    '<div id="tStick"><div id="tNub"></div></div>'
+    + '<div id="tLook"></div>'
+    + '<button id="tFire" class="tBtn">FIRE</button>'
+    + '<button id="tAim" class="tBtn">AIM</button>'
+    + '<button id="tJump" class="tBtn">JUMP</button>'
+    + '<button id="tReload" class="tBtn">RE<br>LOAD</button>'
+    + '<button id="tCrouch" class="tBtn">CRCH</button>'
+    + '<button id="tWpn" class="tBtn">WPN</button>';
+  document.body.appendChild(wrap);
+  var id = function(x){ return document.getElementById(x); };
+
+  /* show only while a round is actually live */
+  (function sync(){ wrap.classList.toggle('on', !!(G.started && G.running && !G.over)); requestAnimationFrame(sync); })();
+
+  /* ---- left stick -> WASD (+ sprint when pushed to the rim) ---- */
+  var stick = id('tStick'), nub = id('tNub'), sid = null;
+  function clearMove(){ keys['KeyW']=keys['KeyA']=keys['KeyS']=keys['KeyD']=keys['ShiftLeft']=false; }
+  function setStick(e){
+    var r = stick.getBoundingClientRect(), cx = r.left+r.width/2, cy = r.top+r.height/2;
+    var x = e.clientX-cx, y = e.clientY-cy, d = Math.hypot(x,y), max = r.width*0.42;
+    var k = Math.min(1, max/(d||1));
+    nub.style.left = (50 + (x*k/max)*42) + '%'; nub.style.top = (50 + (y*k/max)*42) + '%';
+    var mag = Math.min(1, d/max); clearMove();
+    if (mag > 0.22){
+      var ang = Math.atan2(-y, x), up = Math.sin(ang), rt = Math.cos(ang);
+      keys['KeyW'] = up >  0.38; keys['KeyS'] = up < -0.38;
+      keys['KeyD'] = rt >  0.38; keys['KeyA'] = rt < -0.38;
+      if (mag > 0.9 && keys['KeyW']) keys['ShiftLeft'] = true;   // sprint
+    }
+  }
+  stick.addEventListener('pointerdown', function(e){ e.preventDefault(); sid=e.pointerId; stick.setPointerCapture(sid); setStick(e); });
+  stick.addEventListener('pointermove', function(e){ if (e.pointerId===sid){ e.preventDefault(); setStick(e); } });
+  function endStick(){ if (sid===null) return; sid=null; clearMove(); nub.style.left='50%'; nub.style.top='50%'; }
+  ['pointerup','pointercancel','pointerleave'].forEach(function(k){ stick.addEventListener(k, endStick); });
+
+  /* ---- right drag -> the same deltas a mouse would feed ---- */
+  var look = id('tLook'), lid=null, lx=0, ly=0;
+  look.addEventListener('pointerdown', function(e){ e.preventDefault(); lid=e.pointerId; lx=e.clientX; ly=e.clientY; look.setPointerCapture(lid); });
+  look.addEventListener('pointermove', function(e){ if (e.pointerId!==lid) return; e.preventDefault();
+    mouseDX += (e.clientX-lx)*1.3; mouseDY += (e.clientY-ly)*1.3; lx=e.clientX; ly=e.clientY; });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(k){ look.addEventListener(k, function(){ lid=null; }); });
+
+  /* ---- buttons ---- */
+  function hold(x, on, off){ var b=id(x);
+    b.addEventListener('pointerdown', function(e){ e.preventDefault(); try{b.setPointerCapture(e.pointerId);}catch(_){} b.classList.add('on'); if(on)on(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(k){ b.addEventListener(k, function(e){ if(e.preventDefault)e.preventDefault(); b.classList.remove('on'); if(off)off(); }); });
+  }
+  function tap(x, fn){ var b=id(x);
+    b.addEventListener('pointerdown', function(e){ e.preventDefault(); b.classList.add('on'); });
+    b.addEventListener('pointerup', function(e){ e.preventDefault(); b.classList.remove('on'); fn(); });
+    ['pointercancel','pointerleave'].forEach(function(k){ b.addEventListener(k, function(){ b.classList.remove('on'); }); });
+  }
+  hold('tFire', function(){ player.triggerHeld=true; player.clickBuf=0.12; }, function(){ player.triggerHeld=false; player.triggerReleased=true; });
+  hold('tJump', function(){ keys['Space']=true; player.spaceEdge=true; }, function(){ keys['Space']=false; });
+  tap('tReload', function(){ startReload(); });
+  tap('tAim', function(){ toggleADS(); });
+  tap('tCrouch', function(){ keys['KeyC'] = !keys['KeyC']; id('tCrouch').classList.toggle('on', !!keys['KeyC']); });
+  tap('tWpn', function(){ switchWeapon((player.weapon+1) % WEAPONS.length); });
+
+  /* keep the AIM button lit while sights are up */
+  (function aimSync(){ try{ id('tAim').classList.toggle('on', !!player.ads); }catch(e){} requestAnimationFrame(aimSync); })();
+})();
 </script>
 </body>
 </html>
