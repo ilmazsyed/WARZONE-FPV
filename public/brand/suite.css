@@ -24,7 +24,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; text
 .top::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -40px; pointer-events: none; background: linear-gradient(#060408 30%, #060408d9 58%, transparent); transition: opacity 0.25s; }
 .top.solid::before { opacity: 0; }
 .top.solid { background: #060408f2; }
-.top .logo img { height: 40px; width: auto; }
+.top .logo img { height: 32px; width: auto; }
 .top nav { display: flex; gap: 26px; }
 .top nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: #cfc8da; padding: 10px 0; }
 .top nav a:hover, .top nav [aria-current] { color: #fff; }
@@ -141,7 +141,12 @@ dialog::backdrop { background: #030205d9; }
 @media (max-width: 720px) {
   .top { height: 58px; justify-content: space-between; }
   .top nav { display: none; }
-  .top .logo img { height: 34px; }
+  .top .logo img { height: 26px; }
+  .top { gap: 12px; }
+  .top .logo { min-width: 0; }
+  .top .logo img { max-width: 100%; object-fit: contain; object-position: 0 50%; }
+  .top .end { flex: none; }
+  .top .chips + .icb { display: none; }
   .hero { min-height: 0; padding: 262px var(--gut) 8px; }
   .hero h1 { font-size: clamp(38px, 11.6vw, 54px); }
   .hero p { margin: 12px 0 20px; }
