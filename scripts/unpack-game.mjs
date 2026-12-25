@@ -60,8 +60,10 @@ function addAppTags(html, file) {
   if (ACTION_PAGES.includes(file)) tags += '<script src="/brand/app.js" defer></script>';
   html = html.replace(/<\/head>/i, tags + "</head>");
   // A policy that starts from 'none' has to allow the manifest by name.
-  return html.replace(/(Content-Security-Policy" content=")([^"]*)(")/i, (match, start, policy, end) =>
+  html = html.replace(/(Content-Security-Policy" content=")([^"]*)(")/i, (match, start, policy, end) =>
     /manifest-src/i.test(policy) ? match : start + "manifest-src 'self'; " + policy + end);
+  // Cloudflare serves Google Fonts from this site (/cf-fonts/), so a policy that lists font hosts has to allow the site too.
+  return html.replace(/font-src (?=https:)/gi, "font-src 'self' ");
 }
 
 // Head / SEO strings that only exist on the game page.
