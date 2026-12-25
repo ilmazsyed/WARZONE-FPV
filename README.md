@@ -10,9 +10,11 @@ opens three single-player operations that run entirely in the browser, with no a
   minutes, container-yard map); loads Three.js from a CDN
 - **Fire Season** — `/fire-season.html` — arcade air combat over limestone islands; fully
   self-contained raw WebGL 2 (no engine, no external assets)
+- **Safed Sagar** — `/safed-sagar/` — MiG-21 air combat over the real Kargil Himalaya terrain;
+  a prebuilt Vite app (WebGPU where available, WebGL 2 otherwise)
 
 Each operation is linked from the launcher. Frontline and Ironhold load Three.js from a CDN, so an
-internet connection is required; all three are single-player (bots), with no server-backed services
+internet connection is required; all four are single-player (bots), with no server-backed services
 (live multiplayer matchmaking, accounts, purchases) provisioned in this static release.
 
 Several earlier standalone mode pages (`team-deathmatch.html`, `battle-royale.html`, `destruction.html`,
@@ -62,6 +64,13 @@ are separate and make no claim over the upstream code.
   copyright notice are preserved in `THIRD_PARTY_LICENSES/LICENSE-FIRE-SEASON-MIT.txt` and in a comment
   at the top of `public/fire-season.html`. It embeds type cut from **Hubot Sans** (SIL Open Font
   License 1.1), retained in `THIRD_PARTY_LICENSES/HUBOT-SANS-OFL.txt`.
+- **Safed Sagar** is adapted from the MIT-licensed
+  [oss-web-3d](https://github.com/2600th/oss-web-3d) by Pranshul Chandhok. Its MIT license and a
+  source-comment copyright notice are preserved in `THIRD_PARTY_LICENSES/LICENSE-SAFED-SAGAR-MIT.txt`.
+  It ships prebuilt under `public/safed-sagar/`. Its **MiG-21 model is used under CC BY 4.0**
+  (by KojfDiscord) and it bundles further CC0/MIT assets; all of those notices are preserved in
+  `THIRD_PARTY_LICENSES/SAFED-SAGAR-THIRD-PARTY-NOTICES.txt` and in
+  `public/safed-sagar/THIRD_PARTY_NOTICES.txt`.
 - The earlier mode pages are adapted from the MIT-licensed
   [Arcade 3D](https://github.com/webgl-games/arcade-3d) project; its license is in
   `THIRD_PARTY_LICENSES/ARCADE-3D-MIT.txt`.
