@@ -1,10 +1,10 @@
-/* WARZONE Casino shell: landscape gate, optional back button, and full-screen landscape on phones that allow it. */
+/* Casino shell: landscape gate, optional back button, and full-screen landscape on phones that allow it. */
 (function () {
   var me = document.currentScript;
   var back = me && me.getAttribute('data-back');
   var css =
     '.wzg{display:none}' +
-    '@media (orientation:portrait) and (pointer:coarse){.wzg{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:32px;color:#fff;background:radial-gradient(90% 60% at 50% 38%,#4a0d2c,#0a0710 78%);font:600 15px/1.45 Manrope,system-ui,sans-serif}' +
+    '@media (orientation:portrait) and (pointer:coarse){html,body{overflow:hidden!important;max-width:100vw}body>#root{width:100vw;height:100vh;overflow:hidden!important}.wzg{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:32px;color:#fff;background:radial-gradient(90% 60% at 50% 38%,#4a0d2c,#0a0710 78%);font:600 15px/1.45 Manrope,system-ui,sans-serif}' +
     '.wzg i{width:92px;height:52px;border:4px solid #fff;border-radius:12px;margin-bottom:26px;transform:rotate(-90deg);animation:wzg 2.4s ease-in-out infinite}' +
     '.wzg b{font-size:24px;font-weight:800;letter-spacing:-.02em}.wzg span{color:#cfc3da;max-width:26ch}.wzg a{margin-top:14px;color:#fff;padding:12px 20px;border-radius:12px;background:rgba(255,255,255,.12);text-decoration:none}}' +
     '@keyframes wzg{0%,35%{transform:rotate(-90deg)}65%,100%{transform:rotate(0)}}' +
@@ -18,7 +18,7 @@
     var g = document.createElement('div');
     g.className = 'wzg';
     g.setAttribute('role', 'alert');
-    g.innerHTML = '<i></i><b>Turn your phone sideways</b><span>WARZONE games play in landscape.</span><a href="/casino/">Back to the casino</a>';
+    g.innerHTML = '<i></i><b>Turn your phone sideways</b><span>Casino games play in landscape.</span><a href="/casino/">Back to the casino</a>';
     document.body.appendChild(g);
     if (back !== 'none') {
       var a = document.createElement('a');

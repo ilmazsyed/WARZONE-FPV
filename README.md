@@ -34,7 +34,12 @@ Several earlier standalone mode pages (`team-deathmatch.html`, `battle-royale.ht
 ## Branding
 
 The suite pages (`/` and `/casino/`) carry the **Calibrex Games** logo: `public/brand/calibrex-games-logo.svg`
-(`-light.svg` for light backgrounds), with matching icons and share image. The games keep their WARZONE assets.
+(`-light.svg` for light backgrounds), with matching icons and share image. The games keep their
+WARZONE assets.
+
+The whole site installs as one app, **Games.calibrex**: `scripts/unpack-game.mjs` writes the manifest and adds the app
+icon (`public/brand/app-icon-*.png`) to every page. The app opens on the suite. `public/brand/app.js` gives the action games
+an "All games" button on their turn-your-phone screen, because an installed app has no browser back button.
 
 Brand assets live in `public/brand/` (WARZONE by Calibrex logo, key art, app icon and favicons). The
 launcher (`index.html`) is authored directly against them. The game page (`warzone-fpv.html`) ships

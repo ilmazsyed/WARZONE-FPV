@@ -27,7 +27,7 @@ export const Chip = ({ size = 16 }: { size?: number }) => (
     <circle cx="12" cy="12" r="11" fill="#f0b63f" />
     <circle cx="12" cy="12" r="11" fill="none" stroke="#7a4c08" strokeWidth="2.4" strokeDasharray="4.6 4.04" />
     <circle cx="12" cy="12" r="6.4" fill="#fff3cf" />
-    <path d="M8.6 9l1.7 6L12 10.4 13.7 15l1.7-6" fill="none" stroke="#a1172a" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" />
+    <path d="M9.7 9.5l4.6 5m0-5l-4.600 5" fill="none" stroke="#a1172a" strokeWidth="1.9" strokeLinecap="round" />
   </svg>
 );
 

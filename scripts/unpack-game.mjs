@@ -19,35 +19,49 @@ writeFileSync(launcherPath, launcherHtml, "utf8");
 // shipped from public/brand/ (Vite copies them to dist/brand/).
 const brandDir = resolve(output, "brand");
 
-// Root favicon fallback → WARZONE app icon.
-const warzoneIco = join(brandDir, "warzone-favicon.ico");
-if (existsSync(warzoneIco)) copyFileSync(warzoneIco, resolve(output, "favicon.ico"));
+// Root favicon fallback → Games.calibrex icon.
+const siteIco = join(brandDir, "calibrex-games-favicon.ico");
+if (existsSync(siteIco)) copyFileSync(siteIco, resolve(output, "favicon.ico"));
 
-// PWA manifest → WARZONE by Calibrex, pointing at the shipped brand icons.
-const manifestPath = resolve(output, "manifest.webmanifest");
-if (existsSync(manifestPath)) {
-  const manifest = {
-    id: "/",
-    name: "WARZONE by Calibrex",
-    short_name: "WARZONE",
-    description: "WARZONE by Calibrex — browser-playable 3D combat game.",
-    start_url: "/warzone-fpv.html",
-    scope: "/",
-    display: "fullscreen",
-    display_override: ["fullscreen", "standalone"],
-    orientation: "landscape",
-    categories: ["games"],
-    background_color: "#0a0708",
-    theme_color: "#0a0708",
-    prefer_related_applications: false,
-    icons: [
-      { src: "/brand/warzone-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/brand/warzone-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/brand/warzone-icon-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
-      { src: "/brand/warzone-icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
-    ]
-  };
-  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf8");
+// One installable app for the whole site: it opens on the suite and carries the Games.calibrex icon.
+const APP_NAME = "Games.calibrex";
+const appIcon = (size, purpose) => ({
+  src: `/brand/app-icon${purpose === "maskable" ? "-maskable" : ""}-${size}.png`, sizes: `${size}x${size}`, type: "image/png", purpose
+});
+writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
+  id: "/",
+  name: APP_NAME,
+  short_name: APP_NAME,
+  description: "Twenty browser games from Calibrex: action across land, air and sea, and a free-chip casino.",
+  start_url: "/",
+  scope: "/",
+  display: "standalone",
+  orientation: "any",
+  categories: ["games"],
+  background_color: "#060408",
+  theme_color: "#060408",
+  prefer_related_applications: false,
+  icons: [appIcon(192, "any"), appIcon(512, "any"), appIcon(192, "maskable"), appIcon(512, "maskable")]
+}, null, 2), "utf8");
+
+const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "stormbreakers/index.html", "huntersub/index.html"]
+  .map(page => resolve(output, page));
+
+// Every page saves to a phone's home screen as the same app.
+function addAppTags(html, file) {
+  if (!/<\/head>/i.test(html)) return html;
+  html = html.replace(/<link rel="(?:apple-touch-icon|manifest)"[^>]*>\s*/gi, "");
+  html = html.replace(/<meta name="(?:apple-mobile-web-app-title|apple-mobile-web-app-capable|mobile-web-app-capable)"[^>]*>\s*/gi, "");
+  let tags =
+    '<link rel="manifest" href="/manifest.webmanifest">' +
+    '<link rel="apple-touch-icon" sizes="180x180" href="/brand/app-icon-180.png">' +
+    `<meta name="apple-mobile-web-app-title" content="${APP_NAME}">` +
+    '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">';
+  if (ACTION_PAGES.includes(file)) tags += '<script src="/brand/app.js" defer></script>';
+  html = html.replace(/<\/head>/i, tags + "</head>");
+  // A policy that starts from 'none' has to allow the manifest by name.
+  return html.replace(/(Content-Security-Policy" content=")([^"]*)(")/i, (match, start, policy, end) =>
+    /manifest-src/i.test(policy) ? match : start + "manifest-src 'self'; " + policy + end);
 }
 
 // Head / SEO strings that only exist on the game page.
@@ -102,7 +116,6 @@ function brandGamePage(html) {
   const headInject =
     '<link rel="icon" href="/brand/warzone-favicon.ico" sizes="32x32">' +
     '<link rel="icon" type="image/png" sizes="192x192" href="/brand/warzone-icon-192.png">' +
-    '<link rel="apple-touch-icon" href="/brand/warzone-apple-touch.png">' +
     '<style id="calibrex-release-brand">.logo{background-image:url(\'/brand/warzone-logo.png\')!important;' +
     'background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;' +
     'aspect-ratio:1400 / 467!important}</style>';
@@ -155,7 +168,14 @@ function patchHtml(dir) {
       if (isGamePage) {
         html = brandGamePage(html);
         html = brandCredit(html);
+        // Installing gives the whole suite, so the game no longer asks phones to install it before playing.
+        html = html.replace("function pwaGate(start){", "function pwaGate(start){return false;");
+        html = html.replace("const pwaCan=()=>", "const pwaCan=()=>false&&");
+        // Vercel analytics does not exist on this host.
+        html = html.replace(/<script[^>]*_vercel\/insights[^>]*><\/script>\s*/gi, "");
       }
+
+      html = addAppTags(html, file);
 
       // Refresh CSP hashes after changing inline JavaScript; otherwise Safari blocks startup.
       const inlineHashes = [];

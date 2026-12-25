@@ -1,4 +1,4 @@
-# WARZONE Casino
+# Games.calibrex casino
 
 Source for the fourteen games under `/casino/`. The built files are committed in `public/casino/`, so the
 site build does not need any of the packages here.

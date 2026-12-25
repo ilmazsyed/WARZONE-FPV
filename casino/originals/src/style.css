@@ -212,7 +212,7 @@ button:disabled:not(.cta):not(.mines button):not(.spots button) { opacity: 0.45;
 @keyframes dealt { from { transform: translate(60px, -60px) rotate(16deg); opacity: 0; } }
 .card > div { position: absolute; inset: 0; border-radius: 9%; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.4s; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
 .back-f { display: grid; place-items: center; background: repeating-linear-gradient(45deg, #240a3d 0 7px, #321052 7px 14px); border: 3px solid #f6f3fb; }
-.back-f img { width: 56%; border-radius: 20%; }
+.back-f img { width: 46%; }
 .front-f { background: linear-gradient(180deg, #fff, #ece8f3); color: #17131f; transform: rotateY(180deg); }
 .card.up .back-f { transform: rotateY(-180deg); }
 .card.up .front-f { transform: rotateY(0); }

@@ -18,7 +18,7 @@ const Face = ({ side }: { side: Side }) => (
     <circle cx="100" cy="100" r="96" fill="none" stroke={side === 'heads' ? '#f7d27a' : '#e4e8f2'} strokeWidth="5" strokeDasharray="3 4" />
     <circle cx="100" cy="100" r="86" fill={`url(#m-${side})`} stroke={side === 'heads' ? '#8f5a0c' : '#525a70'} strokeWidth="3" />
     {side === 'heads' ? (
-      <path d="M100 34l46 14v44c0 34-24 56-46 68-22-12-46-34-46-68V48z M66 62l16 58 18-42 18 42 16-58" fill="none" stroke="#7a4708" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M8.3 11.2Q0.0 0.0 13.9 0.0L58.5 0.0Q62.0 0.0 64.1 2.8L132.9 95.8Q136.0 100.0 132.9 104.2L64.1 197.2Q62.0 200.0 58.5 200.0L13.9 200.0Q0.0 200.0 8.3 188.8L70.9 104.2Q74.0 100.0 70.9 95.8ZM136.2 2.4Q138.0 0.0 141.0 0.0L188.1 0.0Q200.0 0.0 192.9 9.6L145.3 73.9Q140.5 80.4 135.7 73.9L112.1 42.1Q109.5 38.5 112.1 34.9ZM112.1 165.1Q109.5 161.5 112.1 157.9L135.7 126.1Q140.5 119.6 145.3 126.1L192.9 190.4Q200.0 200.0 188.1 200.0L141.0 200.0Q138.0 200.0 136.2 197.6Z" transform="translate(54 54) scale(.46)" fill="#7a4708" />
     ) : (
       <path d="M100 38l16 41 44 3-34 28 11 43-37-24-37 24 11-43-34-28 44-3z" fill="none" stroke="#434a5e" strokeWidth="9" strokeLinejoin="round" />
     )}
