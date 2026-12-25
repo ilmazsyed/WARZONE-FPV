@@ -1,0 +1,97 @@
+diff --git a/index.html b/index.html
+index 6840971..7c13f1a 100644
+--- a/index.html
++++ b/index.html
+@@ -11,18 +11,6 @@
+   <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+   <title>MERIDIAN LINE</title>
+   <meta name="description" content="MERIDIAN LINE is an on-rails 3D space shooter for the browser. Fly the Vanta Mk II with Ninth Flight through three worlds of the Meridian Reach. Fully procedural, no downloads." />
+-  <meta property="og:type" content="website" />
+-  <meta property="og:title" content="MERIDIAN LINE" />
+-  <meta property="og:description" content="An on-rails 3D space shooter for the browser. Three worlds, three bosses, lock-on volleys, barrel rolls and a synthesised soundtrack. Everything is drawn and synthesised in code." />
+-  <meta property="og:url" content="https://bop-del.github.io/meridian-line/" />
+-  <meta property="og:site_name" content="MERIDIAN LINE" />
+-  <meta property="og:image" content="https://bop-del.github.io/meridian-line/og.jpg" />
+-  <meta property="og:image:width" content="1200" />
+-  <meta property="og:image:height" content="630" />
+-  <meta name="twitter:card" content="summary_large_image" />
+-  <meta name="twitter:title" content="MERIDIAN LINE" />
+-  <meta name="twitter:image" content="https://bop-del.github.io/meridian-line/og.jpg" />
+-  <meta name="twitter:description" content="An on-rails 3D space shooter for the browser. Fully procedural, no downloads." />
+   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+   <link rel="manifest" href="./manifest.webmanifest" />
+diff --git a/src/ui/installHint.js b/src/ui/installHint.js
+index 2367c94..baa5746 100644
+--- a/src/ui/installHint.js
++++ b/src/ui/installHint.js
+@@ -11,7 +11,7 @@ import { device } from '../core/device.js';
+ const TEAL = '#46e6d2';
+ const FONT = "'Avenir Next','Futura','Century Gothic','Helvetica Neue','Segoe UI',Arial,sans-serif";
+ 
+-export function wantInstallHint() { return device.ios && !device.standalone; }
++export function wantInstallHint() { return false; /* the suite has its own app page */ }
+ 
+ // the iOS Share glyph (a box open at the top with an arrow leaving it) and the Add to Home Screen glyph (a square with a plus)
+ const SHARE = '<path d="M12 15V3.6M8.2 7.2 12 3.4l3.8 3.8M7.4 10.2H6.6a1.8 1.8 0 0 0-1.8 1.8v7a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-7a1.8 1.8 0 0 0-1.8-1.8h-.8"/>';
+diff --git a/src/ui/screens.js b/src/ui/screens.js
+index 4cc735b..b99c83b 100644
+--- a/src/ui/screens.js
++++ b/src/ui/screens.js
+@@ -28,9 +28,6 @@ const CREDITS = [
+   ['VISUAL EFFECTS', 'r'], ['Fire, glass, dust and light', 'n'],
+   ['MUSIC AND SOUND', 'r'], ['Every note and every beep is synthesised live', 'n'],
+   ['', 'gap'],
+-  ['BUILT WITH THREE.JS AND WEB AUDIO', 's'],
+-  ['EVERYTHING IS DRAWN IN CODE', 's'],
+-  ['', 'gap'],
+   ['FOR THE PILOTS WHO DID NOT COME BACK', 's'],
+   ['', 'gap'],
+   ['THANK YOU FOR FLYING', 'h'],
+@@ -313,6 +310,8 @@ export class Screens {
+     press.type = 'button'; press.tabIndex = -1;
+     h('span', null, isTouch() ? 'TAP TO START' : 'PRESS ENTER', press);
+     press.addEventListener('click', () => this.startGame());
++    // the words are a small target: a tap on the open picture starts as well
++    if (isTouch()) d.el.addEventListener('click', (e) => { if (!e.target.closest('button, .title-opts, .title-tools')) this.startGame(); });
+ 
+     const opts = h('div', 'title-opts', null, inner);
+     // mission selector (keys 1 to 3, up and down, or click): jump straight into any level
+diff --git a/src/ui/style.css b/src/ui/style.css
+index 0b6d280..42c4c2d 100644
+--- a/src/ui/style.css
++++ b/src/ui/style.css
+@@ -768,3 +768,11 @@ body.touch .h-score.long { font-size: 1.55em; }
+   body.touch .h-toasts { bottom: calc(var(--sab) + 6.4em); }
+   body.touch .h-hint { bottom: calc(var(--sab) + 0.4em); }
+ }
++
++/* Calibrex phone screen: radio messages stay a low strip under the score and tips on one line, so aim point and ship stay in view */
++@media (max-height: 430px) and (orientation: landscape) {
++  body.touch .comm, body.touch .comm-strip { left: 31%; right: 31%; padding: 0.3em 0.7em 0.4em; background: rgba(3,12,20,0.55); }
++  body.touch .comm-text { font-size: 11px; line-height: 1.2; min-height: 0; }
++  body.touch .h-hint { left: 27%; width: auto; right: 28%; flex-wrap: nowrap; align-items: center; padding: 0.3em 0.8em; background: rgba(3,12,20,0.55); }
++  body.touch .h-hint .hb { font-size: 11px; white-space: nowrap; }
++}
+diff --git a/vite.config.js b/vite.config.js
+index 44f726a..eab850f 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
+ import { resolve } from 'node:path';
+ 
+ // base './' keeps every asset URL relative, so the build works from any sub path
+-// (for example https://bop-del.github.io/meridian-line/) as well as from a domain root.
++//
+ export default defineConfig({
+   base: './',
+   build: {
+@@ -11,8 +11,6 @@ export default defineConfig({
+     rollupOptions: {
+       input: {
+         main: resolve(import.meta.dirname, 'index.html'),
+-        musicLab: resolve(import.meta.dirname, 'music-lab.html'),
+-        sfxLab: resolve(import.meta.dirname, 'sfx-lab.html'),
+       },
+     },
+   },

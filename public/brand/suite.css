@@ -73,6 +73,8 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; text
 .shelf.action { background: linear-gradient(100deg, #b80f22 0, #5c0a1c 24%, #1b0713 52%, transparent 80%); }
 .shelf.racing { background: linear-gradient(100deg, #d9560b 0, #6b1f07 24%, #1e0a0b 52%, transparent 80%); }
 .shelf.trains { background: linear-gradient(100deg, #1273c9 0, #0b3d78 24%, #08182e 52%, transparent 80%); }
+.shelf.sports { background: linear-gradient(100deg, #0e93a8 0, #0a4a63 24%, #071a28 52%, transparent 80%); }
+.shelf.adventure { background: linear-gradient(100deg, #b7820f 0, #5e3a0a 24%, #1f1208 52%, transparent 80%); }
 .shelf.cards { background: linear-gradient(100deg, #0b8a6a 0, #064b45 24%, #071c20 52%, transparent 80%); }
 .shelf.casino { background: linear-gradient(100deg, #6d1fc4 0, #4a0f55 24%, #1b0720 52%, transparent 80%); }
 .shelf .say { padding: 0 12px 0 var(--gut); }
@@ -149,11 +151,11 @@ dialog::backdrop { background: #030205d9; }
   .top .logo { min-width: 0; }
   .top .logo img { max-width: 100%; object-fit: contain; object-position: 0 50%; }
   .top .end { flex: none; }
-  .top .chips + .icb { display: none; }
   .hero { min-height: 0; padding: 262px var(--gut) 8px; }
   .hero h1 { font-size: clamp(38px, 11.6vw, 54px); }
   .hero p { margin: 12px 0 20px; }
-  .btns .btn { flex: 1 1 calc(50% - 6px); padding: 0 14px; }
+  .btns { gap: 8px; }
+  .btns .btn { flex: 1 1 auto; min-height: 40px; padding: 0 14px; font-size: 14.5px; }
   .hero::before { content: ''; position: absolute; z-index: 2; inset: 150px 0 0; background: linear-gradient(transparent, #0b0510 118px); }
   .wall { top: 100px; right: auto; left: 50%; gap: 12px; transform: translate(-50%, -34%) rotate(-11deg); -webkit-mask: none; mask: none; }
   .wall div { gap: 12px; }
@@ -163,6 +165,8 @@ dialog::backdrop { background: #030205d9; }
   .shelf.action { background: linear-gradient(170deg, #b80f22 0, #4a0917 34%, transparent 88%); }
   .shelf.racing { background: linear-gradient(170deg, #d9560b 0, #571806 34%, transparent 88%); }
   .shelf.trains { background: linear-gradient(170deg, #1273c9 0, #0a3263 34%, transparent 88%); }
+  .shelf.sports { background: linear-gradient(170deg, #0e93a8 0, #083f55 34%, transparent 88%); }
+  .shelf.adventure { background: linear-gradient(170deg, #b7820f 0, #4d2f08 34%, transparent 88%); }
   .shelf.cards { background: linear-gradient(170deg, #0b8a6a 0, #053c39 34%, transparent 88%); }
   .shelf.casino { background: linear-gradient(170deg, #6d1fc4 0, #3c0d4a 34%, transparent 88%); }
   .shelf .say { padding: 0 var(--gut); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; }
@@ -177,8 +181,9 @@ dialog::backdrop { background: #030205d9; }
   .flag { width: 76px; order: -1; }
   .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .foot span { flex: 1 0 100%; }
-  .tabs { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); background: #0b0810f7; border-top: 1px solid #ffffff17; }
-  .tabs a, .tabs button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11px; font-weight: 700; color: #978da6; text-decoration: none; }
+  .tabs { position: fixed; z-index: 30; inset: auto 0 0; display: flex; overflow-x: auto; scrollbar-width: none; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: #0b0810f7; border-top: 1px solid #ffffff17; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a { flex: 1 0 62px; display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11px; font-weight: 700; color: #978da6; text-decoration: none; }
   .tabs svg { width: 24px; height: 24px; }
   .tabs [aria-current] { color: #fff; }
   .tabs [aria-current] svg { color: var(--red2); }
@@ -188,7 +193,8 @@ dialog::backdrop { background: #030205d9; }
 }
 @media (max-width: 720px) and (min-width: 480px) { .floor .grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-height: 520px) and (orientation: landscape) {
-  .btns .btn { min-height: 42px; padding: 0 16px; font-size: 14.5px; }
+  .btns { gap: 8px; }
+  .btns .btn { min-height: 36px; padding: 0 13px; font-size: 14px; }
   .hero { min-height: 0; padding: 84px var(--gut) 36px; }
   .hero h1 { font-size: 40px; max-width: 9em; }
   .hero-t { max-width: 46vw; }
@@ -212,3 +218,5 @@ dialog::backdrop { background: #030205d9; }
 }
 @media (min-width: 721px) and (max-width: 980px) { .top nav { gap: 16px; font-size: 14px; } .top .logo img { height: 24px; } }
 .top nav a { white-space: nowrap; }
+@media (min-width: 721px) and (max-width: 900px) { .top nav { gap: 13px; min-width: 0; overflow-x: auto; scrollbar-width: none; } .top nav a { font-size: 13.5px; } .top .end { flex: none; } .top .logo { flex: none; } .top .logo img { height: 19px; } }
+@media (min-width: 721px) and (max-width: 800px) { .top { gap: 20px; } .top nav { gap: 10px; } .top nav a { font-size: 13px; } }

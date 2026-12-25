@@ -1,0 +1,140 @@
+diff --git a/index.html b/index.html
+index 9146e56..0b66ad1 100644
+--- a/index.html
++++ b/index.html
+@@ -5,12 +5,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <meta name="theme-color" content="#0f0f10" />
+     <meta name="description" content="A free 3D game in the browser. You are a wizard in a storybook valley full of cats: cast seven spells, give a cat a lion cut, and wake the giant cat if you dare. Mouse and keys, or touch." />
+-    <meta property="og:title" content="Whisker Valley: seven spells, fourteen cats, one giant one" />
+-    <meta property="og:description" content="Blast a storybook valley apart with seven spells while its cats look on, run, tumble and land on their feet. Let the giant one sleep, or do not." />
+-    <meta property="og:type" content="website" />
+-    <meta property="og:image" content="https://raw.githubusercontent.com/marginsystems/whisker-valley/main/cover.png" />
+-    <meta name="twitter:card" content="summary_large_image" />
+-    <title>Whisker Valley: a wizard among cats</title>
++    <title>Whisker Valley</title>
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 28 14 50Q32 66 50 50L54 28 42 36H22Z' fill='%23e0873a'/%3E%3Cpath d='M34 1 46 32H18Z' fill='%236b3fd4'/%3E%3Crect x='11' y='29' width='42' height='7' rx='3.5' fill='%234a2a99'/%3E%3Cellipse cx='24' cy='45' rx='3.4' ry='4.4' fill='%231d1420'/%3E%3Cellipse cx='40' cy='45' rx='3.4' ry='4.4' fill='%231d1420'/%3E%3Cpath d='M29.5 51H34.5L32 54Z' fill='%23f07a8c'/%3E%3C/svg%3E" />
+     <link rel="stylesheet" href="/src/style.css" />
+   </head>
+@@ -113,7 +108,6 @@
+             </div>
+           </div>
+         </div>
+-        <a id="maker" href="https://mergestorm.ai/?utm_source=whisker-valley&amp;utm_medium=game&amp;utm_campaign=built-by" target="_blank" rel="noopener">Built by <b>Mergestorm</b></a>
+       </div>
+     </div>
+ 
+diff --git a/src/audio.ts b/src/audio.ts
+index 753b27b..e028dfe 100644
+--- a/src/audio.ts
++++ b/src/audio.ts
+@@ -3,7 +3,7 @@ import { REMIX } from './remix.config.ts';
+ 
+ /**
+  * Game audio. Sound effects, the meadow ambience and the music are samples
+- * (generated with ElevenLabs, in public/assets/audio) played through Web
++ * (our own, made by upstream/whisker-valley/sounds.py, in public/assets/audio) played through Web
+  * Audio. Every sample is decoded once and played from buffer sources with a
+  * little random pitch and gain so repeats do not sound identical.
+  *
+diff --git a/src/hand/no-camera.ts b/src/hand/no-camera.ts
+new file mode 100644
+index 0000000..faf8916
+--- /dev/null
++++ b/src/hand/no-camera.ts
+@@ -0,0 +1,5 @@
++import type { FilesetResolver as Files, HandLandmarker as Hands } from '@mediapipe/tasks-vision';
++// Stands in for @mediapipe/tasks-vision: this build has no camera mode, so its 20 MB stay out.
++export const FilesetResolver = {} as typeof Files;
++export const HandLandmarker = {} as typeof Hands;
++export type HandLandmarker = Hands;
+diff --git a/src/hand/tracker.ts b/src/hand/tracker.ts
+index 9fd81c1..e4116f9 100644
+--- a/src/hand/tracker.ts
++++ b/src/hand/tracker.ts
+@@ -1,5 +1,6 @@
+ import { download, waitFor } from './startup.ts';
+-import { FilesetResolver, HandLandmarker, type NormalizedLandmark, type Landmark } from '@mediapipe/tasks-vision';
++import type { NormalizedLandmark, Landmark } from '@mediapipe/tasks-vision';
++import { FilesetResolver, HandLandmarker } from './no-camera.ts';
+ 
+ /**
+  * Webcam hand tracking with MediaPipe's Hand Landmarker (21 landmarks per hand).
+@@ -217,7 +218,7 @@ export class HandTracker {
+         init.throwIfAborted();
+         return create('CPU');
+       });
+-      this.landmarker = await waitFor(tracker, init, late => late.close());
++      this.landmarker = await waitFor(tracker, init, (late: any) => late.close());
+       this.running = true;
+     } catch (error) {
+       if (stream) stop(stream);
+diff --git a/src/main.ts b/src/main.ts
+index 77ce6da..d499249 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -481,10 +481,6 @@ async function main(): Promise<void> {
+   });
+   playHand.addEventListener('click', () => { void begin(true); });
+   playPlain.addEventListener('click', () => { void begin(false); });
+-  // The arcade's frame blocks links to a new tab, so there the arcade opens the maker's page.
+-  const maker = $<HTMLAnchorElement>('maker');
+-  if (window.OWA?.open) maker.addEventListener('click', (e) => { e.preventDefault(); window.OWA?.open?.(maker.href); });
+-  else if (window.OWA) maker.removeAttribute('href');
+   document.addEventListener('pointerlockchange', () => {
+     // In hand tracking mode, losing pointer lock (e.g. OS popup) keeps hand casting active; Esc opens menu.
+     if (!document.pointerLockElement && playing && !handMode && !input.touch) pause();
+diff --git a/src/style.css b/src/style.css
+index 68a74bb..500aa6e 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -662,23 +662,6 @@ html, body {
+ #menu.touch .seg button { height: 32px; }
+ 
+ /* Who made the game: the last line of the menu. */
+-#maker {
+-  order: 3;
+-  margin: 4px 0 env(safe-area-inset-bottom);
+-  padding: 4px 0;
+-  outline: none;
+-  font-size: 12px;
+-  line-height: 1.4;
+-  color: rgba(244, 239, 255, 0.78);
+-  text-decoration: none;
+-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+-  touch-action: manipulation;
+-  -webkit-tap-highlight-color: transparent;
+-  transition: color 240ms ease;
+-}
+-#maker b { font-weight: 600; }
+-#maker:hover, #maker:focus-visible { color: var(--ink); }
+-#maker:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+ 
+ /* The spells and their gestures: unfolds under the buttons, or over the title where there is room. */
+ .title-fold {
+@@ -730,7 +713,7 @@ kbd {
+ }
+ @media (max-height: 340px) {
+   #menu { padding-top: 14px; }
+-  #menu .sub, #menu .note, #maker { display: none; }
++  #menu .sub, #menu .note { display: none; }
+   #menu h1 { margin-left: 38px; } /* There is no room to start below that button: beside it. */
+   #menu .buttons { margin-top: 10px; }
+ }
+@@ -938,6 +921,16 @@ body:has(#hud.touch) #game { touch-action: none; }
+   #hud.touch #boss-bar { top: 6px; padding: 5px 14px 7px; gap: 4px; } /* in the free strip on top, not over the cat */
+   #hud.touch #cast-name { bottom: 130px; }
+ }
++/* Calibrex: smaller see-through buttons on a phone, so more of the valley shows. */
++@media (max-height: 420px) {
++  #hud.touch #spellbar { grid-template-columns: repeat(4, 45px); gap: 7px; opacity: 0.86; }
++  #hud.touch .spell { width: 45px; height: 45px; }
++  #hud.touch .spell svg { width: 22px; height: 22px; }
++  #hud.touch #touch-menu { top: 10px; }
++  #hud.touch #planet-pill { top: 10px; }
++  #hud.touch #coach { font-size: 12px; }
++  #hud.touch #combo { top: 48px; }
++}
+ /* The world label is in the same row as that tip: beside it where both fit, else it makes way. */
+ @media (max-height: 420px) and (min-width: 760px) {
+   #hud.touch #coach { left: calc(50% + 106px); max-width: calc(100vw - 404px); }
