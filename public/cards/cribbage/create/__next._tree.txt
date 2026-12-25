@@ -1,0 +1,6 @@
+:HL["/cards/_next/static/chunks/20_o8xq_4ccyf.css","style"]
+:HL["/cards/_next/static/chunks/12iv17seg_ozf.css","style"]
+:HL["/cards/_next/static/media/baloo_2-s.p.1amr5hxd7xsh5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cards/_next/static/media/nunito_sans-s.p.43tw5taujkj4o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cards/_next/static/chunks/0gfjepl0jm11c.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"game","param":{"type":"d","key":"cribbage","siblings":["create","cribbage","durak","eights","euchre","freecell","games","gin","golf","hearts","join","klondike","match-end","ohhell","palace","pinochle","play","president","profile","pyramid","ratscrew","scopa","spades","spider","spite","table","tripeaks","wild"]},"prefetchHints":4192,"slots":{"children":{"name":"create","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"ucpTOo_Zo-31yYHuPqawT"}

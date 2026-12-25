@@ -1,0 +1,1544 @@
+diff --git a/apps/web/next-env.d.ts b/apps/web/next-env.d.ts
+index a419cbe..ce4e94a 100644
+--- a/apps/web/next-env.d.ts
++++ b/apps/web/next-env.d.ts
+@@ -1,7 +1,7 @@
+ /// <reference types="next" />
+ /// <reference types="next/image-types/global" />
+-import "./.next/dev/types/routes.d.ts";
+-import "./.next/dev/types/root-params.d.ts";
++import "./.next/types/routes.d.ts";
++import "./.next/types/root-params.d.ts";
+ 
+ // NOTE: This file should not be edited
+ // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+diff --git a/apps/web/next.config.ts b/apps/web/next.config.ts
+index 84fa061..c52f5d5 100644
+--- a/apps/web/next.config.ts
++++ b/apps/web/next.config.ts
+@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
+ 
+ const nextConfig: NextConfig = {
+   output: 'export',
++  basePath: '/cards',
+   trailingSlash: true,
+   allowedDevOrigins: ['127.0.0.1'],
+   transpilePackages: ['@parlour/engine', '@parlour/game-blitz', '@parlour/game-wildpile'],
+diff --git a/apps/web/src/app/global-error.tsx b/apps/web/src/app/global-error.tsx
+index 97fcc5a..0e06f99 100644
+--- a/apps/web/src/app/global-error.tsx
++++ b/apps/web/src/app/global-error.tsx
+@@ -34,7 +34,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
+         <main style={{ maxWidth: 440, textAlign: 'center' }}>
+           <p style={{ margin: '0 0 8px', color: '#ffd17c', fontWeight: 800 }}>Fresh cards needed</p>
+           <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 8vw, 48px)' }}>
+-            Parlour got stuck between versions.
++            The Card Room got stuck between versions.
+           </h1>
+           <p style={{ margin: '0 0 24px', lineHeight: 1.5, color: '#d8e7e8' }}>
+             Reload a clean copy of the app. Your invite link will stay in place.
+diff --git a/apps/web/src/app/join/page.tsx b/apps/web/src/app/join/page.tsx
+index bb44d21..98dd6d3 100644
+--- a/apps/web/src/app/join/page.tsx
++++ b/apps/web/src/app/join/page.tsx
+@@ -27,7 +27,7 @@ import {
+ const subscribeNoop = () => () => {};
+ 
+ function readLinkCode(): string {
+-  const match = /^\/join\/([^/]*)/.exec(window.location.pathname);
++  const match = /^\/cards\/join\/([^/]*)/.exec(window.location.pathname);
+   const raw = match?.[1]
+     ? decodeURIComponent(match[1])
+     : new URLSearchParams(window.location.search).get('code');
+diff --git a/apps/web/src/app/layout.tsx b/apps/web/src/app/layout.tsx
+index c8808e0..726ec5b 100644
+--- a/apps/web/src/app/layout.tsx
++++ b/apps/web/src/app/layout.tsx
+@@ -1,6 +1,5 @@
+ import type { Metadata, Viewport } from 'next';
+-import Script from 'next/script';
+-import { Baloo_2, Nunito_Sans } from 'next/font/google';
++import localFont from 'next/font/local';
+ import { ComfortSync } from '@/components/ComfortSync';
+ import { ColorModeSync } from '@/components/ColorModeSync';
+ import { LocaleSync } from '@/components/LocaleSync';
+@@ -9,46 +8,30 @@ import { SceneStage } from '@/components/backgrounds/SceneStage';
+ import { SplashScreen } from '@/components/SplashScreen';
+ import { MenuShell } from '@/components/menu/MenuShell';
+ import { WipeOverlay } from '@/components/transitions/WipeOverlay';
+-import { PwaRegister } from '@/components/PwaRegister';
+-import { Analytics } from '@vercel/analytics/next';
+ import './globals.css';
+ 
+-const display = Baloo_2({
+-  subsets: ['latin'],
+-  weight: ['500', '600', '700', '800'],
++const display = localFont({
++  src: '../fonts/baloo-2.woff2',
++  weight: '400 800',
+   variable: '--font-display',
+   display: 'swap',
+ });
+ 
+-const body = Nunito_Sans({
+-  subsets: ['latin'],
+-  weight: ['400', '600', '700'],
++const body = localFont({
++  src: '../fonts/nunito-sans.woff2',
++  weight: '200 1000',
+   variable: '--font-body',
+   display: 'swap',
+ });
+ 
+ export const metadata: Metadata = {
+-  title: {
+-    default: 'parlour',
+-    template: '%s · parlour',
+-  },
+-  applicationName: 'parlour',
++  title: { default: 'Card Room · Games by Calibrex', template: '%s · Card Room' },
++  applicationName: 'Card Room',
+   description:
+     'Pull up a chair for beautifully animated card games with friends or offline against bots.',
+   keywords: ['card games', 'multiplayer', 'offline games', 'party games'],
+   category: 'games',
+-  manifest: '/manifest.webmanifest',
+-  icons: {
+-    icon: [
+-      { url: '/icon.svg', type: 'image/svg+xml' },
+-      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+-    ],
+-    apple: [{ url: '/icon-192.png', type: 'image/png', sizes: '192x192' }],
+-    shortcut: '/icon-192.png',
+-  },
+-  appleWebApp: { capable: true, title: 'parlour', statusBarStyle: 'black-translucent' },
+   formatDetection: { telephone: false },
+-  other: { 'mobile-web-app-capable': 'yes' },
+ };
+ 
+ /**
+@@ -73,52 +56,10 @@ export const viewport: Viewport = {
+   colorScheme: 'dark',
+ };
+ 
+-const developmentPwaReset = `
+-(() => {
+-  const marker = 'parlour-pwa-dev-reset';
+-
+-  const reset = async () => {
+-    if (!('serviceWorker' in navigator)) return;
+-
+-    const registrations = await navigator.serviceWorker.getRegistrations();
+-    const parlourRegistrations = registrations.filter((registration) => {
+-      const worker = registration.active ?? registration.waiting ?? registration.installing;
+-      return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+-    });
+-
+-    await Promise.all(parlourRegistrations.map((registration) => registration.unregister()));
+-
+-    const cacheKeys = 'caches' in window ? await caches.keys() : [];
+-    const parlourCacheKeys = cacheKeys.filter((key) => key.startsWith('parlour-'));
+-    await Promise.all(parlourCacheKeys.map((key) => caches.delete(key)));
+-
+-    const foundPwaState = parlourRegistrations.length > 0 || parlourCacheKeys.length > 0;
+-    const resetAttempts = Number(sessionStorage.getItem(marker) ?? 0);
+-
+-    if (foundPwaState && resetAttempts < 2) {
+-      sessionStorage.setItem(marker, String(resetAttempts + 1));
+-      window.location.reload();
+-      return;
+-    }
+-
+-    sessionStorage.removeItem(marker);
+-  };
+-
+-  void reset().catch(() => undefined);
+-})();
+-`;
+-
+ export default function RootLayout({ children }: { children: React.ReactNode }) {
+   return (
+     <html lang="en" className={`${display.variable} ${body.variable}`} data-color-mode="richer">
+       <body className="min-h-dvh antialiased">
+-        {process.env.NODE_ENV === 'development' ? (
+-          <Script
+-            id="parlour-pwa-development-reset"
+-            strategy="beforeInteractive"
+-            dangerouslySetInnerHTML={{ __html: developmentPwaReset }}
+-          />
+-        ) : null}
+         <SceneStage />
+         <MenuShell>{children}</MenuShell>
+         <WipeOverlay />
+@@ -127,8 +68,6 @@ export default function RootLayout({ children }: { children: React.ReactNode })
+         <ColorModeSync />
+         <LocaleSync />
+         <AudioDirector />
+-        <PwaRegister />
+-        <Analytics />
+       </body>
+     </html>
+   );
+diff --git a/apps/web/src/app/page.tsx b/apps/web/src/app/page.tsx
+index 51ac39b..291f1cd 100644
+--- a/apps/web/src/app/page.tsx
++++ b/apps/web/src/app/page.tsx
+@@ -7,7 +7,6 @@ import { useMenuRouter } from '@/hooks/useMenuRouter';
+ import { AvatarBadge } from '@/components/AvatarBadge';
+ import { MainMenuLanguageButton } from '@/components/MainMenuLanguageButton';
+ import { MainMenuMuteButton } from '@/components/MainMenuMuteButton';
+-import { PwaInstall } from '@/components/PwaInstall';
+ import { ScenePicker } from '@/components/backgrounds/ScenePicker';
+ import { useAudioManager } from '@/stores/audio';
+ import { useProfileStore } from '@/stores/profile';
+@@ -41,6 +40,10 @@ export default function TitlePage() {
+       {/* One cluster, so sound and language read as a pair rather than two
+           pieces of furniture that happen to share a corner. */}
+       <div className="chrome-nw fixed z-30 flex items-center gap-2">
++        {/* A plain link: the suite lives outside this app. */}
++        <a href="/" className="pill-soft text-sm font-bold text-dusk-100 hover:text-hearth-200">
++          ← {t('home.suite')}
++        </a>
+         <MainMenuMuteButton />
+         <MainMenuLanguageButton />
+       </div>
+@@ -56,10 +59,10 @@ export default function TitlePage() {
+         </span>
+       </Link>
+ 
+-      <h1 aria-label="parlour" className="-my-8 shortscape:-my-5">
++      <h1 aria-label="Card Room" className="-my-8 shortscape:-my-5">
+         {/* eslint-disable-next-line @next/next/no-img-element -- static asset with baked-in SVG animation; next/image would proxy it needlessly */}
+         <img
+-          src="/parlour-logo-home.svg"
++          src="/cards/card-room-logo.svg"
+           alt=""
+           draggable={false}
+           className="pointer-events-none w-[min(84vw,27rem)] select-none shortscape:w-52"
+@@ -97,7 +100,6 @@ export default function TitlePage() {
+         >
+           {t('home.joinPrompt')}
+         </Link>
+-        <PwaInstall />
+         <span className="pill-soft mt-1 cursor-default select-none text-xs uppercase tracking-[0.25em] text-dusk-200 shortscape:hidden">
+           {t('home.shelfNote')}
+         </span>
+diff --git a/apps/web/src/components/MainMenuLanguageButton.tsx b/apps/web/src/components/MainMenuLanguageButton.tsx
+index ff6c369..6bb034d 100644
+--- a/apps/web/src/components/MainMenuLanguageButton.tsx
++++ b/apps/web/src/components/MainMenuLanguageButton.tsx
+@@ -48,7 +48,7 @@ export function MainMenuLanguageButton() {
+         onClick={() => setOpen((value) => !value)}
+       >
+         <GlobeIcon />
+-        <span className="hidden sm:inline">{current.nativeName}</span>
++        <span className="hidden sm:inline shortscape:!hidden">{current.nativeName}</span>
+         <span className="sm:hidden">{current.short}</span>
+       </button>
+ 
+diff --git a/apps/web/src/components/MainMenuMuteButton.tsx b/apps/web/src/components/MainMenuMuteButton.tsx
+index b89b933..d858434 100644
+--- a/apps/web/src/components/MainMenuMuteButton.tsx
++++ b/apps/web/src/components/MainMenuMuteButton.tsx
+@@ -22,7 +22,7 @@ export function MainMenuMuteButton() {
+       onClick={() => toggleMuted('master')}
+     >
+       {muted ? <MutedIcon /> : <SoundIcon />}
+-      <span className="hidden sm:inline">{muted ? t('sound.off') : t('sound.on')}</span>
++      <span className="hidden sm:inline shortscape:!hidden">{muted ? t('sound.off') : t('sound.on')}</span>
+     </button>
+   );
+ }
+diff --git a/apps/web/src/components/MusicControls.tsx b/apps/web/src/components/MusicControls.tsx
+index 4e8edcb..3fe2b5f 100644
+--- a/apps/web/src/components/MusicControls.tsx
++++ b/apps/web/src/components/MusicControls.tsx
+@@ -65,7 +65,7 @@ export function MusicControls() {
+         data-testid="music-track-title"
+         aria-live="polite"
+       >
+-        {track?.title ?? 'parlour'}
++        {track?.title ?? 'Card Room'}
+       </p>
+ 
+       {packs.length > 1 ? (
+diff --git a/apps/web/src/components/SplashScreen.tsx b/apps/web/src/components/SplashScreen.tsx
+index a464a3e..0a517c9 100644
+--- a/apps/web/src/components/SplashScreen.tsx
++++ b/apps/web/src/components/SplashScreen.tsx
+@@ -58,7 +58,7 @@ const BURST = makeBurst(12);
+ let shouldShowThisLoad: boolean | null = null;
+ 
+ export function SplashScreen() {
+-  preload('/parlour-logo-splash.svg', { as: 'image' });
++  preload('/cards/card-room-logo.svg', { as: 'image' });
+   const pathname = usePathname();
+   const [phase, setPhase] = useState<SplashPhase>('shown');
+   const phaseRef = useRef<SplashPhase>('shown');
+@@ -138,13 +138,13 @@ export function SplashScreen() {
+       ))}
+       <div className={s.sweep} />
+       {/* eslint-disable-next-line @next/next/no-img-element -- static asset with baked-in SVG animation; next/image would proxy it needlessly */}
+-      <img className={s.logo} src="/parlour-logo-splash.svg" alt="" draggable={false} />
++      <img className={s.logo} src="/cards/card-room-logo.svg" alt="" draggable={false} />
+       <div className={s.vignette} />
+       <span className={s.hint}>click or tap to continue</span>
+       <button
+         type="button"
+         className={s.dismissTarget}
+-        aria-label="Continue to Parlour"
++        aria-label="Continue to the Card Room"
+         onPointerDown={dismiss}
+         onClick={dismiss}
+         data-testid="splash-screen-dismiss"
+diff --git a/apps/web/src/components/backgrounds/ScenePicker.tsx b/apps/web/src/components/backgrounds/ScenePicker.tsx
+index 74e0ddf..0420dce 100644
+--- a/apps/web/src/components/backgrounds/ScenePicker.tsx
++++ b/apps/web/src/components/backgrounds/ScenePicker.tsx
+@@ -42,7 +42,7 @@ export function ScenePicker() {
+             }`}
+           >
+             <span aria-hidden="true">{SCENE_ICONS[id]}</span>
+-            <span className={active ? '' : 'sr-only sm:not-sr-only'}>{SCENE_LABELS[id]}</span>
++            <span className={active ? '' : 'sr-only sm:not-sr-only shortscape:!sr-only'}>{SCENE_LABELS[id]}</span>
+           </button>
+         );
+       })}
+diff --git a/apps/web/src/components/setup/setup-screen-contract.test.tsx b/apps/web/src/components/setup/setup-screen-contract.test.tsx
+index 478d143..0a8c04c 100644
+--- a/apps/web/src/components/setup/setup-screen-contract.test.tsx
++++ b/apps/web/src/components/setup/setup-screen-contract.test.tsx
+@@ -19,7 +19,6 @@ import PyramidSetupPage from '@/app/pyramid/page';
+ import SpiderSetupPage from '@/app/spider/page';
+ import TripeaksSetupPage from '@/app/tripeaks/page';
+ import OhHellSetupPage from '@/app/ohhell/page';
+-import PokerSetupPage from '@/app/poker/page';
+ import ScopaSetupPage from '@/app/scopa/page';
+ import SpiteSetupPage from '@/app/spite/page';
+ import PresidentSetupPage from '@/app/president/page';
+@@ -63,7 +62,6 @@ const SETUP_PAGES: readonly [string, ComponentType][] = [
+   ['Spider', SpiderSetupPage],
+   ['TriPeaks', TripeaksSetupPage],
+   ['Oh Hell', OhHellSetupPage],
+-  ['Poker', PokerSetupPage],
+   ['President', PresidentSetupPage],
+   ['Rat Screw', RatscrewSetupPage],
+   ['Scopa', ScopaSetupPage],
+@@ -170,7 +168,6 @@ describe('setup screen contract across every shipped game', () => {
+     ['Oh Hell', OhHellSetupPage],
+     ['Palace', PalaceSetupPage],
+     ['Pinochle', PinochleSetupPage],
+-    ['Poker', PokerSetupPage],
+     ['President', PresidentSetupPage],
+     ['Rat Screw', RatscrewSetupPage],
+     ['Scopa', ScopaSetupPage],
+diff --git a/apps/web/src/components/table/PlayingCard.tsx b/apps/web/src/components/table/PlayingCard.tsx
+index bbc58f4..1bba0f5 100644
+--- a/apps/web/src/components/table/PlayingCard.tsx
++++ b/apps/web/src/components/table/PlayingCard.tsx
+@@ -172,7 +172,7 @@ function CardContents({ parsed, faceDown }: { parsed: ParsedCard | null; faceDow
+   if (faceDown) {
+     return (
+       <span className={styles.cardBackInset}>
+-        <span>p</span>
++        <span>♠</span>
+       </span>
+     );
+   }
+diff --git a/apps/web/src/components/transitions/WipeOverlay.tsx b/apps/web/src/components/transitions/WipeOverlay.tsx
+index 89176e4..4ad351f 100644
+--- a/apps/web/src/components/transitions/WipeOverlay.tsx
++++ b/apps/web/src/components/transitions/WipeOverlay.tsx
+@@ -104,7 +104,7 @@ export function WipeOverlay() {
+             ))}
+           </div>
+           {game?.subtitle ? <p className={s.kicker}>{game.subtitle}</p> : null}
+-          <p className={s.title}>{game?.name ?? 'parlour'}</p>
++          <p className={s.title}>{game?.name ?? 'Card Room'}</p>
+           <div className={s.rule} />
+           <p className={s.sub}>
+             dealing you in
+diff --git a/apps/web/src/lib/audio/music.ts b/apps/web/src/lib/audio/music.ts
+index 8da8bb9..290b543 100644
+--- a/apps/web/src/lib/audio/music.ts
++++ b/apps/web/src/lib/audio/music.ts
+@@ -56,41 +56,41 @@ function track(id: string, title: string, src: string, volume?: number): MusicTr
+ }
+ 
+ const CAMPFIRE_PLAYLIST: readonly MusicTrack[] = [
+-  track('campfire-1', 'Ember Watch', '/audio/music/music-campfire-1.m4a'),
+-  track('campfire-2', 'Crickets & Coals', '/audio/music/music-campfire-2.m4a', 0.95),
+-  track('campfire-3', 'Smoke Signals', '/audio/music/music-campfire-3.m4a'),
++  track('campfire-1', 'Ember Watch', '/cards/audio/music/music-campfire-1.m4a'),
++  track('campfire-2', 'Crickets & Coals', '/cards/audio/music/music-campfire-2.m4a', 0.95),
++  track('campfire-3', 'Smoke Signals', '/cards/audio/music/music-campfire-3.m4a'),
+ ];
+ 
+ const CASINO_PLAYLIST: readonly MusicTrack[] = [
+-  track('casino-1', 'Velvet Hour', '/audio/music/music-casino-1.m4a'),
+-  track('casino-2', 'Midnight Chip Lead', '/audio/music/music-casino-2.m4a', 0.95),
+-  track('casino-3', 'House Whiskey', '/audio/music/music-casino-3.m4a'),
++  track('casino-1', 'Velvet Hour', '/cards/audio/music/music-casino-1.m4a'),
++  track('casino-2', 'Midnight Chip Lead', '/cards/audio/music/music-casino-2.m4a', 0.95),
++  track('casino-3', 'House Whiskey', '/cards/audio/music/music-casino-3.m4a'),
+ ];
+ 
+ const SNUG_PLAYLIST: readonly MusicTrack[] = [
+-  track('snug-1', 'Turf & Timber', '/audio/music/music-snug-1.m4a'),
+-  track('snug-2', 'Last Bus Home', '/audio/music/music-snug-2.m4a', 0.95),
+-  track('snug-3', 'The Quiet Round', '/audio/music/music-snug-3.m4a'),
++  track('snug-1', 'Turf & Timber', '/cards/audio/music/music-snug-1.m4a'),
++  track('snug-2', 'Last Bus Home', '/cards/audio/music/music-snug-2.m4a', 0.95),
++  track('snug-3', 'The Quiet Round', '/cards/audio/music/music-snug-3.m4a'),
+ ];
+ 
+ /** Tropical house for the sunset beach — also borrowed wholesale by Wild's pack. */
+ export const BEACH_PLAYLIST: readonly MusicTrack[] = [
+-  track('beach-1', 'Palm Court Shuffle', '/audio/music/music-beach-1.m4a'),
+-  track('beach-2', 'Cabana Stack', '/audio/music/music-beach-2.m4a', 0.95),
+-  track('beach-3', 'Reverse Into Sunset', '/audio/music/music-beach-3.m4a'),
++  track('beach-1', 'Palm Court Shuffle', '/cards/audio/music/music-beach-1.m4a'),
++  track('beach-2', 'Cabana Stack', '/cards/audio/music/music-beach-2.m4a', 0.95),
++  track('beach-3', 'Reverse Into Sunset', '/cards/audio/music/music-beach-3.m4a'),
+ ];
+ 
+ /** Title-screen theme, played on menu routes instead of a scene playlist. */
+ export const MENU_PLAYLIST: readonly MusicTrack[] = [
+-  track('title-1', 'Pull Up a Chair', '/audio/music/music-title.m4a'),
++  track('title-1', 'Pull Up a Chair', '/cards/audio/music/music-title.m4a'),
+ ];
+ 
+ /** Background-native `tense` cues — armed by game state, never shown in settings. */
+ export const TENSE_PLAYLISTS: Readonly<Record<SceneId, readonly MusicTrack[]>> = {
+-  campfire: [track('tense-campfire', 'Ember Rush', '/audio/music/music-tense-campfire.m4a')],
+-  casino: [track('tense-casino', 'House Edge', '/audio/music/music-tense-casino.m4a')],
+-  snug: [track('tense-snug', 'Last Orders', '/audio/music/music-tense-snug.m4a')],
+-  beach: [track('tense-beach', 'Last Card Tide', '/audio/music/music-tense-beach.m4a')],
++  campfire: [track('tense-campfire', 'Ember Rush', '/cards/audio/music/music-tense-campfire.m4a')],
++  casino: [track('tense-casino', 'House Edge', '/cards/audio/music/music-tense-casino.m4a')],
++  snug: [track('tense-snug', 'Last Orders', '/cards/audio/music/music-tense-snug.m4a')],
++  beach: [track('tense-beach', 'Last Card Tide', '/cards/audio/music/music-tense-beach.m4a')],
+ };
+ 
+ /** Flat view of every shipped track — handy for validation and tooling. */
+@@ -107,7 +107,7 @@ export const BASE_PACK_ID = 'parlour';
+ 
+ export const PARLOUR_PACK: MusicPack = {
+   id: BASE_PACK_ID,
+-  label: 'Parlour',
++  label: 'Card Room',
+   playlists: {
+     campfire: CAMPFIRE_PLAYLIST,
+     casino: CASINO_PLAYLIST,
+@@ -128,7 +128,7 @@ export const PARLOUR_PACK: MusicPack = {
+ export const FALLBACK_TRACK: MusicTrack = {
+   id: 'hearth',
+   title: 'Hearth Ambience',
+-  src: '/audio/parlour-ambience.wav',
++  src: '/cards/audio/parlour-ambience.wav',
+   volume: 0.6,
+   loop: true,
+ };
+diff --git a/apps/web/src/lib/audio/sfx.ts b/apps/web/src/lib/audio/sfx.ts
+index 9e14ac2..73b84e3 100644
+--- a/apps/web/src/lib/audio/sfx.ts
++++ b/apps/web/src/lib/audio/sfx.ts
+@@ -261,23 +261,23 @@ export const PRESIDENT_SFX = {
+ 
+ export const PARLOUR_SFX_PACK: SfxPack = {
+   id: 'parlour',
+-  label: 'Parlour table',
++  label: 'Card Room table',
+   sounds: [
+-    sound(PARLOUR_SFX.cardDrawStock, '/audio/sfx/card-draw-stock.mp3', 0.82, 4, 35),
+-    sound(PARLOUR_SFX.cardDrawDiscard, '/audio/sfx/card-draw-discard.mp3', 0.82, 4, 35),
+-    sound(PARLOUR_SFX.cardDiscardFlight, '/audio/sfx/card-discard-flight.mp3', 0.72, 4, 35),
+-    sound(PARLOUR_SFX.cardLand, '/audio/sfx/card-land-table.mp3', 0.88, 5, 35),
+-    sound(PARLOUR_SFX.cardFlip, '/audio/sfx/card-flip.mp3', 0.82, 4, 35),
+-    sound(PARLOUR_SFX.dealCard, '/audio/sfx/deal-card.mp3', 0.68, 6, 45),
+-    sound(PARLOUR_SFX.stockShuffle, '/audio/sfx/stock-shuffle.mp3', 0.72, 1, 500),
+-    sound(PARLOUR_SFX.turnReady, '/audio/sfx/turn-ready.mp3', 0.72, 2, 100),
+-    sound(PARLOUR_SFX.clockTick, '/audio/sfx/clock-tick.mp3', 0.8, 4, 120),
+-    sound(PARLOUR_SFX.timeUp, '/audio/sfx/cards-time-up.mp3', 0.95, 1, 800),
+-    sound(PARLOUR_SFX.uiPress, '/audio/sfx/ui-press.mp3', 0.5, 3, 55),
+-    sound(PARLOUR_SFX.roomPlayerJoined, '/audio/sfx/president-role-chime.mp3', 0.58, 1, 220),
+-    sound(PARLOUR_SFX.roomPlayerLeft, '/audio/sfx/president-pass.mp3', 0.42, 1, 220),
+-    sound(PARLOUR_SFX.matchWin, '/audio/sfx/win-celebration.mp3', 0.86, 1, 1_200),
+-    sound(PARLOUR_SFX.matchLose, '/audio/sfx/lose-sting.mp3', 0.74, 1, 1_200),
++    sound(PARLOUR_SFX.cardDrawStock, '/cards/audio/sfx/card-draw-stock.mp3', 0.82, 4, 35),
++    sound(PARLOUR_SFX.cardDrawDiscard, '/cards/audio/sfx/card-draw-discard.mp3', 0.82, 4, 35),
++    sound(PARLOUR_SFX.cardDiscardFlight, '/cards/audio/sfx/card-discard-flight.mp3', 0.72, 4, 35),
++    sound(PARLOUR_SFX.cardLand, '/cards/audio/sfx/card-land-table.mp3', 0.88, 5, 35),
++    sound(PARLOUR_SFX.cardFlip, '/cards/audio/sfx/card-flip.mp3', 0.82, 4, 35),
++    sound(PARLOUR_SFX.dealCard, '/cards/audio/sfx/deal-card.mp3', 0.68, 6, 45),
++    sound(PARLOUR_SFX.stockShuffle, '/cards/audio/sfx/stock-shuffle.mp3', 0.72, 1, 500),
++    sound(PARLOUR_SFX.turnReady, '/cards/audio/sfx/turn-ready.mp3', 0.72, 2, 100),
++    sound(PARLOUR_SFX.clockTick, '/cards/audio/sfx/clock-tick.mp3', 0.8, 4, 120),
++    sound(PARLOUR_SFX.timeUp, '/cards/audio/sfx/cards-time-up.mp3', 0.95, 1, 800),
++    sound(PARLOUR_SFX.uiPress, '/cards/audio/sfx/ui-press.mp3', 0.5, 3, 55),
++    sound(PARLOUR_SFX.roomPlayerJoined, '/cards/audio/sfx/president-role-chime.mp3', 0.58, 1, 220),
++    sound(PARLOUR_SFX.roomPlayerLeft, '/cards/audio/sfx/president-pass.mp3', 0.42, 1, 220),
++    sound(PARLOUR_SFX.matchWin, '/cards/audio/sfx/win-celebration.mp3', 0.86, 1, 1_200),
++    sound(PARLOUR_SFX.matchLose, '/cards/audio/sfx/lose-sting.mp3', 0.74, 1, 1_200),
+   ],
+   cuesForFx: parlourCuesForFx,
+ };
+@@ -286,9 +286,9 @@ export const BLITZ_SFX_PACK: SfxPack = {
+   id: 'blitz',
+   label: 'Blitz',
+   sounds: [
+-    sound(BLITZ_SFX.knock, '/audio/sfx/knock-thud.mp3', 0.96, 1, 250),
+-    sound(BLITZ_SFX.fanfare, '/audio/sfx/blitz-burst.mp3', 0.92, 1, 800),
+-    sound(BLITZ_SFX.lifeLoss, '/audio/sfx/life-chip-loss.mp3', 0.85, 6, 35),
++    sound(BLITZ_SFX.knock, '/cards/audio/sfx/knock-thud.mp3', 0.96, 1, 250),
++    sound(BLITZ_SFX.fanfare, '/cards/audio/sfx/blitz-burst.mp3', 0.92, 1, 800),
++    sound(BLITZ_SFX.lifeLoss, '/cards/audio/sfx/life-chip-loss.mp3', 0.85, 6, 35),
+   ],
+   cuesForFx: blitzCuesForFx,
+ };
+@@ -297,23 +297,23 @@ export const WILDPILE_SFX_PACK: SfxPack = {
+   id: 'wildpile',
+   label: 'Wild Pile',
+   sounds: [
+-    sound(WILDPILE_SFX.surge, '/audio/sfx/wild-surge.mp3', 0.78, 2, 100),
+-    sound(WILDPILE_SFX.reverse, '/audio/sfx/reverse-whoosh.mp3', 0.72, 2, 100),
+-    sound(WILDPILE_SFX.skip, '/audio/sfx/skip-swipe.mp3', 0.72, 2, 100),
+-    sound(WILDPILE_SFX.drawStack, '/audio/sfx/draw-stack.mp3', 0.78, 2, 100),
+-    sound(WILDPILE_SFX.color, '/audio/sfx/color-select.mp3', 0.64, 2, 100),
+-    sound(WILDPILE_SFX.caught, '/audio/sfx/wild-caught.mp3', 0.78, 2, 150),
+-    sound(WILDPILE_SFX.voiceReverse, '/audio/sfx/voice/reverse.mp3', 0.92, 1, 200),
+-    sound(WILDPILE_SFX.voiceSkip, '/audio/sfx/voice/skip.mp3', 0.92, 1, 200),
+-    sound(WILDPILE_SFX.voiceDrawTwo, '/audio/sfx/voice/draw-two.mp3', 0.92, 1, 200),
+-    sound(WILDPILE_SFX.voiceDrawFour, '/audio/sfx/voice/draw-four.mp3', 0.92, 1, 200),
+-    sound(WILDPILE_SFX.voiceStacked, '/audio/sfx/voice/stacked.mp3', 0.92, 1, 200),
+-    sound(WILDPILE_SFX.voiceWild, '/audio/sfx/voice/wild.mp3', 0.92, 1, 200),
+-    sound(WILDPILE_SFX.voiceRed, '/audio/sfx/voice/red.mp3', 0.9, 1, 200),
+-    sound(WILDPILE_SFX.voiceYellow, '/audio/sfx/voice/yellow.mp3', 0.9, 1, 200),
+-    sound(WILDPILE_SFX.voiceGreen, '/audio/sfx/voice/green.mp3', 0.9, 1, 200),
+-    sound(WILDPILE_SFX.voiceBlue, '/audio/sfx/voice/blue.mp3', 0.9, 1, 200),
+-    sound(WILDPILE_SFX.voiceLastCard, '/audio/sfx/voice/last-card.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.surge, '/cards/audio/sfx/wild-surge.mp3', 0.78, 2, 100),
++    sound(WILDPILE_SFX.reverse, '/cards/audio/sfx/reverse-whoosh.mp3', 0.72, 2, 100),
++    sound(WILDPILE_SFX.skip, '/cards/audio/sfx/skip-swipe.mp3', 0.72, 2, 100),
++    sound(WILDPILE_SFX.drawStack, '/cards/audio/sfx/draw-stack.mp3', 0.78, 2, 100),
++    sound(WILDPILE_SFX.color, '/cards/audio/sfx/color-select.mp3', 0.64, 2, 100),
++    sound(WILDPILE_SFX.caught, '/cards/audio/sfx/wild-caught.mp3', 0.78, 2, 150),
++    sound(WILDPILE_SFX.voiceReverse, '/cards/audio/sfx/voice/reverse.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.voiceSkip, '/cards/audio/sfx/voice/skip.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.voiceDrawTwo, '/cards/audio/sfx/voice/draw-two.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.voiceDrawFour, '/cards/audio/sfx/voice/draw-four.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.voiceStacked, '/cards/audio/sfx/voice/stacked.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.voiceWild, '/cards/audio/sfx/voice/wild.mp3', 0.92, 1, 200),
++    sound(WILDPILE_SFX.voiceRed, '/cards/audio/sfx/voice/red.mp3', 0.9, 1, 200),
++    sound(WILDPILE_SFX.voiceYellow, '/cards/audio/sfx/voice/yellow.mp3', 0.9, 1, 200),
++    sound(WILDPILE_SFX.voiceGreen, '/cards/audio/sfx/voice/green.mp3', 0.9, 1, 200),
++    sound(WILDPILE_SFX.voiceBlue, '/cards/audio/sfx/voice/blue.mp3', 0.9, 1, 200),
++    sound(WILDPILE_SFX.voiceLastCard, '/cards/audio/sfx/voice/last-card.mp3', 0.92, 1, 200),
+   ],
+   cuesForFx: wildpileCuesForFx,
+ };
+@@ -322,12 +322,12 @@ export const HEARTS_SFX_PACK: SfxPack = {
+   id: 'hearts',
+   label: 'Hearts',
+   sounds: [
+-    sound(HEARTS_SFX.passCommit, '/audio/sfx/hearts-pass-commit.mp3', 0.78, 2, 100),
+-    sound(HEARTS_SFX.trickSweep, '/audio/sfx/hearts-trick-sweep.mp3', 0.78, 2, 100),
+-    sound(HEARTS_SFX.pointHeart, '/audio/sfx/hearts-point-heart.mp3', 0.72, 3, 80),
+-    sound(HEARTS_SFX.queenDrop, '/audio/sfx/hearts-queen-drop.mp3', 0.86, 1, 250),
+-    sound(HEARTS_SFX.heartsBroken, '/audio/sfx/hearts-hearts-broken.mp3', 0.8, 1, 250),
+-    sound(HEARTS_SFX.moonShoot, '/audio/sfx/hearts-moon-shoot.mp3', 0.9, 1, 800),
++    sound(HEARTS_SFX.passCommit, '/cards/audio/sfx/hearts-pass-commit.mp3', 0.78, 2, 100),
++    sound(HEARTS_SFX.trickSweep, '/cards/audio/sfx/hearts-trick-sweep.mp3', 0.78, 2, 100),
++    sound(HEARTS_SFX.pointHeart, '/cards/audio/sfx/hearts-point-heart.mp3', 0.72, 3, 80),
++    sound(HEARTS_SFX.queenDrop, '/cards/audio/sfx/hearts-queen-drop.mp3', 0.86, 1, 250),
++    sound(HEARTS_SFX.heartsBroken, '/cards/audio/sfx/hearts-hearts-broken.mp3', 0.8, 1, 250),
++    sound(HEARTS_SFX.moonShoot, '/cards/audio/sfx/hearts-moon-shoot.mp3', 0.9, 1, 800),
+   ],
+   cuesForFx: heartsCuesForFx,
+ };
+@@ -336,15 +336,15 @@ export const EUCHRE_SFX_PACK: SfxPack = {
+   id: 'euchre',
+   label: 'Euchre',
+   sounds: [
+-    sound(EUCHRE_SFX.orderUp, '/audio/sfx/euchre-order-up.mp3', 0.76, 2, 100),
+-    sound(EUCHRE_SFX.trumpCalled, '/audio/sfx/euchre-trump-called.mp3', 0.76, 2, 100),
+-    sound(EUCHRE_SFX.pass, '/audio/sfx/euchre-pass.mp3', 0.58, 4, 60),
+-    sound(EUCHRE_SFX.alone, '/audio/sfx/euchre-alone.mp3', 0.84, 1, 300),
+-    sound(EUCHRE_SFX.dealerPickup, '/audio/sfx/euchre-dealer-pickup.mp3', 0.74, 2, 100),
+-    sound(EUCHRE_SFX.trickCollect, '/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
+-    sound(EUCHRE_SFX.euchreSting, '/audio/sfx/euchre-euchre-sting.mp3', 0.86, 1, 500),
+-    sound(EUCHRE_SFX.marchFanfare, '/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
+-    sound(EUCHRE_SFX.scoreChime, '/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
++    sound(EUCHRE_SFX.orderUp, '/cards/audio/sfx/euchre-order-up.mp3', 0.76, 2, 100),
++    sound(EUCHRE_SFX.trumpCalled, '/cards/audio/sfx/euchre-trump-called.mp3', 0.76, 2, 100),
++    sound(EUCHRE_SFX.pass, '/cards/audio/sfx/euchre-pass.mp3', 0.58, 4, 60),
++    sound(EUCHRE_SFX.alone, '/cards/audio/sfx/euchre-alone.mp3', 0.84, 1, 300),
++    sound(EUCHRE_SFX.dealerPickup, '/cards/audio/sfx/euchre-dealer-pickup.mp3', 0.74, 2, 100),
++    sound(EUCHRE_SFX.trickCollect, '/cards/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
++    sound(EUCHRE_SFX.euchreSting, '/cards/audio/sfx/euchre-euchre-sting.mp3', 0.86, 1, 500),
++    sound(EUCHRE_SFX.marchFanfare, '/cards/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
++    sound(EUCHRE_SFX.scoreChime, '/cards/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
+   ],
+   cuesForFx: euchreCuesForFx,
+ };
+@@ -353,17 +353,17 @@ export const SPADES_SFX_PACK: SfxPack = {
+   id: 'spades',
+   label: 'Spades',
+   sounds: [
+-    sound(SPADES_SFX.bid, '/audio/sfx/euchre-order-up.mp3', 0.7, 4, 60),
+-    sound(SPADES_SFX.bidNil, '/audio/sfx/gin-knock-rap.mp3', 0.86, 1, 250),
+-    sound(SPADES_SFX.bidsComplete, '/audio/sfx/euchre-trump-called.mp3', 0.74, 1, 250),
+-    sound(SPADES_SFX.trickCollect, '/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
+-    sound(SPADES_SFX.spadesBroken, '/audio/sfx/hearts-hearts-broken.mp3', 0.8, 1, 250),
+-    sound(SPADES_SFX.nilMade, '/audio/sfx/president-crown.mp3', 0.85, 1, 500),
+-    sound(SPADES_SFX.nilFailed, '/audio/sfx/euchre-euchre-sting.mp3', 0.86, 1, 500),
+-    sound(SPADES_SFX.set, '/audio/sfx/euchre-euchre-sting.mp3', 0.86, 1, 500),
+-    sound(SPADES_SFX.contractMade, '/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
+-    sound(SPADES_SFX.bagPenalty, '/audio/sfx/life-chip-loss.mp3', 0.82, 2, 150),
+-    sound(SPADES_SFX.scoreChime, '/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
++    sound(SPADES_SFX.bid, '/cards/audio/sfx/euchre-order-up.mp3', 0.7, 4, 60),
++    sound(SPADES_SFX.bidNil, '/cards/audio/sfx/gin-knock-rap.mp3', 0.86, 1, 250),
++    sound(SPADES_SFX.bidsComplete, '/cards/audio/sfx/euchre-trump-called.mp3', 0.74, 1, 250),
++    sound(SPADES_SFX.trickCollect, '/cards/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
++    sound(SPADES_SFX.spadesBroken, '/cards/audio/sfx/hearts-hearts-broken.mp3', 0.8, 1, 250),
++    sound(SPADES_SFX.nilMade, '/cards/audio/sfx/president-crown.mp3', 0.85, 1, 500),
++    sound(SPADES_SFX.nilFailed, '/cards/audio/sfx/euchre-euchre-sting.mp3', 0.86, 1, 500),
++    sound(SPADES_SFX.set, '/cards/audio/sfx/euchre-euchre-sting.mp3', 0.86, 1, 500),
++    sound(SPADES_SFX.contractMade, '/cards/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
++    sound(SPADES_SFX.bagPenalty, '/cards/audio/sfx/life-chip-loss.mp3', 0.82, 2, 150),
++    sound(SPADES_SFX.scoreChime, '/cards/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
+   ],
+   cuesForFx: spadesCuesForFx,
+ };
+@@ -372,15 +372,15 @@ export const POKER_SFX_PACK: SfxPack = {
+   id: 'poker',
+   label: 'Poker',
+   sounds: [
+-    sound(POKER_SFX.chipsSoft, '/audio/sfx/poker-chips-soft.mp3', 0.8, 4, 55),
+-    sound(POKER_SFX.chipsHard, '/audio/sfx/poker-chips-hard.mp3', 0.85, 3, 90),
+-    sound(POKER_SFX.fold, '/audio/sfx/poker-fold.mp3', 0.78, 3, 60),
+-    sound(POKER_SFX.check, '/audio/sfx/poker-check.mp3', 0.8, 2, 120),
+-    sound(POKER_SFX.board, '/audio/sfx/poker-board.mp3', 0.82, 4, 60),
+-    sound(POKER_SFX.pot, '/audio/sfx/poker-pot.mp3', 0.84, 2, 150),
+-    sound(POKER_SFX.award, '/audio/sfx/poker-award.mp3', 0.86, 1, 500),
+-    sound(POKER_SFX.bust, '/audio/sfx/poker-bust.mp3', 0.86, 1, 500),
+-    sound(POKER_SFX.blindsUp, '/audio/sfx/poker-blinds-up.mp3', 0.8, 1, 500),
++    sound(POKER_SFX.chipsSoft, '/cards/audio/sfx/poker-chips-soft.mp3', 0.8, 4, 55),
++    sound(POKER_SFX.chipsHard, '/cards/audio/sfx/poker-chips-hard.mp3', 0.85, 3, 90),
++    sound(POKER_SFX.fold, '/cards/audio/sfx/poker-fold.mp3', 0.78, 3, 60),
++    sound(POKER_SFX.check, '/cards/audio/sfx/poker-check.mp3', 0.8, 2, 120),
++    sound(POKER_SFX.board, '/cards/audio/sfx/poker-board.mp3', 0.82, 4, 60),
++    sound(POKER_SFX.pot, '/cards/audio/sfx/poker-pot.mp3', 0.84, 2, 150),
++    sound(POKER_SFX.award, '/cards/audio/sfx/poker-award.mp3', 0.86, 1, 500),
++    sound(POKER_SFX.bust, '/cards/audio/sfx/poker-bust.mp3', 0.86, 1, 500),
++    sound(POKER_SFX.blindsUp, '/cards/audio/sfx/poker-blinds-up.mp3', 0.8, 1, 500),
+   ],
+   cuesForFx: pokerCuesForFx,
+ };
+@@ -398,12 +398,12 @@ export const OHHELL_SFX_PACK: SfxPack = {
+   id: 'ohhell',
+   label: 'Oh Hell!',
+   sounds: [
+-    sound(OHHELL_SFX.trump, '/audio/sfx/euchre-trump-called.mp3', 0.74, 1, 250),
+-    sound(OHHELL_SFX.bid, '/audio/sfx/euchre-order-up.mp3', 0.7, 6, 60),
+-    sound(OHHELL_SFX.bidsComplete, '/audio/sfx/gin-knock-rap.mp3', 0.8, 1, 250),
+-    sound(OHHELL_SFX.trickCollect, '/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
+-    sound(OHHELL_SFX.score, '/audio/sfx/euchre-score-chime.mp3', 0.68, 8, 50),
+-    sound(OHHELL_SFX.matchScore, '/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
++    sound(OHHELL_SFX.trump, '/cards/audio/sfx/euchre-trump-called.mp3', 0.74, 1, 250),
++    sound(OHHELL_SFX.bid, '/cards/audio/sfx/euchre-order-up.mp3', 0.7, 6, 60),
++    sound(OHHELL_SFX.bidsComplete, '/cards/audio/sfx/gin-knock-rap.mp3', 0.8, 1, 250),
++    sound(OHHELL_SFX.trickCollect, '/cards/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
++    sound(OHHELL_SFX.score, '/cards/audio/sfx/euchre-score-chime.mp3', 0.68, 8, 50),
++    sound(OHHELL_SFX.matchScore, '/cards/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
+   ],
+   cuesForFx: ohhellCuesForFx,
+ };
+@@ -420,11 +420,11 @@ export const SPITE_SFX_PACK: SfxPack = {
+   id: 'spite',
+   label: 'Spite & Malice',
+   sounds: [
+-    sound(SPITE_SFX.wild, '/audio/sfx/card-flip.mp3', 0.76, 3, 60),
+-    sound(SPITE_SFX.complete, '/audio/sfx/stock-shuffle.mp3', 0.82, 1, 400),
+-    sound(SPITE_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+-    sound(SPITE_SFX.discard, '/audio/sfx/card-discard-flight.mp3', 0.7, 4, 45),
+-    sound(SPITE_SFX.draw, '/audio/sfx/card-draw-stock.mp3', 0.72, 4, 60),
++    sound(SPITE_SFX.wild, '/cards/audio/sfx/card-flip.mp3', 0.76, 3, 60),
++    sound(SPITE_SFX.complete, '/cards/audio/sfx/stock-shuffle.mp3', 0.82, 1, 400),
++    sound(SPITE_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(SPITE_SFX.discard, '/cards/audio/sfx/card-discard-flight.mp3', 0.7, 4, 45),
++    sound(SPITE_SFX.draw, '/cards/audio/sfx/card-draw-stock.mp3', 0.72, 4, 60),
+   ],
+   cuesForFx: spiteCuesForFx,
+ };
+@@ -441,11 +441,11 @@ export const SCOPA_SFX_PACK: SfxPack = {
+   id: 'scopa',
+   label: 'Scopa',
+   sounds: [
+-    sound(SCOPA_SFX.capture, '/audio/sfx/euchre-trick-collect.mp3', 0.78, 3, 80),
+-    sound(SCOPA_SFX.pose, '/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
+-    sound(SCOPA_SFX.scopa, '/audio/sfx/president-crown.mp3', 0.86, 1, 400),
+-    sound(SCOPA_SFX.sweep, '/audio/sfx/stock-shuffle.mp3', 0.76, 1, 400),
+-    sound(SCOPA_SFX.score, '/audio/sfx/euchre-score-chime.mp3', 0.68, 8, 50),
++    sound(SCOPA_SFX.capture, '/cards/audio/sfx/euchre-trick-collect.mp3', 0.78, 3, 80),
++    sound(SCOPA_SFX.pose, '/cards/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
++    sound(SCOPA_SFX.scopa, '/cards/audio/sfx/president-crown.mp3', 0.86, 1, 400),
++    sound(SCOPA_SFX.sweep, '/cards/audio/sfx/stock-shuffle.mp3', 0.76, 1, 400),
++    sound(SCOPA_SFX.score, '/cards/audio/sfx/euchre-score-chime.mp3', 0.68, 8, 50),
+   ],
+   cuesForFx: scopaCuesForFx,
+ };
+@@ -454,10 +454,10 @@ export const GOLF_SFX_PACK: SfxPack = {
+   id: 'golf',
+   label: 'Golf',
+   sounds: [
+-    sound(GOLF_SFX.draw, '/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
+-    sound(GOLF_SFX.move, '/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
+-    sound(GOLF_SFX.holeOut, '/audio/sfx/euchre-score-chime.mp3', 0.72, 1, 400),
+-    sound(GOLF_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(GOLF_SFX.draw, '/cards/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
++    sound(GOLF_SFX.move, '/cards/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
++    sound(GOLF_SFX.holeOut, '/cards/audio/sfx/euchre-score-chime.mp3', 0.72, 1, 400),
++    sound(GOLF_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+   ],
+   cuesForFx: golfCuesForFx,
+ };
+@@ -466,12 +466,12 @@ export const KLONDIKE_SFX_PACK: SfxPack = {
+   id: 'klondike',
+   label: 'Klondike',
+   sounds: [
+-    sound(KLONDIKE_SFX.draw, '/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
+-    sound(KLONDIKE_SFX.recycle, '/audio/sfx/stock-shuffle.mp3', 0.72, 1, 400),
+-    sound(KLONDIKE_SFX.move, '/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
+-    sound(KLONDIKE_SFX.flip, '/audio/sfx/card-flip.mp3', 0.78, 3, 60),
+-    sound(KLONDIKE_SFX.foundation, '/audio/sfx/euchre-score-chime.mp3', 0.62, 4, 60),
+-    sound(KLONDIKE_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(KLONDIKE_SFX.draw, '/cards/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
++    sound(KLONDIKE_SFX.recycle, '/cards/audio/sfx/stock-shuffle.mp3', 0.72, 1, 400),
++    sound(KLONDIKE_SFX.move, '/cards/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
++    sound(KLONDIKE_SFX.flip, '/cards/audio/sfx/card-flip.mp3', 0.78, 3, 60),
++    sound(KLONDIKE_SFX.foundation, '/cards/audio/sfx/euchre-score-chime.mp3', 0.62, 4, 60),
++    sound(KLONDIKE_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+   ],
+   cuesForFx: klondikeCuesForFx,
+ };
+@@ -480,10 +480,10 @@ export const GIN_SFX_PACK: SfxPack = {
+   id: 'gin',
+   label: 'Gin Rummy',
+   sounds: [
+-    sound(GIN_SFX.knock, '/audio/sfx/gin-knock-rap.mp3', 0.88, 1, 300),
+-    sound(GIN_SFX.gin, '/audio/sfx/gin-burst.mp3', 0.88, 1, 700),
+-    sound(GIN_SFX.bigGin, '/audio/sfx/gin-big-gin.mp3', 0.92, 1, 900),
+-    sound(GIN_SFX.undercut, '/audio/sfx/gin-undercut-sting.mp3', 0.84, 1, 500),
++    sound(GIN_SFX.knock, '/cards/audio/sfx/gin-knock-rap.mp3', 0.88, 1, 300),
++    sound(GIN_SFX.gin, '/cards/audio/sfx/gin-burst.mp3', 0.88, 1, 700),
++    sound(GIN_SFX.bigGin, '/cards/audio/sfx/gin-big-gin.mp3', 0.92, 1, 900),
++    sound(GIN_SFX.undercut, '/cards/audio/sfx/gin-undercut-sting.mp3', 0.84, 1, 500),
+   ],
+   cuesForFx: ginCuesForFx,
+ };
+@@ -492,16 +492,16 @@ export const CRIBBAGE_SFX_PACK: SfxPack = {
+   id: 'cribbage',
+   label: 'Cribbage',
+   sounds: [
+-    sound(CRIBBAGE_SFX.pegMove, '/audio/cribbage/peg-move.mp3', 0.7, 5, 40),
+-    sound(CRIBBAGE_SFX.scoreRun, '/audio/cribbage/score-run.mp3', 0.72, 3, 60),
+-    sound(CRIBBAGE_SFX.scorePair, '/audio/cribbage/score-pair.mp3', 0.74, 3, 60),
+-    sound(CRIBBAGE_SFX.scoreFifteen, '/audio/cribbage/score-fifteen.mp3', 0.7, 3, 60),
+-    sound(CRIBBAGE_SFX.thirtyone, '/audio/cribbage/count-thirtyone.mp3', 0.82, 2, 120),
+-    sound(CRIBBAGE_SFX.goKnock, '/audio/cribbage/go-knock.mp3', 0.72, 2, 100),
+-    sound(CRIBBAGE_SFX.heels, '/audio/cribbage/heels-flourish.mp3', 0.82, 1, 300),
+-    sound(CRIBBAGE_SFX.cribSlide, '/audio/cribbage/crib-slide.mp3', 0.72, 2, 100),
+-    sound(CRIBBAGE_SFX.showReveal, '/audio/cribbage/show-reveal.mp3', 0.74, 3, 80),
+-    sound(CRIBBAGE_SFX.skunk, '/audio/cribbage/skunk-sting.mp3', 0.84, 1, 500),
++    sound(CRIBBAGE_SFX.pegMove, '/cards/audio/cribbage/peg-move.mp3', 0.7, 5, 40),
++    sound(CRIBBAGE_SFX.scoreRun, '/cards/audio/cribbage/score-run.mp3', 0.72, 3, 60),
++    sound(CRIBBAGE_SFX.scorePair, '/cards/audio/cribbage/score-pair.mp3', 0.74, 3, 60),
++    sound(CRIBBAGE_SFX.scoreFifteen, '/cards/audio/cribbage/score-fifteen.mp3', 0.7, 3, 60),
++    sound(CRIBBAGE_SFX.thirtyone, '/cards/audio/cribbage/count-thirtyone.mp3', 0.82, 2, 120),
++    sound(CRIBBAGE_SFX.goKnock, '/cards/audio/cribbage/go-knock.mp3', 0.72, 2, 100),
++    sound(CRIBBAGE_SFX.heels, '/cards/audio/cribbage/heels-flourish.mp3', 0.82, 1, 300),
++    sound(CRIBBAGE_SFX.cribSlide, '/cards/audio/cribbage/crib-slide.mp3', 0.72, 2, 100),
++    sound(CRIBBAGE_SFX.showReveal, '/cards/audio/cribbage/show-reveal.mp3', 0.74, 3, 80),
++    sound(CRIBBAGE_SFX.skunk, '/cards/audio/cribbage/skunk-sting.mp3', 0.84, 1, 500),
+   ],
+   cuesForFx: cribbageCuesForFx,
+ };
+@@ -510,13 +510,13 @@ export const RATSCREW_SFX_PACK: SfxPack = {
+   id: 'ratscrew',
+   label: 'Egyptian Ratscrew',
+   sounds: [
+-    sound(RATSCREW_SFX.slapWin, '/audio/sfx/ratscrew/slap-win.mp3', 0.94, 2, 80),
+-    sound(RATSCREW_SFX.mislap, '/audio/sfx/ratscrew/mislap.mp3', 0.82, 2, 100),
+-    sound(RATSCREW_SFX.windowOpen, '/audio/sfx/ratscrew/window-open.mp3', 0.56, 2, 80),
+-    sound(RATSCREW_SFX.challenge, '/audio/sfx/ratscrew/challenge.mp3', 0.76, 2, 100),
+-    sound(RATSCREW_SFX.scoop, '/audio/sfx/ratscrew/scoop.mp3', 0.8, 2, 100),
+-    sound(RATSCREW_SFX.burn, '/audio/sfx/ratscrew/burn.mp3', 0.72, 2, 100),
+-    sound(RATSCREW_SFX.comeback, '/audio/sfx/ratscrew/comeback.mp3', 0.8, 1, 250),
++    sound(RATSCREW_SFX.slapWin, '/cards/audio/sfx/ratscrew/slap-win.mp3', 0.94, 2, 80),
++    sound(RATSCREW_SFX.mislap, '/cards/audio/sfx/ratscrew/mislap.mp3', 0.82, 2, 100),
++    sound(RATSCREW_SFX.windowOpen, '/cards/audio/sfx/ratscrew/window-open.mp3', 0.56, 2, 80),
++    sound(RATSCREW_SFX.challenge, '/cards/audio/sfx/ratscrew/challenge.mp3', 0.76, 2, 100),
++    sound(RATSCREW_SFX.scoop, '/cards/audio/sfx/ratscrew/scoop.mp3', 0.8, 2, 100),
++    sound(RATSCREW_SFX.burn, '/cards/audio/sfx/ratscrew/burn.mp3', 0.72, 2, 100),
++    sound(RATSCREW_SFX.comeback, '/cards/audio/sfx/ratscrew/comeback.mp3', 0.8, 1, 250),
+   ],
+   cuesForFx: ratscrewCuesForFx,
+ };
+@@ -525,13 +525,13 @@ export const PRESIDENT_SFX_PACK: SfxPack = {
+   id: 'president',
+   label: 'President',
+   sounds: [
+-    sound(PRESIDENT_SFX.setSlam, '/audio/sfx/president-set-slam.mp3', 0.85, 2, 100),
+-    sound(PRESIDENT_SFX.pass, '/audio/sfx/president-pass.mp3', 0.55, 2, 80),
+-    sound(PRESIDENT_SFX.pileClear, '/audio/sfx/president-pile-clear.mp3', 0.72, 2, 100),
+-    sound(PRESIDENT_SFX.crown, '/audio/sfx/president-crown.mp3', 0.85, 1, 600),
+-    sound(PRESIDENT_SFX.scum, '/audio/sfx/president-scum.mp3', 0.78, 1, 600),
+-    sound(PRESIDENT_SFX.roleChime, '/audio/sfx/president-role-chime.mp3', 0.68, 2, 120),
+-    sound(PRESIDENT_SFX.exchangeSwish, '/audio/sfx/president-exchange-swish.mp3', 0.72, 2, 100),
++    sound(PRESIDENT_SFX.setSlam, '/cards/audio/sfx/president-set-slam.mp3', 0.85, 2, 100),
++    sound(PRESIDENT_SFX.pass, '/cards/audio/sfx/president-pass.mp3', 0.55, 2, 80),
++    sound(PRESIDENT_SFX.pileClear, '/cards/audio/sfx/president-pile-clear.mp3', 0.72, 2, 100),
++    sound(PRESIDENT_SFX.crown, '/cards/audio/sfx/president-crown.mp3', 0.85, 1, 600),
++    sound(PRESIDENT_SFX.scum, '/cards/audio/sfx/president-scum.mp3', 0.78, 1, 600),
++    sound(PRESIDENT_SFX.roleChime, '/cards/audio/sfx/president-role-chime.mp3', 0.68, 2, 120),
++    sound(PRESIDENT_SFX.exchangeSwish, '/cards/audio/sfx/president-exchange-swish.mp3', 0.72, 2, 100),
+   ],
+   cuesForFx: presidentCuesForFx,
+ };
+@@ -540,14 +540,14 @@ export const EIGHTS_SFX_PACK: SfxPack = {
+   id: 'eights',
+   label: 'Crazy Eights',
+   sounds: [
+-    sound(EIGHTS_SFX.wild, '/audio/sfx/wild-surge.mp3', 0.78, 2, 100),
+-    sound(EIGHTS_SFX.suit, '/audio/sfx/color-select.mp3', 0.64, 2, 100),
+-    sound(EIGHTS_SFX.skip, '/audio/sfx/skip-swipe.mp3', 0.72, 2, 100),
+-    sound(EIGHTS_SFX.reverse, '/audio/sfx/reverse-whoosh.mp3', 0.72, 2, 100),
+-    sound(EIGHTS_SFX.drawStack, '/audio/sfx/draw-stack.mp3', 0.78, 2, 100),
+-    sound(EIGHTS_SFX.out, '/audio/sfx/blitz-burst.mp3', 0.88, 1, 700),
+-    sound(EIGHTS_SFX.blocked, '/audio/sfx/euchre-euchre-sting.mp3', 0.82, 1, 500),
+-    sound(EIGHTS_SFX.score, '/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
++    sound(EIGHTS_SFX.wild, '/cards/audio/sfx/wild-surge.mp3', 0.78, 2, 100),
++    sound(EIGHTS_SFX.suit, '/cards/audio/sfx/color-select.mp3', 0.64, 2, 100),
++    sound(EIGHTS_SFX.skip, '/cards/audio/sfx/skip-swipe.mp3', 0.72, 2, 100),
++    sound(EIGHTS_SFX.reverse, '/cards/audio/sfx/reverse-whoosh.mp3', 0.72, 2, 100),
++    sound(EIGHTS_SFX.drawStack, '/cards/audio/sfx/draw-stack.mp3', 0.78, 2, 100),
++    sound(EIGHTS_SFX.out, '/cards/audio/sfx/blitz-burst.mp3', 0.88, 1, 700),
++    sound(EIGHTS_SFX.blocked, '/cards/audio/sfx/euchre-euchre-sting.mp3', 0.82, 1, 500),
++    sound(EIGHTS_SFX.score, '/cards/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
+   ],
+   cuesForFx: eightsCuesForFx,
+ };
+@@ -556,10 +556,10 @@ export const FREECELL_SFX_PACK: SfxPack = {
+   id: 'freecell',
+   label: 'FreeCell',
+   sounds: [
+-    sound(FREECELL_SFX.move, '/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
+-    sound(FREECELL_SFX.park, '/audio/sfx/freecell-park.mp3', 0.74, 4, 40),
+-    sound(FREECELL_SFX.foundation, '/audio/sfx/freecell-home.mp3', 0.72, 4, 50),
+-    sound(FREECELL_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(FREECELL_SFX.move, '/cards/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
++    sound(FREECELL_SFX.park, '/cards/audio/sfx/freecell-park.mp3', 0.74, 4, 40),
++    sound(FREECELL_SFX.foundation, '/cards/audio/sfx/freecell-home.mp3', 0.72, 4, 50),
++    sound(FREECELL_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+   ],
+   cuesForFx: freecellCuesForFx,
+ };
+@@ -568,11 +568,11 @@ export const SPIDER_SFX_PACK: SfxPack = {
+   id: 'spider',
+   label: 'Spider',
+   sounds: [
+-    sound(SPIDER_SFX.deal, '/audio/sfx/spider-row-deal.mp3', 0.76, 2, 80),
+-    sound(SPIDER_SFX.move, '/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
+-    sound(SPIDER_SFX.flip, '/audio/sfx/card-flip.mp3', 0.78, 3, 60),
+-    sound(SPIDER_SFX.suitClear, '/audio/sfx/spider-suit-clear.mp3', 0.86, 2, 200),
+-    sound(SPIDER_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(SPIDER_SFX.deal, '/cards/audio/sfx/spider-row-deal.mp3', 0.76, 2, 80),
++    sound(SPIDER_SFX.move, '/cards/audio/sfx/card-discard-flight.mp3', 0.68, 4, 45),
++    sound(SPIDER_SFX.flip, '/cards/audio/sfx/card-flip.mp3', 0.78, 3, 60),
++    sound(SPIDER_SFX.suitClear, '/cards/audio/sfx/spider-suit-clear.mp3', 0.86, 2, 200),
++    sound(SPIDER_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+   ],
+   cuesForFx: spiderCuesForFx,
+ };
+@@ -581,12 +581,12 @@ export const PYRAMID_SFX_PACK: SfxPack = {
+   id: 'pyramid',
+   label: 'Pyramid',
+   sounds: [
+-    sound(PYRAMID_SFX.draw, '/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
+-    sound(PYRAMID_SFX.recycle, '/audio/sfx/stock-shuffle.mp3', 0.72, 1, 400),
+-    sound(PYRAMID_SFX.pair, '/audio/sfx/pyramid-pair.mp3', 0.78, 4, 40),
+-    sound(PYRAMID_SFX.king, '/audio/sfx/pyramid-king.mp3', 0.76, 3, 50),
+-    sound(PYRAMID_SFX.holeOut, '/audio/sfx/pyramid-hole-out.mp3', 0.72, 1, 400),
+-    sound(PYRAMID_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(PYRAMID_SFX.draw, '/cards/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
++    sound(PYRAMID_SFX.recycle, '/cards/audio/sfx/stock-shuffle.mp3', 0.72, 1, 400),
++    sound(PYRAMID_SFX.pair, '/cards/audio/sfx/pyramid-pair.mp3', 0.78, 4, 40),
++    sound(PYRAMID_SFX.king, '/cards/audio/sfx/pyramid-king.mp3', 0.76, 3, 50),
++    sound(PYRAMID_SFX.holeOut, '/cards/audio/sfx/pyramid-hole-out.mp3', 0.72, 1, 400),
++    sound(PYRAMID_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+   ],
+   cuesForFx: pyramidCuesForFx,
+ };
+@@ -595,11 +595,11 @@ export const TRIPEAKS_SFX_PACK: SfxPack = {
+   id: 'tripeaks',
+   label: 'TriPeaks',
+   sounds: [
+-    sound(TRIPEAKS_SFX.flip, '/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
+-    sound(TRIPEAKS_SFX.move, '/audio/sfx/tripeaks-play.mp3', 0.78, 4, 45),
+-    sound(TRIPEAKS_SFX.recycle, '/audio/sfx/stock-shuffle.mp3', 0.72, 1, 400),
+-    sound(TRIPEAKS_SFX.holeOut, '/audio/sfx/tripeaks-hole-out.mp3', 0.72, 1, 400),
+-    sound(TRIPEAKS_SFX.win, '/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
++    sound(TRIPEAKS_SFX.flip, '/cards/audio/sfx/card-draw-stock.mp3', 0.74, 3, 70),
++    sound(TRIPEAKS_SFX.move, '/cards/audio/sfx/tripeaks-play.mp3', 0.78, 4, 45),
++    sound(TRIPEAKS_SFX.recycle, '/cards/audio/sfx/stock-shuffle.mp3', 0.72, 1, 400),
++    sound(TRIPEAKS_SFX.holeOut, '/cards/audio/sfx/tripeaks-hole-out.mp3', 0.72, 1, 400),
++    sound(TRIPEAKS_SFX.win, '/cards/audio/sfx/win-celebration.mp3', 0.88, 1, 1_000),
+   ],
+   cuesForFx: tripeaksCuesForFx,
+ };
+@@ -608,9 +608,9 @@ export const DURAK_SFX_PACK: SfxPack = {
+   id: 'durak',
+   label: 'Durak',
+   sounds: [
+-    sound(DURAK_SFX.beat, '/audio/sfx/durak-beat.mp3', 0.82, 4, 45),
+-    sound(DURAK_SFX.pickup, '/audio/sfx/durak-pickup.mp3', 0.78, 2, 150),
+-    sound(DURAK_SFX.transfer, '/audio/sfx/durak-transfer.mp3', 0.72, 3, 80),
++    sound(DURAK_SFX.beat, '/cards/audio/sfx/durak-beat.mp3', 0.82, 4, 45),
++    sound(DURAK_SFX.pickup, '/cards/audio/sfx/durak-pickup.mp3', 0.78, 2, 150),
++    sound(DURAK_SFX.transfer, '/cards/audio/sfx/durak-transfer.mp3', 0.72, 3, 80),
+   ],
+   cuesForFx: durakCuesForFx,
+ };
+@@ -619,10 +619,10 @@ export const PALACE_SFX_PACK: SfxPack = {
+   id: 'palace',
+   label: 'Palace',
+   sounds: [
+-    sound(PALACE_SFX.burn, '/audio/sfx/palace/burn.mp3', 0.85, 2, 100),
+-    sound(PALACE_SFX.flipDown, '/audio/sfx/palace/flip-down.mp3', 0.74, 3, 60),
+-    sound(PALACE_SFX.pickup, '/audio/sfx/palace/pickup.mp3', 0.72, 2, 100),
+-    sound(PALACE_SFX.out, '/audio/sfx/blitz-burst.mp3', 0.85, 1, 600),
++    sound(PALACE_SFX.burn, '/cards/audio/sfx/palace/burn.mp3', 0.85, 2, 100),
++    sound(PALACE_SFX.flipDown, '/cards/audio/sfx/palace/flip-down.mp3', 0.74, 3, 60),
++    sound(PALACE_SFX.pickup, '/cards/audio/sfx/palace/pickup.mp3', 0.72, 2, 100),
++    sound(PALACE_SFX.out, '/cards/audio/sfx/blitz-burst.mp3', 0.85, 1, 600),
+   ],
+   cuesForFx: palaceCuesForFx,
+ };
+@@ -631,14 +631,14 @@ export const PINOCHLE_SFX_PACK: SfxPack = {
+   id: 'pinochle',
+   label: 'Pinochle',
+   sounds: [
+-    sound(PINOCHLE_SFX.bid, '/audio/sfx/pinochle-bid.mp3', 0.8, 2, 120),
+-    sound(PINOCHLE_SFX.pass, '/audio/sfx/euchre-pass.mp3', 0.58, 4, 60),
+-    sound(PINOCHLE_SFX.trump, '/audio/sfx/euchre-trump-called.mp3', 0.76, 2, 100),
+-    sound(PINOCHLE_SFX.meld, '/audio/sfx/pinochle-meld.mp3', 0.85, 4, 90),
+-    sound(PINOCHLE_SFX.trickCollect, '/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
+-    sound(PINOCHLE_SFX.contractMade, '/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
+-    sound(PINOCHLE_SFX.set, '/audio/sfx/pinochle-set.mp3', 0.86, 1, 500),
+-    sound(PINOCHLE_SFX.scoreChime, '/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
++    sound(PINOCHLE_SFX.bid, '/cards/audio/sfx/pinochle-bid.mp3', 0.8, 2, 120),
++    sound(PINOCHLE_SFX.pass, '/cards/audio/sfx/euchre-pass.mp3', 0.58, 4, 60),
++    sound(PINOCHLE_SFX.trump, '/cards/audio/sfx/euchre-trump-called.mp3', 0.76, 2, 100),
++    sound(PINOCHLE_SFX.meld, '/cards/audio/sfx/pinochle-meld.mp3', 0.85, 4, 90),
++    sound(PINOCHLE_SFX.trickCollect, '/cards/audio/sfx/euchre-trick-collect.mp3', 0.76, 2, 100),
++    sound(PINOCHLE_SFX.contractMade, '/cards/audio/sfx/euchre-march-fanfare.mp3', 0.88, 1, 500),
++    sound(PINOCHLE_SFX.set, '/cards/audio/sfx/pinochle-set.mp3', 0.86, 1, 500),
++    sound(PINOCHLE_SFX.scoreChime, '/cards/audio/sfx/euchre-score-chime.mp3', 0.68, 6, 50),
+   ],
+   cuesForFx: pinochleCuesForFx,
+ };
+diff --git a/apps/web/src/lib/games/shelf.ts b/apps/web/src/lib/games/shelf.ts
+index 7c1c142..6c9d18c 100644
+--- a/apps/web/src/lib/games/shelf.ts
++++ b/apps/web/src/lib/games/shelf.ts
+@@ -12,7 +12,6 @@ import { klondikeCatalog } from '@parlour/game-klondike';
+ import { ohhellCatalog } from '@parlour/game-ohhell';
+ import { palaceCatalog } from '@parlour/game-palace';
+ import { pinochleCatalog } from '@parlour/game-pinochle';
+-import { pokerCatalog } from '@parlour/game-poker';
+ import { presidentCatalog } from '@parlour/game-president';
+ import { pyramidCatalog } from '@parlour/game-pyramid';
+ import { wildpileCatalog } from '@parlour/game-wildpile';
+@@ -84,7 +83,6 @@ const SHELF: readonly GameCatalogEntry[] = [
+   shelfEntry(ratscrewCatalog),
+   shelfEntry(euchreCatalog),
+   shelfEntry(spadesCatalog),
+-  shelfEntry(pokerCatalog),
+   shelfEntry(ohhellCatalog),
+   shelfEntry(scopaCatalog),
+   shelfEntry(spiteCatalog),
+diff --git a/apps/web/src/lib/i18n/messages/en.ts b/apps/web/src/lib/i18n/messages/en.ts
+index 00071ae..6107726 100644
+--- a/apps/web/src/lib/i18n/messages/en.ts
++++ b/apps/web/src/lib/i18n/messages/en.ts
+@@ -24,10 +24,11 @@ export const en = {
+ 
+   // --- home -----------------------------------------------------------------
+   'home.eyebrow': 'pull up a chair',
+-  'home.tagline': 'A cozy card game engine for quick rounds and loud victories.',
++  'home.tagline': 'Twenty-two card games. Play the house, or send a friend the room code.',
++  'home.suite': 'All games',
+   'home.play': 'Play',
+   'home.joinPrompt': 'Have a room code? Join a table →',
+-  'home.shelfNote': 'a growing shelf of card games',
++  'home.shelfNote': '22 card games',
+   'home.profileLabel': 'Open your profile',
+   'home.profileFallback': 'Profile',
+ 
+@@ -90,7 +91,7 @@ export const en = {
+   'room.share': 'Share',
+   'room.shareFailed': 'Couldn’t open sharing. Copy this address manually: {url}',
+   'room.bot': 'bot',
+-  'room.shareTitle': 'Join my parlour',
++  'room.shareTitle': 'Join my Card Room',
+   'room.seatsLabel': 'Table seats',
+   'room.ready': 'Ready',
+   'room.rejoining': 'Rejoining…',
+@@ -114,7 +115,7 @@ export const en = {
+   'browse.openHands': 'Open hands',
+   'browse.seatsOpen_one': '{count} chair open',
+   'browse.seatsOpen_other': '{count} chairs open',
+-  'browse.strangersNote': 'Open tables are hosted by strangers, not by parlour.',
++  'browse.strangersNote': 'Open tables are hosted by strangers, not by Card Room.',
+ 
+   // --- table ----------------------------------------------------------------
+   'table.menu': 'Table menu',
+@@ -229,7 +230,7 @@ export const en = {
+   'profile.resetStats': 'Reset stats',
+   'profile.confirmReset': 'Tap again to confirm',
+   'profile.regulars': 'Your regulars',
+-  'profile.regularsHint': "Local-only matchups, keyed to each friend's Parlour profile.",
++  'profile.regularsHint': "Local-only matchups, keyed to each friend's Card Room profile.",
+   'profile.regularsLabel': 'Head-to-head history',
+   'profile.clearHistory': 'Clear history',
+   'profile.confirmForget': 'Tap again to forget',
+@@ -337,13 +338,13 @@ export const en = {
+   'setup.cribbageSeats': 'Two seats · you deal first',
+   'setup.cribbageHint': 'dealer alternates every hand',
+   'setup.note.friendRooms':
+-    'Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every parlour table.',
++    'Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every other table.',
+   'setup.note.friendRoomsGin':
+-    'Friend rooms use the same four-character codes and live replay sync as every parlour table.',
++    'Friend rooms use the same four-character codes and live replay sync as every other table.',
+   'setup.note.friendRoomsBlitz':
+     'Friend rooms use the same four-character codes, live replay sync, and reconnect flow as Blitz.',
+   'setup.note.friendRoomsEight':
+-    'Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every parlour table — with room for up to eight chairs.',
++    'Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every other table — with room for up to eight chairs.',
+   'setup.note.blitzRooms':
+     'Rooms play with friends over a share code — solo deals you in with the bots above.',
+   'setup.note.hearts': 'Lowest score wins — dodge the hearts, fear the queen.',
+@@ -351,13 +352,13 @@ export const en = {
+   'setup.note.ratscrew':
+     'Slaps race in real time — first palm on the pile takes it. Mis-slaps burn your top card.',
+   'setup.note.ohhell':
+-    'Bid exactly what you will take. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every parlour table.',
++    'Bid exactly what you will take. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every other table.',
+   'setup.note.scopa':
+-    'Clear the table to score a scopa. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every parlour table.',
++    'Clear the table to score a scopa. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every other table.',
+   'setup.note.spite':
+-    'Build the centre up from ace to queen. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every parlour table.',
++    'Build the centre up from ace to queen. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every other table.',
+   'setup.note.cribbage':
+-    'Friend rooms share the same host-authoritative replay log and reconnect flow as the rest of Parlour.',
++    'Friend rooms share the same host-authoritative replay log and reconnect flow as the rest of Card Room.',
+   'setup.note.cribbageMatch':
+     'Match Play is available solo; friend rooms play one complete 121-point game.',
+   'setup.cribbageRoomsLocked': 'Friend rooms currently play one complete race to 121',
+@@ -442,7 +443,7 @@ export const en = {
+   'setup.busy.turningTrump': 'Turning up the trump…',
+   'setup.eyebrow.emptyEveryLayer': 'empty every layer',
+   'setup.note.pinochle':
+-    'Bid with your partner, meld what you are holding, then take tricks. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every parlour table.',
++    'Bid with your partner, meld what you are holding, then take tricks. Friend rooms use the same four-character codes, live replay sync, and reconnect flow as every other table.',
+ 
+   // --- install --------------------------------------------------------------
+   'install.add': 'Add',
+diff --git a/apps/web/src/lib/i18n/messages/es.ts b/apps/web/src/lib/i18n/messages/es.ts
+index 77140c1..aa684e6 100644
+--- a/apps/web/src/lib/i18n/messages/es.ts
++++ b/apps/web/src/lib/i18n/messages/es.ts
+@@ -25,11 +25,11 @@ export const es: Messages = {
+ 
+   // --- home -----------------------------------------------------------------
+   'home.eyebrow': 'acerca una silla',
+-  'home.tagline':
+-    'Un motor de juegos de cartas acogedor, para partidas rápidas y victorias ruidosas.',
++  'home.tagline': 'Veintidós juegos de cartas. Juega contra la casa o envía el código a un amigo.',
++  'home.suite': 'Todos los juegos',
+   'home.play': 'Jugar',
+   'home.joinPrompt': '¿Tienes un código de sala? Únete a una mesa →',
+-  'home.shelfNote': 'una estantería de juegos que no para de crecer',
++  'home.shelfNote': '22 juegos de cartas',
+   'home.profileLabel': 'Abrir tu perfil',
+   'home.profileFallback': 'Perfil',
+ 
+@@ -94,7 +94,7 @@ export const es: Messages = {
+   'room.shareFailed':
+     'No se pudo abrir la opción de compartir. Copia esta dirección manualmente: {url}',
+   'room.bot': 'bot',
+-  'room.shareTitle': 'Únete a mi parlour',
++  'room.shareTitle': 'Únete a mi mesa',
+   'room.seatsLabel': 'Sillas de la mesa',
+   'room.ready': 'Listo',
+   'room.rejoining': 'Volviendo a entrar…',
+@@ -119,7 +119,7 @@ export const es: Messages = {
+   'browse.openHands': 'Manos abiertas',
+   'browse.seatsOpen_one': '{count} silla libre',
+   'browse.seatsOpen_other': '{count} sillas libres',
+-  'browse.strangersNote': 'Las mesas abiertas las abren desconocidos, no parlour.',
++  'browse.strangersNote': 'Las mesas abiertas las abren desconocidos, no Card Room.',
+ 
+   // --- table ----------------------------------------------------------------
+   'table.menu': 'Menú de la mesa',
+@@ -235,7 +235,7 @@ export const es: Messages = {
+   'profile.confirmReset': 'Toca otra vez para confirmar',
+   'profile.regulars': 'Tus habituales',
+   'profile.regularsHint':
+-    'Enfrentamientos guardados solo en este dispositivo, ligados al perfil de Parlour de cada amistad.',
++    'Enfrentamientos guardados solo en este dispositivo, ligados al perfil de Card Room de cada amistad.',
+   'profile.regularsLabel': 'Historial cara a cara',
+   'profile.clearHistory': 'Borrar el historial',
+   'profile.confirmForget': 'Toca otra vez para olvidar',
+@@ -342,13 +342,13 @@ export const es: Messages = {
+   'setup.cribbageSeats': 'Dos sillas · tú repartes primero',
+   'setup.cribbageHint': 'el que reparte alterna cada mano',
+   'setup.note.friendRooms':
+-    'Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa del parlour.',
++    'Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa de Card Room.',
+   'setup.note.friendRoomsGin':
+-    'Las salas de amistades usan los mismos códigos de cuatro caracteres y la misma sincronización en vivo que cualquier mesa del parlour.',
++    'Las salas de amistades usan los mismos códigos de cuatro caracteres y la misma sincronización en vivo que cualquier mesa de Card Room.',
+   'setup.note.friendRoomsBlitz':
+     'Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que Blitz.',
+   'setup.note.friendRoomsEight':
+-    'Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa del parlour — con sitio para hasta ocho sillas.',
++    'Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa de Card Room — con sitio para hasta ocho sillas.',
+   'setup.note.blitzRooms':
+     'Las salas se juegan con amistades con un código para compartir — en solitario te sientas con los bots de arriba.',
+   'setup.note.hearts': 'Gana la puntuación más baja: esquiva los corazones y teme a la reina.',
+@@ -357,13 +357,13 @@ export const es: Messages = {
+   'setup.note.ratscrew':
+     'Las palmadas se disputan en tiempo real: la primera mano en la pila se la lleva. Una palmada fallida quema tu carta de arriba.',
+   'setup.note.ohhell':
+-    'Canta exactamente las bazas que vas a llevarte. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa del parlour.',
++    'Canta exactamente las bazas que vas a llevarte. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa de Card Room.',
+   'setup.note.scopa':
+-    'Limpia la mesa para marcar una scopa. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa del parlour.',
++    'Limpia la mesa para marcar una scopa. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa de Card Room.',
+   'setup.note.spite':
+-    'Sube el centro del as a la reina. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa del parlour.',
++    'Sube el centro del as a la reina. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa de Card Room.',
+   'setup.note.cribbage':
+-    'Las salas de amistades comparten el mismo registro de replay del anfitrión y el mismo reconexión que el resto de Parlour.',
++    'Las salas de amistades comparten el mismo registro de replay del anfitrión y el mismo reconexión que el resto de Card Room.',
+   'setup.note.cribbageMatch':
+     'El match se puede jugar en solitario; las salas de amistades juegan una carrera completa a 121.',
+   'setup.cribbageRoomsLocked':
+@@ -449,7 +449,7 @@ export const es: Messages = {
+   'setup.busy.turningTrump': 'Descubriendo el triunfo…',
+   'setup.eyebrow.emptyEveryLayer': 'vacía cada capa',
+   'setup.note.pinochle':
+-    'Puja con tu compañero, declara lo que tengas y después hazte con las bazas. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa del parlour.',
++    'Puja con tu compañero, declara lo que tengas y después hazte con las bazas. Las salas de amistades usan los mismos códigos de cuatro caracteres, la misma sincronización en vivo y el mismo reconexión que cualquier mesa de Card Room.',
+ 
+   // --- install --------------------------------------------------------------
+   'install.add': 'Añadir',
+diff --git a/apps/web/src/lib/i18n/messages/fr.ts b/apps/web/src/lib/i18n/messages/fr.ts
+index 48a5297..0fc8f58 100644
+--- a/apps/web/src/lib/i18n/messages/fr.ts
++++ b/apps/web/src/lib/i18n/messages/fr.ts
+@@ -14,11 +14,11 @@ export const fr: Messages = {
+ 
+   // --- home -----------------------------------------------------------------
+   'home.eyebrow': 'prends une chaise',
+-  'home.tagline':
+-    'Un moteur de jeux de cartes cosy pour des manches rapides et des victoires bruyantes.',
++  'home.tagline': 'Vingt-deux jeux de cartes. Jouez seul ou envoyez le code à un ami.',
++  'home.suite': 'Tous les jeux',
+   'home.play': 'Jouer',
+   'home.joinPrompt': 'Tu as un code de salle ? Rejoins une table →',
+-  'home.shelfNote': 'une étagère de jeux de cartes qui grandit',
++  'home.shelfNote': '22 jeux de cartes',
+   'home.profileLabel': 'Ouvrir ton profil',
+   'home.profileFallback': 'Profil',
+ 
+@@ -107,7 +107,7 @@ export const fr: Messages = {
+   'browse.openHands': 'Mains ouvertes',
+   'browse.seatsOpen_one': '{count} chaise libre',
+   'browse.seatsOpen_other': '{count} chaises libres',
+-  'browse.strangersNote': 'Les tables ouvertes sont tenues par des inconnus, pas par parlour.',
++  'browse.strangersNote': 'Les tables ouvertes sont tenues par des inconnus, pas par Card Room.',
+ 
+   // --- table ----------------------------------------------------------------
+   'table.menu': 'Menu de la table',
+@@ -223,7 +223,7 @@ export const fr: Messages = {
+   'profile.resetStats': 'Remettre à zéro',
+   'profile.confirmReset': 'Touche encore pour confirmer',
+   'profile.regulars': 'Tes habitués',
+-  'profile.regularsHint': 'Duels locaux, liés au profil Parlour de chaque ami.',
++  'profile.regularsHint': 'Duels locaux, liés au profil Card Room de chaque ami.',
+   'profile.regularsLabel': 'Historique des duels',
+   'profile.clearHistory': "Effacer l'historique",
+   'profile.confirmForget': 'Touche encore pour oublier',
+@@ -333,13 +333,13 @@ export const fr: Messages = {
+   'setup.cribbageSeats': 'Deux places · tu donnes en premier',
+   'setup.cribbageHint': 'le donneur alterne à chaque main',
+   'setup.note.friendRooms':
+-    'Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du parlour.',
++    'Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du Card Room.',
+   'setup.note.friendRoomsGin':
+-    'Les salles entre amis utilisent les mêmes codes à quatre caractères et la même synchro live que n’importe quelle table du parlour.',
++    'Les salles entre amis utilisent les mêmes codes à quatre caractères et la même synchro live que n’importe quelle table du Card Room.',
+   'setup.note.friendRoomsBlitz':
+     'Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que Blitz.',
+   'setup.note.friendRoomsEight':
+-    'Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du parlour — avec de la place pour huit chaises.',
++    'Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du Card Room — avec de la place pour huit chaises.',
+   'setup.note.blitzRooms':
+     'Les salles se jouent entre amis avec un code à partager — en solo tu t’assieds avec les bots ci-dessus.',
+   'setup.note.hearts': 'Le plus bas score gagne — évite les cœurs, crains la dame.',
+@@ -348,13 +348,13 @@ export const fr: Messages = {
+   'setup.note.ratscrew':
+     'Les tapes se jouent en temps réel — la première paume sur la pile l’emporte. Une fausse tape brûle ta carte du dessus.',
+   'setup.note.ohhell':
+-    'Annonce exactement ce que tu vas prendre. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du parlour.',
++    'Annonce exactement ce que tu vas prendre. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du Card Room.',
+   'setup.note.scopa':
+-    'Vide la table pour marquer une scopa. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du parlour.',
++    'Vide la table pour marquer une scopa. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du Card Room.',
+   'setup.note.spite':
+-    'Monte le centre de l’as à la dame. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du parlour.',
++    'Monte le centre de l’as à la dame. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du Card Room.',
+   'setup.note.cribbage':
+-    'Les salles entre amis partagent le même journal de replay de l’hôte et le même retour à table que le reste de Parlour.',
++    'Les salles entre amis partagent le même journal de replay de l’hôte et le même retour à table que le reste de Card Room.',
+   'setup.note.cribbageMatch':
+     'Le match se joue en solo ; les salles entre amis jouent une course complète à 121.',
+   'setup.cribbageRoomsLocked':
+@@ -440,7 +440,7 @@ export const fr: Messages = {
+   'setup.busy.turningTrump': 'On retourne l’atout…',
+   'setup.eyebrow.emptyEveryLayer': 'videz chaque couche',
+   'setup.note.pinochle':
+-    'Enchéris avec ton partenaire, déclare ce que tu tiens, puis ramasse les plis. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du parlour.',
++    'Enchéris avec ton partenaire, déclare ce que tu tiens, puis ramasse les plis. Les salles entre amis utilisent les mêmes codes à quatre caractères, la même synchro live et le même retour à table que n’importe quelle table du Card Room.',
+ 
+   // --- install --------------------------------------------------------------
+   'install.add': 'Ajouter',
+diff --git a/apps/web/src/lib/i18n/messages/pt.ts b/apps/web/src/lib/i18n/messages/pt.ts
+index e24c1fc..463aa8a 100644
+--- a/apps/web/src/lib/i18n/messages/pt.ts
++++ b/apps/web/src/lib/i18n/messages/pt.ts
+@@ -25,11 +25,11 @@ export const pt: Messages = {
+ 
+   // --- home -----------------------------------------------------------------
+   'home.eyebrow': 'puxe uma cadeira',
+-  'home.tagline':
+-    'Um motor de jogos de cartas aconchegante, para rodadas rápidas e vitórias barulhentas.',
++  'home.tagline': 'Vinte e dois jogos de cartas. Jogue sozinho ou envie o código a um amigo.',
++  'home.suite': 'Todos os jogos',
+   'home.play': 'Jogar',
+   'home.joinPrompt': 'Tem um código de sala? Entre numa mesa →',
+-  'home.shelfNote': 'uma estante de jogos de cartas que só cresce',
++  'home.shelfNote': '22 jogos de cartas',
+   'home.profileLabel': 'Abrir seu perfil',
+   'home.profileFallback': 'Perfil',
+ 
+@@ -93,7 +93,7 @@ export const pt: Messages = {
+   'room.shareFailed':
+     'Não foi possível abrir o compartilhamento. Copie este endereço manualmente: {url}',
+   'room.bot': 'bot',
+-  'room.shareTitle': 'Entre no meu parlour',
++  'room.shareTitle': 'Entre no meu Card Room',
+   'room.seatsLabel': 'Lugares da mesa',
+   'room.ready': 'Pronto',
+   'room.rejoining': 'Voltando…',
+@@ -118,7 +118,7 @@ export const pt: Messages = {
+   'browse.openHands': 'Mãos abertas',
+   'browse.seatsOpen_one': '{count} cadeira livre',
+   'browse.seatsOpen_other': '{count} cadeiras livres',
+-  'browse.strangersNote': 'As mesas abertas são de desconhecidos, não do parlour.',
++  'browse.strangersNote': 'As mesas abertas são de desconhecidos, não do Card Room.',
+ 
+   // --- table ----------------------------------------------------------------
+   'table.menu': 'Menu da mesa',
+@@ -233,7 +233,7 @@ export const pt: Messages = {
+   'profile.resetStats': 'Zerar estatísticas',
+   'profile.confirmReset': 'Toque de novo para confirmar',
+   'profile.regulars': 'Seus fregueses',
+-  'profile.regularsHint': 'Confrontos só locais, ligados ao perfil Parlour de cada amigo.',
++  'profile.regularsHint': 'Confrontos só locais, ligados ao perfil Card Room de cada amigo.',
+   'profile.regularsLabel': 'Histórico de confrontos',
+   'profile.clearHistory': 'Limpar histórico',
+   'profile.confirmForget': 'Toque de novo para esquecer',
+@@ -343,13 +343,13 @@ export const pt: Messages = {
+   'setup.cribbageSeats': 'Dois lugares · você dá as cartas primeiro',
+   'setup.cribbageHint': 'quem dá as cartas alterna a cada mão',
+   'setup.note.friendRooms':
+-    'As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do parlour.',
++    'As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do Card Room.',
+   'setup.note.friendRoomsGin':
+-    'As salas de amigos usam os mesmos códigos de quatro caracteres e a mesma sincronização ao vivo de qualquer mesa do parlour.',
++    'As salas de amigos usam os mesmos códigos de quatro caracteres e a mesma sincronização ao vivo de qualquer mesa do Card Room.',
+   'setup.note.friendRoomsBlitz':
+     'As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão do Blitz.',
+   'setup.note.friendRoomsEight':
+-    'As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do parlour — com lugar para até oito cadeiras.',
++    'As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do Card Room — com lugar para até oito cadeiras.',
+   'setup.note.blitzRooms':
+     'As salas se jogam com amigos por um código compartilhado — no solo você senta com os bots acima.',
+   'setup.note.hearts': 'Ganha a pontuação mais baixa — desvie dos copas e tema a dama.',
+@@ -357,13 +357,13 @@ export const pt: Messages = {
+   'setup.note.ratscrew':
+     'Os tapas correm em tempo real — a primeira palma na pilha leva. Um tapa errado queima a carta de cima.',
+   'setup.note.ohhell':
+-    'Cante exatamente o que você vai fazer. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do parlour.',
++    'Cante exatamente o que você vai fazer. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do Card Room.',
+   'setup.note.scopa':
+-    'Limpe a mesa para marcar uma scopa. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do parlour.',
++    'Limpe a mesa para marcar uma scopa. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do Card Room.',
+   'setup.note.spite':
+-    'Suba o centro do ás à dama. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do parlour.',
++    'Suba o centro do ás à dama. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do Card Room.',
+   'setup.note.cribbage':
+-    'As salas de amigos compartilham o mesmo registro de replay do anfitrião e o mesmo fluxo de reconexão do resto do Parlour.',
++    'As salas de amigos compartilham o mesmo registro de replay do anfitrião e o mesmo fluxo de reconexão do resto do Card Room.',
+   'setup.note.cribbageMatch':
+     'O match dá para jogar sozinho; as salas de amigos jogam uma corrida completa até 121.',
+   'setup.cribbageRoomsLocked': 'As salas de amigos por enquanto jogam uma corrida completa até 121',
+@@ -448,7 +448,7 @@ export const pt: Messages = {
+   'setup.busy.turningTrump': 'Virando o trunfo…',
+   'setup.eyebrow.emptyEveryLayer': 'esvazie cada camada',
+   'setup.note.pinochle':
+-    'Dê o lance com seu parceiro, declare o que você tiver e depois vença as vazas. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do parlour.',
++    'Dê o lance com seu parceiro, declare o que você tiver e depois vença as vazas. As salas de amigos usam os mesmos códigos de quatro caracteres, a mesma sincronização ao vivo e o mesmo fluxo de reconexão de qualquer mesa do Card Room.',
+ 
+   // --- install --------------------------------------------------------------
+   'install.add': 'Adicionar',
+diff --git a/apps/web/src/lib/i18n/messages/zh.ts b/apps/web/src/lib/i18n/messages/zh.ts
+index da362b3..fc199e9 100644
+--- a/apps/web/src/lib/i18n/messages/zh.ts
++++ b/apps/web/src/lib/i18n/messages/zh.ts
+@@ -24,10 +24,11 @@ export const zh: Messages = {
+ 
+   // --- home -----------------------------------------------------------------
+   'home.eyebrow': '搬把椅子来',
+-  'home.tagline': '温馨的纸牌游戏引擎，来几局快牌，痛快赢几场。',
++  'home.tagline': '二十二款纸牌游戏。单人对战，或把房间码发给朋友。',
++  'home.suite': '全部游戏',
+   'home.play': '开玩',
+   'home.joinPrompt': '有房间码？加入牌桌 →',
+-  'home.shelfNote': '不断添新的纸牌游戏架',
++  'home.shelfNote': '22 款纸牌游戏',
+   'home.profileLabel': '打开你的个人资料',
+   'home.profileFallback': '个人资料',
+ 
+@@ -113,7 +114,7 @@ export const zh: Messages = {
+   'browse.openHands': '明牌',
+   'browse.seatsOpen_one': '空位 {count} 个',
+   'browse.seatsOpen_other': '空位 {count} 个',
+-  'browse.strangersNote': '公开牌桌由陌生人开设，并非由 parlour 提供。',
++  'browse.strangersNote': '公开牌桌由陌生人开设，并非由 Card Room 提供。',
+ 
+   // --- table ----------------------------------------------------------------
+   'table.menu': '牌桌菜单',
+@@ -225,7 +226,7 @@ export const zh: Messages = {
+   'profile.resetStats': '重置统计',
+   'profile.confirmReset': '再点一次确认',
+   'profile.regulars': '你的老对手',
+-  'profile.regularsHint': '交手记录只存在本机，与每位朋友的 Parlour 资料一一对应。',
++  'profile.regularsHint': '交手记录只存在本机，与每位朋友的 Card Room 资料一一对应。',
+   'profile.regularsLabel': '对战历史',
+   'profile.clearHistory': '清除历史',
+   'profile.confirmForget': '再点一次清除',
+@@ -347,7 +348,7 @@ export const zh: Messages = {
+     '清空桌面就能记一记 scopa。好友房间用同样的四字符房间码、实时回放同步和重连流程，和客厅里每张牌桌一样。',
+   'setup.note.spite':
+     '把中心从 A 接到 Q。好友房间用同样的四字符房间码、实时回放同步和重连流程，和客厅里每张牌桌一样。',
+-  'setup.note.cribbage': '好友房间和 Parlour 其他牌桌一样，用房主权威的回放日志和重连流程。',
++  'setup.note.cribbage': '好友房间和 Card Room 其他牌桌一样，用房主权威的回放日志和重连流程。',
+   'setup.note.cribbageMatch': '多局赛可以单人打；好友房间只打一局完整的 121 分赛。',
+   'setup.cribbageRoomsLocked': '好友房间目前只打一局完整的 121 分赛',
+   'setup.todayDate': '今天 · {date}',
+diff --git a/apps/web/src/lib/menu/paths.ts b/apps/web/src/lib/menu/paths.ts
+index d1f2f9f..f2448d7 100644
+--- a/apps/web/src/lib/menu/paths.ts
++++ b/apps/web/src/lib/menu/paths.ts
+@@ -17,7 +17,6 @@ export const MENU_VIEW_ROUTES = [
+   '/ratscrew',
+   '/euchre',
+   '/spades',
+-  '/poker',
+   '/ohhell',
+   '/scopa',
+   '/spite',
+diff --git a/apps/web/src/lib/menu/views.ts b/apps/web/src/lib/menu/views.ts
+index ede3b17..bd1a1d4 100644
+--- a/apps/web/src/lib/menu/views.ts
++++ b/apps/web/src/lib/menu/views.ts
+@@ -18,7 +18,6 @@ export const MENU_VIEW_LOADERS: Record<string, () => Promise<PageModule>> = {
+   '/ratscrew': () => import('@/app/ratscrew/page'),
+   '/euchre': () => import('@/app/euchre/page'),
+   '/spades': () => import('@/app/spades/page'),
+-  '/poker': () => import('@/app/poker/page'),
+   '/ohhell': () => import('@/app/ohhell/page'),
+   '/scopa': () => import('@/app/scopa/page'),
+   '/spite': () => import('@/app/spite/page'),
+diff --git a/apps/web/src/lib/multiplayer/RoomDirectory.ts b/apps/web/src/lib/multiplayer/RoomDirectory.ts
+index ba273eb..7c85c99 100644
+--- a/apps/web/src/lib/multiplayer/RoomDirectory.ts
++++ b/apps/web/src/lib/multiplayer/RoomDirectory.ts
+@@ -33,7 +33,7 @@ import type { RoomSecurity } from './types';
+ export const OPEN_TABLE_KIND = 31289;
+ 
+ /** The discovery tag every open table carries, and the browse filter matches. */
+-export const OPEN_TABLE_TAG = 'parlour-open';
++export const OPEN_TABLE_TAG = 'calibrex-cards-open';
+ 
+ /**
+  * How long a published row stays believable, in seconds.
+diff --git a/apps/web/src/lib/rooms/code.ts b/apps/web/src/lib/rooms/code.ts
+index ad8ee12..52636ed 100644
+--- a/apps/web/src/lib/rooms/code.ts
++++ b/apps/web/src/lib/rooms/code.ts
+@@ -62,7 +62,7 @@ export function validateRoomHostPubkey(raw: string | null | undefined): string |
+ export function roomJoinUrl(origin: string, rawCode: string, hostPubkey?: string): string {
+   const verdict = validateRoomCode(rawCode);
+   if (!verdict.ok) throw new Error('invalid room code');
+-  const url = new URL('/join/', origin);
++  const url = new URL('/cards/join/', origin);
+   url.searchParams.set('code', verdict.code);
+   if (hostPubkey !== undefined) {
+     const host = validateRoomHostPubkey(hostPubkey);
+diff --git a/apps/web/src/lib/rooms/gameIds.ts b/apps/web/src/lib/rooms/gameIds.ts
+index c6e6b12..8c95628 100644
+--- a/apps/web/src/lib/rooms/gameIds.ts
++++ b/apps/web/src/lib/rooms/gameIds.ts
+@@ -41,7 +41,6 @@ export const MULTIPLAYER_GAME_IDS = [
+   'gin',
+   'president',
+   'spades',
+-  'poker',
+   'ohhell',
+   'scopa',
+   'spite',
+diff --git a/apps/web/src/lib/scenes/parlour-diorama.ts b/apps/web/src/lib/scenes/parlour-diorama.ts
+index 08a8e22..55267eb 100644
+--- a/apps/web/src/lib/scenes/parlour-diorama.ts
++++ b/apps/web/src/lib/scenes/parlour-diorama.ts
+@@ -604,7 +604,7 @@ export function mountParlourDiorama(
+       c.fillStyle = 'rgba(255,244,220,0.85)';
+       c.font = '700 7px sans-serif';
+       c.textAlign = 'center';
+-      c.fillText('parlour', 0, -3);
++      c.fillText('cards', 0, -3);
+       c.fillStyle = '#241609';
+       c.beginPath();
+       c.arc(0, 0, 2.4, 0, Math.PI * 2);
+@@ -2425,7 +2425,7 @@ export function mountParlourDiorama(
+       ctx.font = `800 ${fsz}px "Baloo 2", sans-serif`;
+       ctx.textAlign = 'left';
+       ctx.textBaseline = 'middle';
+-      const word = 'parlour';
++      const word = 'cards';
+       const widths = word.split('').map((ch) => ctx.measureText(ch).width);
+       const total = widths.reduce((a, b) => a + b, 0);
+       let cx = s.x - total / 2;
+diff --git a/apps/web/src/styles/wild.module.css b/apps/web/src/styles/wild.module.css
+index 2d9280a..f274763 100644
+--- a/apps/web/src/styles/wild.module.css
++++ b/apps/web/src/styles/wild.module.css
+@@ -47,7 +47,7 @@
+   font-weight: 800;
+   font-size: 21cqw;
+   line-height: 1;
+-  transform: skewX(-6deg);
++  transform: skewX(0deg);
+   text-shadow: 0.08em 0.08em 0 rgba(20, 12, 4, 0.5);
+ }
+ 
+@@ -58,7 +58,7 @@
+   left: auto;
+   right: 0.34rem;
+   bottom: 0.22rem;
+-  transform: rotate(180deg) skewX(-6deg);
++  transform: rotate(180deg) skewX(0deg);
+ }
+ 
+ /*
+@@ -78,7 +78,7 @@
+   font-family: var(--font-display), sans-serif;
+   font-weight: 800;
+   font-size: 53cqw;
+-  transform: skewX(-6deg);
++  transform: skewX(0deg);
+   text-shadow: 0.055em 0.055em 0 rgba(20, 12, 4, 0.45);
+ }
+ 
+@@ -125,17 +125,17 @@
+   text-shadow: none;
+ }
+ 
+-/* oval "table sticker" behind the center pip, like the reference deck */
++/* diamond behind the center pip */
+ .pipPlate {
+   position: absolute;
+   left: 50%;
+   top: 50%;
+-  width: 78%;
+-  height: 58%;
+-  transform: translate(-50%, -50%) rotate(-24deg);
+-  border-radius: 50%;
+-  background: rgba(255, 252, 244, 0.26);
+-  border: 3px solid rgba(255, 252, 244, 0.78);
++  width: 62%;
++  aspect-ratio: 1;
++  transform: translate(-50%, -50%) rotate(45deg);
++  border-radius: 18%;
++  background: rgba(20, 12, 4, 0.16);
++  border: 2px solid rgba(255, 252, 244, 0.5);
+ }
+ 
+ .back {
+diff --git a/packages/game-palace/src/howto.ts b/packages/game-palace/src/howto.ts
+index cdd21ee..2217b14 100644
+--- a/packages/game-palace/src/howto.ts
++++ b/packages/game-palace/src/howto.ts
+@@ -5,7 +5,7 @@ export const palaceHowToPlay: HowToPlayDoc = {
+   summary:
+     'Shed every card you hold — hand, then face-up row, then face-down row — before anyone else clears the table.',
+   objective:
+-    'Empty your hand, your face-up row and your face-down row first to win the round. Round wins bank across the match; first to the target wins the parlour.',
++    'Empty your hand, your face-up row and your face-down row first to win the round. Round wins bank across the match; first to the target wins the match.',
+   sections: [
+     {
+       heading: 'The deal',
+diff --git a/packages/game-president/src/catalog.ts b/packages/game-president/src/catalog.ts
+index 4f1c9f7..7b4e075 100644
+--- a/packages/game-president/src/catalog.ts
++++ b/packages/game-president/src/catalog.ts
+@@ -38,7 +38,7 @@ export const presidentCatalog = defineGameCatalog({
+       name: 'Classic',
+       tagline: 'The full ladder',
+       description:
+-        'Crowns, tributes and comebacks — first to eleven points takes the parlour. The way the pub plays it.',
++        'Crowns, tributes and comebacks — first to eleven points takes the match. The way the pub plays it.',
+       facts: ['first to 11', 'trading on', '2 clears'],
+       accent: '#d9a441',
+       shade: '#8a5c14',
+diff --git a/packages/game-president/src/config.ts b/packages/game-president/src/config.ts
+index 0da7f81..9a1d038 100644
+--- a/packages/game-president/src/config.ts
++++ b/packages/game-president/src/config.ts
+@@ -43,7 +43,7 @@ export const presidentConfig = defineConfig<PresidentRules>(
+     },
+   ],
+   [
+-    { id: 'classic', label: 'Classic Parlour', values: {} },
++    { id: 'classic', label: 'Classic house rules', values: {} },
+     { id: 'rapid', label: 'Rapid Cabinet', values: { targetPoints: 7 } },
+     {
+       id: 'marathon',

@@ -1,14 +1,37 @@
 /* WARZONE suite: the game list, the shelves on both pages, the game sheet and search. */
 (function () {
-  var A = 'Action', C = 'Casino';
+  var A = 'Action', R = 'Racing', K = 'Cards', C = 'Casino';
   // id, title, short label, where it lives, players and place, what it is, extra line, media
   var GAMES = [
     ['frontline', 'Frontline Operations', 'Story campaign', '/warzone-fpv.html', A, 'Fight through a first-person campaign across ground missions, then stay for the arcade modes.', '1 player · Touch, keyboard and mouse', 'video'],
     ['ironhold', 'Operation Ironhold', 'Tactical shooter', '/ironhold.html', A, 'Clear a container yard room by room with four weapons, tight corners and very little cover.', '1 player · Touch, keyboard and mouse', 'video'],
     ['fire-season', 'Fire Season', 'Air combat', '/fire-season.html', A, 'Take a carrier jet low over the islands, pick your targets and get home in one piece.', '1 player · Touch, keyboard and mouse', 'video'],
     ['safed-sagar', 'Safed Sagar', 'MiG-21 over Kargil', '/safed-sagar/', A, 'Fly the MiG-21 through the high valleys of Kargil in a salute to the Indian Air Force.', '1 player · Touch, keyboard and mouse', 'poster'],
-    ['stormbreakers', 'Stormbreakers', 'Naval combat', '/stormbreakers/', A, 'Work the wind, line up your broadsides and be the last ship afloat.', '1 player · Touch, keyboard and mouse', 'video'],
     ['huntersub', 'Hunter Sub', 'Submarine', '/huntersub/', A, 'Stalk convoys from periscope depth. Read the bearing, lead the target, fire.', '1 player · Touch, keyboard and mouse', 'video'],
+    ['velocity-isle', 'Velocity Isle', 'Open-world racing', '/velocity-isle/', R, 'Explore a whole island at speed, or line up for a quick race. Drift, use nitro and outrun the police.', '1 player · Touch, keyboard and gamepad', 'poster'],
+    ['voltline', 'Voltline', 'Combat racing', '/voltline/', R, 'Five rivals, five tracks and a gun on the roof. Drift to charge your nitro, then open fire.', '1 player · Touch, keyboard and gamepad', 'poster'],
+    ['hearts', 'Hearts', 'Trick-taking', '/cards/hearts/', K, 'Dodge every heart and the queen of spades, or take them all and shoot the moon.', '4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['spades', 'Spades', 'Trick-taking', '/cards/spades/', K, 'Bid your tricks with a partner, then make them. Spades are always trump.', '4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['klondike', 'Klondike', 'Solitaire', '/cards/klondike/', K, 'The solitaire everyone knows, with a fresh deal every day.', '1 player · New deal every day', 'shot'],
+    ['spider', 'Spider', 'Solitaire', '/cards/spider/', K, 'Two decks, ten columns. Build runs from king to ace and clear them off.', '1 player · New deal every day', 'shot'],
+    ['gin', 'Gin Rummy', 'Rummy', '/cards/gin/', K, 'Build sets and runs, then knock before your rival does.', '2 players · Solo against bots, or with friends by room code', 'shot'],
+    ['wild', 'Wild', 'Shedding', '/cards/wild/', K, 'Match colours, stack the penalties and be first to empty your hand.', '2 to 4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['eights', 'Crazy Eights', 'Shedding', '/cards/eights/', K, 'Follow suit or rank. An eight goes on anything and changes the suit.', '2 to 6 players · Solo against bots, or with friends by room code', 'shot'],
+    ['freecell', 'FreeCell', 'Solitaire', '/cards/freecell/', K, 'Every card is face up and four free cells help you out. Pure planning.', '1 player · New deal every day', 'shot'],
+    ['cribbage', 'Cribbage', 'Pegging', '/cards/cribbage/', K, 'Count fifteens, pairs and runs, and race your pegs to 121.', '2 players · Solo against bots, or with friends by room code', 'shot'],
+    ['euchre', 'Euchre', 'Trick-taking', '/cards/euchre/', K, 'Fast tricks for two teams, with jacks as the top trumps.', '4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['president', 'President', 'Climbing', '/cards/president/', K, 'Shed your hand first and wear the crown. The loser pays tribute.', '4 to 8 players · Solo against bots, or with friends by room code', 'shot'],
+    ['ratscrew', 'Rat Screw', 'Slap game', '/cards/ratscrew/', K, 'Flip, watch and slap the pile before anyone else.', '2 to 4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['blitz', 'Blitz', 'Draw and knock', '/cards/play/', K, 'Get as close to 31 in one suit as you can, then knock.', '2 to 4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['pinochle', 'Pinochle', 'Trick-taking', '/cards/pinochle/', K, 'Bid, lay down your melds and win tricks with a double deck.', '4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['ohhell', 'Oh Hell', 'Trick-taking', '/cards/ohhell/', K, 'Call exactly how many tricks you will take. One too many costs you.', '3 to 7 players · Solo against bots, or with friends by room code', 'shot'],
+    ['durak', 'Durak', 'Attack and defend', '/cards/durak/', K, 'Beat every attack. The last player holding cards is the fool.', '2 to 6 players · Solo against bots, or with friends by room code', 'shot'],
+    ['palace', 'Palace', 'Shedding', '/cards/palace/', K, 'Clear your hand, then the cards on the table, then the ones you cannot see.', '2 to 6 players · Solo against bots, or with friends by room code', 'shot'],
+    ['scopa', 'Scopa', 'Capture', '/cards/scopa/', K, 'Match the values to sweep the table in this Italian classic.', '2 to 6 players · Solo against bots, or with friends by room code', 'shot'],
+    ['spite', 'Spite &amp; Malice', 'Race', '/cards/spite/', K, 'Empty your payoff pile before your rival empties theirs.', '2 to 4 players · Solo against bots, or with friends by room code', 'shot'],
+    ['golf', 'Golf', 'Solitaire', '/cards/golf/', K, 'One up or one down. Clear the seven columns onto a single pile.', '1 player · New deal every day', 'shot'],
+    ['pyramid', 'Pyramid', 'Solitaire', '/cards/pyramid/', K, 'Pair cards that add up to thirteen and take the pyramid apart.', '1 player · New deal every day', 'shot'],
+    ['tripeaks', 'TriPeaks', 'Solitaire', '/cards/tripeaks/', K, 'Run up and down the ranks to clear all three peaks.', '1 player · New deal every day', 'shot'],
     ['poker', 'Texas Hold’em', 'Poker', '/casino/poker/', C, 'Read the table, build the pot and bluff your way to the last stack.', 'Solo against bots, or a private table for up to 10 players', 'shot', 'tables'],
     ['blackjack', 'Blackjack', 'Cards', '/casino/blackjack/', C, 'Beat the dealer to 21. Double, split, and know when to stand.', 'Solo, with bots, or a private table for up to 7 players', 'shot', 'tables'],
     ['roulette', 'Roulette', 'Table', '/casino/roulette/', C, 'A European wheel with a single zero. Cover a number, a dozen or a colour and let it spin.', '1 player', 'shot', 'tables'],
@@ -35,9 +58,9 @@
   var played = function (id) { try { localStorage.setItem(RECENT, JSON.stringify([id].concat(recent().filter(function (i) { return i !== id; })).slice(0, 8))); } catch (e) { /* private mode */ } };
 
   var icon = function (g) { return '<a class="g" href="' + g.url + '" data-g="' + g.id + '"><img src="' + tile(g.id) + '" alt="" width="320" height="320" loading="lazy"><b>' + g.title + '</b><span>' + g.kind + '</span></a>'; };
-  var poster = function (g) { return '<a class="p" href="' + g.url + '" data-g="' + g.id + '"><img src="' + (g.id === 'frontline' || g.id === 'fire-season' || g.cat === C ? tile(g.id) : '/brand/posters/' + g.id + '.jpg') + '" alt="" loading="lazy"' + (POS[g.id] ? ' style="object-position:' + POS[g.id] + '"' : '') + '><b>' + g.title + '</b></a>'; };
+  var poster = function (g) { return '<a class="p" href="' + g.url + '" data-g="' + g.id + '"><img src="' + (g.id === 'frontline' || g.id === 'fire-season' || g.media === 'shot' ? tile(g.id) : '/brand/posters/' + g.id + '.jpg') + '" alt="" loading="lazy"' + (POS[g.id] ? ' style="object-position:' + POS[g.id] + '"' : '') + '><b>' + g.title + '</b></a>'; };
   var wide = function (g) { return '<a class="wide" href="' + g.url + '" data-g="' + g.id + '"><img src="' + tile(g.id) + '" alt="" loading="lazy"><div><b>' + g.title + '</b><span>' + g.text + '</span></div></a>'; };
-  var POS = { 'safed-sagar': '38% 50%', 'fire-season': '70% 50%', stormbreakers: '53% 20%', ironhold: '66% 50%', samurai: '58% 50%' };
+  var POS = { 'safed-sagar': '38% 50%', 'fire-season': '70% 50%', ironhold: '66% 50%', samurai: '58% 50%' };
 
   /* ---- fill the shelves ---- */
   $$('[data-games]').forEach(function (el) {
@@ -49,10 +72,13 @@
     if (q === 'recent') el.closest('section').hidden = !list.length;
   });
   $$('.wall').forEach(function (w) {
-    var c = w.getAttribute('data-cat'), all = GAMES.filter(function (g) { return !c || g.cat === c; }), html = '';
+    var c = w.getAttribute('data-cat'), all = [], html = '';
+    /* on the main page, one from each section in turn, so no section crowds out the rest */
+    var sets = (c ? [c] : [A, C, R, K, C, A, K]).map(function (k) { return GAMES.filter(function (g) { return g.cat === k; }); });
+    for (var n = 0; all.length < 35; n++) { var set = sets[n % sets.length]; all.push(set[(Math.floor(n / sets.length) * (c || set.length < 3 ? 1 : 2) + (c ? 0 : n % sets.length)) % set.length]); }
     for (var col = 0; col < 5; col++) {
       html += '<div>';
-      for (var k = 0; k < 7; k++) html += '<img src="' + tile(all[(col * (c ? 5 : 7) + k * 3) % all.length].id) + '" alt="" width="158" height="158">';
+      for (var k = 0; k < 7; k++) html += '<img src="' + tile(all[c ? (col * 5 + k * 3) % GAMES.filter(function (g) { return g.cat === c; }).length : col * 7 + (k + col * 2) % 7].id) + '" alt="" width="158" height="158">';
       html += '</div>';
     }
     w.innerHTML = html;
@@ -84,12 +110,15 @@
   var tint = function () { top.classList.toggle('solid', scrollY > 30); };
   addEventListener('scroll', tint, { passive: true });
   tint();
-  var action = $('#action');
-  if (action && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      var on = es[0].isIntersecting;
-      $$('[data-nav]').forEach(function (a) { if ((a.getAttribute('data-nav') === 'action') === on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    }, { rootMargin: '-35% 0px -45%' }).observe(action);
+  var shelves = $$('.shelf[id]').filter(function (s) { return $('[data-nav="' + s.id + '"]'); });
+  if (shelves.length && 'IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      var on = shelves.filter(function (s) { return seen[s.id]; })[0];
+      $$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === (on ? on.id : 'home')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-45% 0px -45%' });
+    shelves.forEach(function (s) { io.observe(s); });
   }
 
   /* ---- game sheet ---- */
@@ -128,7 +157,7 @@
   var look = function () {
     var q = box.value.trim().toLowerCase();
     var hit = GAMES.filter(function (g) { return !q || (g.title + ' ' + g.kind + ' ' + g.cat + ' ' + g.text).toLowerCase().replace('’', '').indexOf(q.replace(/['’]/g, '')) >= 0; });
-    res.innerHTML = hit.map(icon).join('') || '<p class="none">No game matches that. Try “air”, “cards” or “slot”.</p>';
+    res.innerHTML = hit.map(icon).join('') || '<p class="none">No game matches that. Try “racing”, “solitaire” or “slot”.</p>';
   };
   box.addEventListener('input', look);
   $('form', find).addEventListener('submit', function (e) { if (document.activeElement === box) { e.preventDefault(); var f = $('a', res); if (f && box.value) f.click(); } });
