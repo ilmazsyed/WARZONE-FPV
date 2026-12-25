@@ -25,8 +25,11 @@ if (existsSync(siteIco)) copyFileSync(siteIco, resolve(output, "favicon.ico"));
 
 // One installable app for the whole site: it opens on the suite and carries the Games.calibrex icon.
 const APP_NAME = "Games.calibrex";
+// The link changes whenever the picture does, so phones never reuse an old or failed copy.
+const iconUrl = (file) =>
+  `/brand/${file}?v=${createHash("sha256").update(readFileSync(join(brandDir, file))).digest("hex").slice(0, 8)}`;
 const appIcon = (size, purpose) => ({
-  src: `/brand/app-icon${purpose === "maskable" ? "-maskable" : ""}-${size}.png`, sizes: `${size}x${size}`, type: "image/png", purpose
+  src: iconUrl(`app-icon${purpose === "maskable" ? "-maskable" : ""}-${size}.png`), sizes: `${size}x${size}`, type: "image/png", purpose
 });
 writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
   id: "/",
@@ -44,6 +47,10 @@ writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
   icons: [appIcon(192, "any"), appIcon(512, "any"), appIcon(192, "maskable"), appIcon(512, "maskable")]
 }, null, 2), "utf8");
 
+// Phones also try fixed addresses, and pages saved or left open earlier still ask for the older ones.
+for (const old of ["apple-touch-icon.png", "apple-touch-icon-precomposed.png", "brand/calibrex-games-apple-touch.png", "brand/warzone-apple-touch.png"])
+  copyFileSync(join(brandDir, "app-icon-180.png"), resolve(output, old));
+
 const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "stormbreakers/index.html", "huntersub/index.html"]
   .map(page => resolve(output, page));
 
@@ -54,7 +61,7 @@ function addAppTags(html, file) {
   html = html.replace(/<meta name="(?:apple-mobile-web-app-title|apple-mobile-web-app-capable|mobile-web-app-capable)"[^>]*>\s*/gi, "");
   let tags =
     '<link rel="manifest" href="/manifest.webmanifest">' +
-    '<link rel="apple-touch-icon" sizes="180x180" href="/brand/app-icon-180.png">' +
+    '<link rel="apple-touch-icon" sizes="180x180" href="' + iconUrl("app-icon-180.png") + '">' +
     `<meta name="apple-mobile-web-app-title" content="${APP_NAME}">` +
     '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">';
   if (ACTION_PAGES.includes(file)) tags += '<script src="/brand/app.js" defer></script>';
