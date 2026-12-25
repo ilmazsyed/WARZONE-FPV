@@ -1,11 +1,16 @@
 # Games built from open source
 
-`public/voltline/` and `public/cards/` are built from two MIT-licensed projects. These folders keep everything we changed.
+The games below are built from MIT-licensed projects. These folders keep everything we changed.
 
 | Game | Project and commit | Our changes |
 | --- | --- | --- |
 | Voltline | `trung-tlt/arcade-racing` at `00f02fcd5afbaf483b8c9d3c7246484acc204b8a` | `voltline/voltline.patch`, plus `art.py` (our artwork on cars and billboards) and `sounds.py` (our engine, tyre and impact sounds) |
 | Card Room | `braedonsaunders/parlour` at `e0e38e961f096116d3875d7c19802c8e4fb5f49d` | `cards/cards.patch`, plus `sounds.py` (our effects and music) |
+| Volt 4WD | `xzhisan/volt-4wd` at `06ed00e` | `volt-4wd/translate.py`: English text; no statistics or outside links; only the MIT-licensed music (`node build.mjs --mit`) |
+| Saltline | `mrigankad/saltline` at `1ec73a9` | `saltline/build.py`: local library and fonts, phone layout |
+| Wave Riders | `developmentation/wave-riders` at `5d9e28b` | `wave-riders/build.sh`: the game page only, local fonts |
+| Akiyama Line | `zhaopeinan/akiyama-line` at `69dac88` | `akiyama-line/build.sh`: English text (`zh.txt` and `en.txt`, line for line), station announcements read by the browser, phone layout |
+| Skyward | `arjunemirchandani/skyward-flight-simulator` at `5fde882` | `skyward/build.py`: local library, touch controls, phone layout |
 
 To rebuild, check out the commit, apply the patch, run the scripts (they hold absolute paths to edit), then build:
 
@@ -20,3 +25,6 @@ install in Card Room.
 Friend rooms in Card Room connect players directly and find each other through free public Nostr relays. We do not run those relays.
 
 Velocity Isle's source is in `racing/velocity-isle/`; rebuild it with `npm run build:velocity-isle`.
+
+The five newer ones each have a script with its usage on the first lines: give it a checkout of the commit and the folder to write.
+Akiyama Line's 3D models need their makers named: that list is in `public/licenses.txt`, not in the game.
