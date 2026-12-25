@@ -1,20 +1,22 @@
 # WARZONE by Calibrex
 
-**WARZONE** is a browser-playable 3D combat game by **Calibrex Game Studios**. The launcher opens the
-**Frontline Operations** campaign — a single-player mission that runs entirely in the browser, with no
-account and no download.
+**WARZONE** is a browser-playable 3D combat game by **Calibrex Game Studios**. The launcher at `/`
+opens three single-player operations that run entirely in the browser, with no account and no download.
 
 ## Play
 
-- **Frontline Operations** — `/warzone-fpv.html` (the campaign; linked from the launcher at `/`)
+- **Frontline Operations** — `/warzone-fpv.html` — the 3D campaign mission (runs with bots)
+- **Operation Ironhold** — `/ironhold.html` — a tactical first-person shooter (ten hostiles, three
+  minutes, container-yard map); loads Three.js from a CDN
+- **Fire Season** — `/fire-season.html` — arcade air combat over limestone islands; fully
+  self-contained raw WebGL 2 (no engine, no external assets)
 
-The game loads Three.js from a CDN, so an internet connection is required. It runs with bots; it is a
-static release, so server-backed services (live multiplayer matchmaking, accounts, purchases) are not
-provisioned here.
+Each operation is linked from the launcher. Frontline and Ironhold load Three.js from a CDN, so an
+internet connection is required; all three are single-player (bots), with no server-backed services
+(live multiplayer matchmaking, accounts, purchases) provisioned in this static release.
 
 Several earlier standalone mode pages (`team-deathmatch.html`, `battle-royale.html`, `destruction.html`,
-`rocket-mission.html`, `tiny-planet.html`) still ship but are not surfaced by the current
-Frontline-only launcher.
+`rocket-mission.html`, `tiny-planet.html`) still ship but are not surfaced by the launcher.
 
 ## Branding
 
@@ -23,6 +25,12 @@ launcher (`index.html`) is authored directly against them. The game page (`warzo
 inside `WARZONE-FPV-UNDER-25MB.zip`; its WARZONE-by-Calibrex release branding — logo, favicons, PWA
 manifest, English copy and studio credit — is applied at build time by `scripts/unpack-game.mjs`, so
 the archive itself stays pristine.
+
+The two added operations (`public/ironhold.html`, `public/fire-season.html`) are single self-contained
+HTML files; their WARZONE-by-Calibrex branding — title, favicons, Open Graph and share image — is
+authored directly in each file's `<head>`. Neither game exposes a competing studio logo or author
+credit in its interface; the required upstream MIT copyright notices are retained in a source comment
+and in `THIRD_PARTY_LICENSES/`.
 
 ## Build and deploy
 
@@ -45,6 +53,15 @@ are separate and make no claim over the upstream code.
   and requires any adaptation to use a different name and logo** — which this release does
   (WARZONE by Calibrex). The upstream notice also flags assets with their own terms (e.g. music under a
   non-commercial license and Mixamo-derived animations); review it before any commercial redistribution.
+- **Operation Ironhold** is adapted from the MIT-licensed
+  [operation-ironhold](https://github.com/StarKnightt/operation-ironhold) by StarKnightt. Its MIT
+  license and copyright notice are preserved in `THIRD_PARTY_LICENSES/LICENSE-OPERATION-IRONHOLD-MIT.txt`
+  and in a comment at the top of `public/ironhold.html`.
+- **Fire Season** is adapted from the MIT-licensed
+  [fire-season](https://github.com/NikhilDhaliya/fire-season) by Nikhil Dhaliya. Its MIT license and
+  copyright notice are preserved in `THIRD_PARTY_LICENSES/LICENSE-FIRE-SEASON-MIT.txt` and in a comment
+  at the top of `public/fire-season.html`. It embeds type cut from **Hubot Sans** (SIL Open Font
+  License 1.1), retained in `THIRD_PARTY_LICENSES/HUBOT-SANS-OFL.txt`.
 - The earlier mode pages are adapted from the MIT-licensed
   [Arcade 3D](https://github.com/webgl-games/arcade-3d) project; its license is in
   `THIRD_PARTY_LICENSES/ARCADE-3D-MIT.txt`.
