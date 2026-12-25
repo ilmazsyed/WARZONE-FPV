@@ -1,21 +1,32 @@
 # WARZONE by Calibrex
 
-**WARZONE** is a browser-playable 3D combat game by **Calibrex Game Studios**. The launcher at `/`
-opens three single-player operations that run entirely in the browser, with no account and no download.
+**WARZONE** is a suite of twenty browser games by **Calibrex Game Studios**, in two sections: **Action** and
+**Casino**. Nothing to download and no account.
 
 ## Play
 
-- **Frontline Operations** — `/warzone-fpv.html` — the 3D campaign mission (runs with bots)
-- **Operation Ironhold** — `/ironhold.html` — a tactical first-person shooter (ten hostiles, three
-  minutes, container-yard map); loads Three.js from a CDN
-- **Fire Season** — `/fire-season.html` — arcade air combat over limestone islands; fully
-  self-contained raw WebGL 2 (no engine, no external assets)
-- **Safed Sagar** — `/safed-sagar/` — MiG-21 air combat over the real Kargil Himalaya terrain;
-  a prebuilt Vite app (WebGPU where available, WebGL 2 otherwise)
+- `/` is the suite: both sections, search, and a page for each game
+- `/casino/` holds only the casino games
 
-Each operation is linked from the launcher. Frontline and Ironhold load Three.js from a CDN, so an
-internet connection is required; all four are single-player (bots), with no server-backed services
-(live multiplayer matchmaking, accounts, purchases) provisioned in this static release.
+Both pages share `public/brand/suite.css` and `public/brand/suite.js`. The list of games, with their titles,
+descriptions and links, is at the top of `suite.js`.
+
+**Action**
+
+- **Frontline Operations**, `/warzone-fpv.html`: the 3D campaign; loads Three.js from a CDN
+- **Operation Ironhold**, `/ironhold.html`: tactical first-person shooter; loads Three.js from a CDN
+- **Fire Season**, `/fire-season.html`: arcade air combat, self-contained WebGL 2
+- **Safed Sagar**, `/safed-sagar/`: MiG-21 air combat over the real Kargil terrain
+- **Stormbreakers**, `/stormbreakers/`: naval combat under sail
+- **Hunter Sub**, `/huntersub/`: submarine attack simulation
+
+**Casino** (free chips only; see `casino/README.md` for the source and how to rebuild)
+
+- Cards and tables: Texas Hold'em, Blackjack, Roulette, Baccarat
+- Quick games: Sky Rush, Mines, Plinko, Fortune Wheel, Dice, Keno, Coin Flip
+- Slots: House of Ra, Samurai, Stellar Sevens
+
+Every game plays with the phone held sideways. Poker and blackjack also have private rooms for friends.
 
 Several earlier standalone mode pages (`team-deathmatch.html`, `battle-royale.html`, `destruction.html`,
 `rocket-mission.html`, `tiny-planet.html`) still ship but are not surfaced by the launcher.

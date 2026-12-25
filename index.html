@@ -2,415 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#060408">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="WARZONE by Calibrex — browser-playable 3D combat, and a tribute to the Indian Armed Forces. Six operations across land, air and sea: Frontline, Operation Ironhold, Fire Season, Safed Sagar (MiG-21 over Kargil), Stormbreakers and Hunter Sub. No account, no download.">
+<title>WARZONE by Calibrex: action and casino games</title>
+<meta name="description" content="A suite of twenty browser games from Calibrex. Six action games across land, air and sea, and a free-chip casino with cards, tables, slots and quick games. No download, no sign-up.">
 <meta name="application-name" content="WARZONE by Calibrex">
 <meta name="author" content="Calibrex Game Studios">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calibrex Game Studios">
-<meta property="og:title" content="WARZONE by Calibrex">
-<meta property="og:description" content="Six browser-playable 3D combat operations, and a tribute to the Indian Armed Forces — across land, air and sea. No account, no download.">
-<meta property="og:image" content="/brand/warzone-keyart.jpg">
+<meta property="og:title" content="WARZONE by Calibrex: action and casino games">
+<meta property="og:description" content="A suite of twenty browser games from Calibrex. Six action games across land, air and sea, and a free-chip casino with cards, tables, slots and quick games. No download, no sign-up.">
+<meta property="og:image" content="https://games.calibrex.org/brand/warzone-keyart.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="/brand/warzone-keyart.jpg">
 <link rel="icon" href="/brand/warzone-favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" sizes="32x32" href="/brand/warzone-favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/warzone-icon-192.png">
 <link rel="apple-touch-icon" href="/brand/warzone-apple-touch.png">
-<title>WARZONE by Calibrex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:dark;
-  --bg:#070708;--bg2:#0b0b0d;--panel:#121214;--line:rgba(255,255,255,.09);
-  --ink:#f4f4f5;--muted:#a6a6ad;--dim:#73737b;
-  --gold:#e7b24a;--gold-hi:#f6d079;
-  --saffron:#ff9933;--white:#ffffff;--green:#138808;--mint:#64e3b8;
-  --max:1240px;--r:16px;
-}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
-body{
-  margin:0;color:var(--ink);
-  font:15px/1.6 Manrope,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
-  background:
-    radial-gradient(130% 70% at 50% -10%,rgba(231,178,74,.07),transparent 60%),
-    linear-gradient(180deg,var(--bg2),var(--bg) 60%);
-  background-attachment:fixed;
-  min-height:100vh;-webkit-font-smoothing:antialiased;
-}
-main{max-width:var(--max);margin:auto;padding:0 clamp(16px,4vw,44px) 56px}
-a{color:inherit}
-h1,h2,h3{margin:0}
-
-/* ---- Top bar ---- */
-header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-  gap:16px;padding:14px clamp(16px,4vw,44px);margin:0 calc(-1*clamp(16px,4vw,44px));
-  background:linear-gradient(180deg,rgba(7,7,8,.92),rgba(7,7,8,.55) 70%,transparent);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.wordmark{display:flex;align-items:center;text-decoration:none}
-.wordmark img{height:38px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
-.top nav{display:flex;align-items:center;gap:22px}
-.top nav a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.02em;transition:color .18s}
-.top nav a:hover{color:var(--ink)}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;
-  color:var(--mint);text-transform:uppercase}
-.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);
-  box-shadow:0 0 12px var(--mint);animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-/* ---- Buttons ---- */
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.01em;
-  padding:14px 26px;border-radius:12px;text-decoration:none;cursor:pointer;border:0;
-  transition:transform .16s,box-shadow .16s,background .16s}
-.btn .arw{transition:transform .18s}
-.btn:hover .arw{transform:translateX(3px)}
-.btn.primary{color:#20150a;background:linear-gradient(100deg,var(--gold-hi),var(--gold));
-  box-shadow:0 10px 30px rgba(231,178,74,.3)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(231,178,74,.45)}
-.btn.ghost{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.btn.ghost:hover{background:rgba(255,255,255,.12)}
-
-/* ---- Featured hero ---- */
-.hero{position:relative;margin:18px 0 0;border-radius:var(--r);overflow:hidden;
-  aspect-ratio:1600/760;max-height:66vh;border:1px solid var(--line);
-  box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.hero-media{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.hero .art,.hero .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.hero .scrim{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(7,7,8,.82) 0%,rgba(7,7,8,.42) 42%,rgba(7,7,8,.08) 78%),
-  linear-gradient(0deg,rgba(7,7,8,.9) 0%,transparent 46%)}
-.hero .cap{position:absolute;left:0;bottom:0;max-width:640px;padding:clamp(22px,4vw,48px)}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:Michroma,sans-serif;
-  font-size:10.5px;letter-spacing:.26em;color:var(--gold-hi);text-transform:uppercase;margin:0 0 16px}
-.flagdot{width:26px;height:6px;border-radius:4px;flex:0 0 auto;
-  background:linear-gradient(90deg,var(--saffron) 0 33%,#fff 33% 66%,var(--green) 66% 100%)}
-.hero h1{font-family:Michroma,sans-serif;font-weight:400;line-height:1.04;letter-spacing:.01em;
-  font-size:clamp(30px,5.2vw,60px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.hero .sub{color:#e7e5e1;font-size:clamp(14px,1.7vw,18px);margin:16px 0 0;max-width:44ch;
-  text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
-
-/* ---- Section head ---- */
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-  margin:46px 2px 20px}
-.sec-head h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.sec-head .count{color:var(--dim);font-size:13px}
-
-/* ---- Game grid (EA-style tiles) ---- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
-.tile{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
-  text-decoration:none;color:inherit;isolation:isolate;border:1px solid var(--line);
-  background:#0e0e10;box-shadow:0 10px 30px rgba(0,0,0,.35);
-  transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .2s}
-.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:rgba(231,178,74,.5);
-  box-shadow:0 24px 54px rgba(0,0,0,.55);outline:none}
-.tile .art{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;
-  transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.tile:hover .art{transform:scale(1.06)}
-.tile .tile-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
-  opacity:0;transition:opacity .45s ease}
-.tile.playing .tile-vid,.tile:hover .tile-vid{opacity:1}
-.tile .grad{position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(0deg,rgba(6,6,7,.94) 2%,rgba(6,6,7,.5) 34%,transparent 62%)}
-.tile .tag{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:#efe9df;background:rgba(7,7,8,.5);border:1px solid rgba(255,255,255,.14);
-  border-radius:7px;padding:5px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.tile .meta{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;display:flex;
-  align-items:flex-end;justify-content:space-between;gap:12px}
-.tile .meta h3{font-size:clamp(18px,2.2vw,22px);font-weight:800;letter-spacing:-.01em;line-height:1.1;
-  text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.tile .meta .kind{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:500;
-  text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.tile .play{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(100deg,var(--gold-hi),var(--gold));color:#20150a;font-size:15px;
-  box-shadow:0 8px 22px rgba(231,178,74,.4);transform:translateY(6px) scale(.9);opacity:0;
-  transition:transform .22s,opacity .22s}
-.tile:hover .play,.tile.playing .play,.tile:focus-visible .play{transform:translateY(0) scale(1);opacity:1}
-
-/* ---- Tribute band (condensed) ---- */
-.tribute{position:relative;margin:48px 0 0;padding:24px clamp(20px,3vw,34px) 24px 28px;
-  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
-  background:linear-gradient(120deg,rgba(255,153,51,.05),rgba(19,136,8,.05)),var(--panel);
-  display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-.tribute:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(180deg,var(--saffron),#fff 50%,var(--green))}
-.tribute .t-main{flex:1 1 440px;min-width:0}
-.tribute .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:Michroma,sans-serif;
-  font-size:10px;letter-spacing:.24em;color:var(--gold-hi);text-transform:uppercase;margin:0 0 10px}
-.tribute p{margin:0;color:#d9d6d0;font-size:14.5px;line-height:1.75;max-width:78ch}
-.tribute p .jaihind{color:var(--gold-hi);font-weight:700}
-.tribute .branches{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
-.branch-chip{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.1em;
-  text-transform:uppercase;color:#e6e3dd;border:1px solid var(--line);border-radius:999px;
-  padding:7px 14px;background:rgba(255,255,255,.02)}
-.branch-chip i{width:8px;height:8px;border-radius:50%}
-.branch-chip.army i{background:var(--green)}
-.branch-chip.navy i{background:#5aa9ff}
-.branch-chip.air i{background:var(--saffron)}
-.disclaimer{margin:14px 2px 0;color:var(--dim);font-size:11.5px;line-height:1.6;max-width:90ch}
-
-/* ---- Footer ---- */
-.foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  color:var(--dim);font-size:12.5px}
-.foot .fbrand{display:flex;align-items:center;gap:11px}
-.foot .fbrand img{width:28px;height:28px;border-radius:7px;display:block}
-.foot .fbrand b{color:var(--muted);font-weight:600}
-.foot .links{display:flex;gap:20px;flex-wrap:wrap}
-.foot a{color:var(--muted);text-decoration:none}
-.foot a:hover{color:var(--ink)}
-
-/* ---- Motion ---- */
-.js .reveal{opacity:0;translate:0 20px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;translate:0 0}
-.js .grid.in .tile{animation:tileIn .55s cubic-bezier(.2,.7,.2,1) both}
-.js .grid.in .tile:nth-child(2){animation-delay:.05s}
-.js .grid.in .tile:nth-child(3){animation-delay:.1s}
-.js .grid.in .tile:nth-child(4){animation-delay:.15s}
-.js .grid.in .tile:nth-child(5){animation-delay:.2s}
-.js .grid.in .tile:nth-child(6){animation-delay:.25s}
-@keyframes tileIn{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
-
-/* ---- Tablet ---- */
-@media(max-width:860px){
-  .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-  .top nav .navlink{display:none}
-}
-/* ---- Phone ---- */
-@media(max-width:600px){
-  main{padding:0 14px 44px}
-  .top{padding:12px 14px;margin:0 -14px}
-  .top nav{gap:14px}
-  .wordmark img{height:28px}
-  .status{font-size:10px}
-
-  /* Hero: full key-art banner, with the pitch + CTAs in a clean block below it */
-  .hero{aspect-ratio:auto;max-height:none;overflow:visible;border:0;border-radius:0;
-    box-shadow:none;margin:14px 0 0}
-  .hero-media{position:relative;inset:auto;aspect-ratio:16/9;border-radius:14px;
-    border:1px solid var(--line);box-shadow:0 16px 46px rgba(0,0,0,.5)}
-  .hero .hero-vid{display:none}
-  .hero .art{object-position:center}
-  .hero .scrim{background:linear-gradient(0deg,rgba(7,7,8,.5),transparent 44%)}
-  .hero .cap{position:static;max-width:none;padding:16px 2px 0}
-  .hero .eyebrow{margin:0 0 9px;font-size:9.5px;letter-spacing:.22em}
-  .hero h1{font-size:30px}
-  .hero .sub{font-size:13.5px;margin-top:9px;max-width:none}
-  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-  .hero .cta .btn{justify-content:center;padding:13px 14px;font-size:13px}
-
-  .sec-head{margin:32px 2px 15px}
-  .sec-head h2{font-size:19px}
-  .sec-head .count{font-size:11px}
-
-  /* Games: compact 2-column poster cards, title below the art */
-  .grid{grid-template-columns:1fr 1fr;gap:11px}
-  .tile{aspect-ratio:auto;display:flex;flex-direction:column;background:var(--panel);
-    border-radius:13px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-  .tile:hover,.tile:focus-visible{transform:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-  .tile .art{position:relative;inset:auto;aspect-ratio:16/10;z-index:0;border-radius:13px 13px 0 0}
-  .tile:hover .art{transform:none}
-  .tile .tile-vid{display:none}
-  .tile .grad{display:none}
-  .tile .tag{top:7px;left:7px;font-size:9px;letter-spacing:.1em;padding:4px 8px;border-radius:6px}
-  .tile .meta{position:relative;inset:auto;padding:9px 10px 11px;align-items:center;gap:8px}
-  .tile .meta h3{font-size:13.5px;line-height:1.16}
-  .tile .meta .kind{font-size:10.5px;margin-top:3px}
-  .tile .play{position:static;opacity:1;transform:none;width:28px;height:28px;font-size:10px;
-    box-shadow:0 4px 12px rgba(231,178,74,.38)}
-
-  /* Tribute + footer */
-  .tribute{flex-direction:column;align-items:flex-start;padding:20px 18px 20px 22px;gap:15px;margin-top:34px}
-  .tribute p{font-size:13.5px;line-height:1.7}
-  .tribute .branches{flex-direction:row;flex-wrap:wrap;gap:7px}
-  .branch-chip{font-size:10px;padding:6px 11px}
-  .disclaimer{font-size:11px;margin-top:12px}
-  .foot{margin-top:30px;font-size:12px;gap:12px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.001s!important}
-  html{scroll-behavior:auto}
-  .js .reveal{opacity:1;translate:0 0}
-  .js .grid .tile{opacity:1}
-  .hero .hero-vid,.tile .tile-vid{display:none!important}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand/suite.css">
 </head>
 <body>
-<main>
-
 <header class="top">
-  <a class="wordmark" href="/" aria-label="WARZONE by Calibrex">
-    <img src="/brand/warzone-logo.png" alt="WARZONE by Calibrex" width="1400" height="467">
-  </a>
-  <nav>
-    <a class="navlink" href="#games">Games</a>
-    <a class="navlink" href="https://calibrex.org/" rel="noopener">Calibrex</a>
-    <span class="status">Online</span>
-  </nav>
+  <a class="logo" href="/" aria-label="WARZONE by Calibrex, home"><img src="/brand/warzone-logo.png" alt="WARZONE by Calibrex" width="1400" height="467"></a>
+  <nav aria-label="Main"><a href="/" data-nav="home" aria-current="page">Home</a><a href="/#action" data-nav="action">Action</a><a href="/casino/">Casino</a></nav>
+  <div class="end"><button class="icb" data-search aria-label="Search games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
 </header>
-
-<!-- Featured banner -->
+<main>
 <section class="hero">
-  <div class="hero-media">
-    <img class="art" src="/brand/warzone-keyart.jpg" alt="WARZONE by Calibrex">
-    <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="/brand/warzone-keyart.jpg" aria-hidden="true">
-      <source src="/brand/video/hero-montage.mp4" type="video/mp4">
-    </video>
-    <div class="scrim" aria-hidden="true"></div>
-  </div>
-  <div class="cap">
-    <p class="eyebrow"><span class="flagdot" aria-hidden="true"></span>Browser Ops · Single-player</p>
-    <h1>Hold the line.</h1>
-    <p class="sub">Six 3D combat operations across land, air and sea — and a salute to the forces who do it for real. No account. No download.</p>
-    <div class="cta">
-      <a class="btn primary" href="#games">Browse Games <span class="arw">↓</span></a>
-      <a class="btn ghost" href="/warzone-fpv.html">Quick Play <span class="arw">→</span></a>
-    </div>
+  <div class="wall" aria-hidden="true"></div>
+  <div class="hero-t">
+    <h1>Twenty games. One suite.</h1>
+    <p>Fly, sail and fight your way through the action games, or take a seat in the casino. It all runs in your browser.</p>
+    <div class="btns"><a class="btn red" href="#action">Action</a><a class="btn" href="/casino/">Casino</a></div>
   </div>
 </section>
-
-<!-- Game library -->
-<div class="sec-head" id="games" style="scroll-margin-top:76px">
-  <h2>Games</h2>
-  <span class="count">6 operations · Land · Air · Sea</span>
-</div>
-
-<section class="grid">
-  <a class="tile" href="/warzone-fpv.html">
-    <div class="art" style="background-image:url(/brand/posters/frontline.jpg)"></div>
-    <video class="tile-vid" muted loop playsinline preload="none" poster="/brand/posters/frontline.jpg" aria-hidden="true"><source src="/brand/video/frontline.mp4" type="video/mp4"></video>
-    <div class="grad" aria-hidden="true"></div>
-    <span class="tag">Ground</span>
-    <div class="meta">
-      <div><h3>Frontline Operations</h3><span class="kind">Story Campaign</span></div>
-      <span class="play" aria-hidden="true">▶</span>
-    </div>
-  </a>
-
-  <a class="tile" href="/ironhold.html">
-    <div class="art" style="background-image:url(/brand/posters/ironhold.jpg)"></div>
-    <video class="tile-vid" muted loop playsinline preload="none" poster="/brand/posters/ironhold.jpg" aria-hidden="true"><source src="/brand/video/ironhold.mp4" type="video/mp4"></video>
-    <div class="grad" aria-hidden="true"></div>
-    <span class="tag">Ground</span>
-    <div class="meta">
-      <div><h3>Operation Ironhold</h3><span class="kind">Tactical FPS</span></div>
-      <span class="play" aria-hidden="true">▶</span>
-    </div>
-  </a>
-
-  <a class="tile" href="/fire-season.html">
-    <div class="art" style="background-image:url(/brand/posters/fire-season.jpg)"></div>
-    <video class="tile-vid" muted loop playsinline preload="none" poster="/brand/posters/fire-season.jpg" aria-hidden="true"><source src="/brand/video/fire-season.mp4" type="video/mp4"></video>
-    <div class="grad" aria-hidden="true"></div>
-    <span class="tag">Air</span>
-    <div class="meta">
-      <div><h3>Fire Season</h3><span class="kind">Air Combat</span></div>
-      <span class="play" aria-hidden="true">▶</span>
-    </div>
-  </a>
-
-  <a class="tile" href="/safed-sagar/">
-    <div class="art" style="background-image:url(/brand/posters/safed-sagar.jpg)"></div>
-    <div class="grad" aria-hidden="true"></div>
-    <span class="tag">Air · IAF</span>
-    <div class="meta">
-      <div><h3>Safed Sagar</h3><span class="kind">MiG-21 · Kargil</span></div>
-      <span class="play" aria-hidden="true">▶</span>
-    </div>
-  </a>
-
-  <a class="tile" href="/stormbreakers/">
-    <div class="art" style="background-image:url(/brand/posters/stormbreakers.jpg)"></div>
-    <video class="tile-vid" muted loop playsinline preload="none" poster="/brand/posters/stormbreakers.jpg" aria-hidden="true"><source src="/brand/video/stormbreakers.mp4" type="video/mp4"></video>
-    <div class="grad" aria-hidden="true"></div>
-    <span class="tag">Sea</span>
-    <div class="meta">
-      <div><h3>Stormbreakers</h3><span class="kind">Naval Combat</span></div>
-      <span class="play" aria-hidden="true">▶</span>
-    </div>
-  </a>
-
-  <a class="tile" href="/huntersub/">
-    <div class="art" style="background-image:url(/brand/posters/huntersub.jpg)"></div>
-    <video class="tile-vid" muted loop playsinline preload="none" poster="/brand/posters/huntersub.jpg" aria-hidden="true"><source src="/brand/video/huntersub.mp4" type="video/mp4"></video>
-    <div class="grad" aria-hidden="true"></div>
-    <span class="tag">Sea · Sub</span>
-    <div class="meta">
-      <div><h3>Hunter Sub</h3><span class="kind">Submarine</span></div>
-      <span class="play" aria-hidden="true">▶</span>
-    </div>
-  </a>
+<noscript><p class="fair"><a href="/warzone-fpv.html">Frontline Operations</a> · <a href="/ironhold.html">Operation Ironhold</a> · <a href="/fire-season.html">Fire Season</a> · <a href="/safed-sagar/">Safed Sagar</a> · <a href="/stormbreakers/">Stormbreakers</a> · <a href="/huntersub/">Hunter Sub</a> · <a href="/casino/poker/">Texas Hold’em</a> · <a href="/casino/blackjack/">Blackjack</a> · <a href="/casino/roulette/">Roulette</a> · <a href="/casino/baccarat/">Baccarat</a> · <a href="/casino/crash/">Sky Rush</a> · <a href="/casino/mines/">Mines</a> · <a href="/casino/plinko/">Plinko</a> · <a href="/casino/wheel/">Fortune Wheel</a> · <a href="/casino/dice/">Dice</a> · <a href="/casino/keno/">Keno</a> · <a href="/casino/coinflip/">Coin Flip</a> · <a href="/casino/slots/house-of-ra/">House of Ra</a> · <a href="/casino/slots/samurai/">Samurai</a> · <a href="/casino/slots/stellar-sevens/">Stellar Sevens</a></p></noscript>
+<section class="row" hidden><h2>Keep playing</h2><div class="rail" data-games="recent"></div></section>
+<section class="row"><h2>Featured</h2><div class="rail" data-as="poster" data-games="frontline,house-of-ra,safed-sagar,poker,fire-season,samurai,ironhold,roulette,stormbreakers"></div></section>
+<section class="row shelf action" id="action">
+  <div class="say"><h2>Action</h2><p>Six games across land, air and sea.</p><a class="btn" href="/warzone-fpv.html">Start the campaign</a></div>
+  <div class="rail" data-games="Action"></div>
 </section>
-
-<!-- Condensed tribute -->
-<section class="tribute reveal" aria-label="A Calibrex tribute to the Indian Armed Forces">
-  <div class="t-main">
-    <p class="eyebrow"><span class="flagdot" aria-hidden="true"></span>A Calibrex Tribute</p>
-    <p>WARZONE is fiction — but the courage it salutes is real. From the heights of Kargil to the seas, skies and frontiers our forces guard every hour, these operations are a small tribute to the soldiers, sailors and air warriors of the <strong>Indian Armed Forces</strong>. <span class="jaihind">Jai Hind.</span></p>
-  </div>
-  <div class="branches" aria-label="The three services">
-    <span class="branch-chip army"><i></i>Indian Army</span>
-    <span class="branch-chip navy"><i></i>Indian Navy</span>
-    <span class="branch-chip air"><i></i>Indian Air Force</span>
-  </div>
+<section class="row shelf casino" id="casino">
+  <div class="say"><h2>Casino</h2><p>Cards, tables, slots and quick games on free chips.</p><a class="btn" href="/casino/">Open the casino</a></div>
+  <div class="rail" data-games="Casino"></div>
 </section>
-<p class="disclaimer">A fictional, unofficial arcade tribute. Not affiliated with, endorsed by, or representing the Indian Armed Forces or the Government of India. Runs entirely in your browser — nothing is downloaded or installed. Built on open-source 3D technology; third-party components retain their own licenses (see <code>THIRD_PARTY_LICENSES</code>).</p>
-
-<footer class="foot">
-  <div class="fbrand">
-    <img src="/brand/warzone-icon-192.png" alt="" aria-hidden="true">
-    <b>© 2026 Calibrex Game Studios — WARZONE is a Calibrex game.</b>
+<section class="salute" aria-label="A tribute to the Indian Armed Forces">
+  <div>
+    <h2>For those who hold the line</h2>
+    <p>Our action games are fiction, but the courage they salute is real. They are a small tribute to the soldiers, sailors and air warriors of the Indian Armed Forces. Jai Hind.</p>
+    <p>An unofficial tribute. Not affiliated with or endorsed by the Indian Armed Forces or the Government of India.</p>
   </div>
-  <div class="links">
-    <a href="#games">Games</a>
-    <a href="https://calibrex.org/" rel="noopener">Calibrex</a>
-  </div>
-</footer>
-
+  <svg class="flag" viewBox="0 0 90 60" role="img" aria-label="Flag of India"><path fill="#f93" d="M0 0h90v20H0z"/><path fill="#fff" d="M0 20h90v20H0z"/><path fill="#138808" d="M0 40h90v20H0z"/><g fill="none" stroke="#000080"><circle cx="45" cy="30" r="8.3" stroke-width="1.4"/><path stroke-width=".6" d="M45 30L53.3 30.0M45 30L53.0 32.1M45 30L52.2 34.1M45 30L50.9 35.9M45 30L49.1 37.2M45 30L47.1 38.0M45 30L45.0 38.3M45 30L42.9 38.0M45 30L40.9 37.2M45 30L39.1 35.9M45 30L37.8 34.1M45 30L37.0 32.1M45 30L36.7 30.0M45 30L37.0 27.9M45 30L37.8 25.9M45 30L39.1 24.1M45 30L40.8 22.8M45 30L42.9 22.0M45 30L45.0 21.7M45 30L47.1 22.0M45 30L49.1 22.8M45 30L50.9 24.1M45 30L52.2 25.8M45 30L53.0 27.9"/></g><circle cx="45" cy="30" r="1.6" fill="#000080"/></svg>
+</section>
 </main>
-<script>
-/* reveal-on-scroll (grid stagger + tribute) */
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var grid=document.querySelector('.grid');
-  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
-  if(reduce||!('IntersectionObserver'in window)){
-    if(grid)grid.classList.add('in'); reveals.forEach(function(r){r.classList.add('in');}); return;
-  }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:.12});
-  if(grid)io.observe(grid);
-  reveals.forEach(function(r){io.observe(r);});
-})();
-/* tile trailers: hover-to-play on desktop, autoplay-in-view on touch */
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  if(matchMedia('(max-width:600px)').matches) return; /* phones show posters only */
-  var vids=[].slice.call(document.querySelectorAll('.tile-vid'));
-  if(!vids.length) return;
-  vids.forEach(function(v){ v.muted=true; });
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    vids.forEach(function(v){
-      var tile=v.closest('.tile'); if(!tile) return;
-      tile.addEventListener('pointerenter',function(){ tile.classList.add('playing'); var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
-      tile.addEventListener('pointerleave',function(){ tile.classList.remove('playing'); v.pause(); try{v.currentTime=0;}catch(e){} });
-    });
-  } else if('IntersectionObserver' in window){
-    var io2=new IntersectionObserver(function(es){ es.forEach(function(e){
-      var v=e.target, tile=v.closest('.tile');
-      if(e.isIntersecting){ if(tile)tile.classList.add('playing'); var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
-      else { if(tile)tile.classList.remove('playing'); v.pause(); }
-    }); },{threshold:.5});
-    vids.forEach(function(v){ io2.observe(v); });
-  }
-})();
-</script>
-</body></html>
+<footer class="foot">
+  <span>© 2026 Calibrex Game Studios. WARZONE is a Calibrex game suite.</span>
+  <a href="/#action">Action</a><a href="/casino/">Casino</a><a href="https://calibrex.org/" rel="noopener">Calibrex</a><a href="/licenses.txt">Legal</a>
+</footer>
+<nav class="tabs" aria-label="Sections">
+  <a href="/" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 01-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 014 19z"/></svg>Home</a>
+  <a href="/#action" data-nav="action"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Action</a>
+  <a href="/casino/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 7.5 6.5 7.5 10.5a4 4 0 01-6.5 3l1 4.5h-4l1-4.5a4 4 0 01-6.5-3C4.5 9.5 9 7 12 3z"/></svg>Casino</a>
+  <button data-search><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+</nav>
+<script src="/brand/suite.js"></script>
+</body>
+</html>

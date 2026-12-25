@@ -1,4 +1,5 @@
 node_modules/
 dist/
+casino/**/.vite/
 *.log
 .DS_Store

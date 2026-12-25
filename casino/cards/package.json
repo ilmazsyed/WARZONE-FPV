@@ -1,0 +1,8 @@
+{
+  "name": "warzone-casino-cards",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": ["poker", "blackjack"],
+  "scripts": { "build": "npm run build --workspaces" }
+}
