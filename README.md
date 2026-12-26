@@ -31,7 +31,6 @@ descriptions and links, is at the top of `suite.js`.
 **Trains & Flight** (see `upstream/README.md`)
 
 - **Akiyama Line**, `/akiyama-line/`: drive a commuter train round a lake
-- **Skyward**, `/skyward/`: fly between islands, through gates and into land
 
 **Sports** (see `upstream/README.md`)
 

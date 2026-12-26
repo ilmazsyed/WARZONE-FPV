@@ -1191,3 +1191,45 @@ index 875c285..2d2da81 100644
 +  plugins: [absentMaps],
 +  build: { target: 'es2022', chunkSizeWarningLimit: 1500, outDir: '../voltline-out', emptyOutDir: true, copyPublicDir: false },
  });
+diff --git a/src/core/Game.ts b/src/core/Game.ts
+index 837b754..9bd6ecf 100644
+--- a/src/core/Game.ts
++++ b/src/core/Game.ts
+@@ -286,6 +286,8 @@ export class Game {
+   private triangles = 0;
+   /** Per AI car: progress anchor (to detect "not getting anywhere") and seconds upside down. */
+   private readonly aiStuck = new Map<string, StuckWatch>();
++  /** Seconds the player has held the throttle without moving, or lain on the roof. */
++  private playerStuckSec = 0;
+   /** Dev/e2e: how many times each AI car was put back on the road. */
+   readonly aiRecoveries = new Map<string, number>();
+   /** Dev/e2e only: rivals never fire, so a race-finish test measures blocking rather than wrecks. */
+@@ -1492,6 +1494,20 @@ export class Game {
+     }
+   }
+ 
++  /** The player's car, pushing against a tree or wall or lying on its roof, goes back on the road where it stands. */
++  private recoverStuckPlayer(dt: number): void {
++    const c = this.car;
++    const flipped = upY(c.physics.curr.q) < AI.recovery.flippedUpY;
++    const pushing = this.lastControls.throttle > 0.3 && c.physics.speedMps < 1.5;
++    const racing = this.race.phase === 'racing' && !this.menuOpen && !c.hull.wrecked;
++    this.playerStuckSec = racing && (flipped || pushing) ? this.playerStuckSec + dt : 0;
++    if (this.playerStuckSec < 2) return;
++    this.playerStuckSec = 0;
++    c.respawn(respawnPose(this.path, this.carTs.get(c.id) ?? this.race.respawnT, 0));
++    this.chase.snap();
++    this.banner = { text: 'BACK ON TRACK', left: 1.5 };
++  }
++
+   /**
+    * Rivals that stop moving (or end up on their roof) are put back on the road a few metres ahead, like the player's
+    * R key. Wall breaches, traffic pile-ups and failed jumps otherwise leave them parked for the whole race.
+@@ -2100,6 +2116,7 @@ export class Game {
+     if (!this.online) {
+       this.recoverFallen(dt);
+       this.recoverStuckAi(dt);
++      this.recoverStuckPlayer(dt);
+     } else if (this.trackDef.hasElevation && this.localTick % 6 === 0) {
+       // Online the server owns recoveries; this only counts the episodes where the predicted car sits inside the road.
+       const depth = depthUnderRoad(this.car.physics.curr.p, this.world, RAPIER, this.sunkRay);

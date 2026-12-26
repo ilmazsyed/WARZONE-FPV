@@ -21,8 +21,8 @@
     <meta property="og:title" content="WARZONE: Hunter Sub — by Calibrex" />
     <meta property="og:description" content="Periscope submarine combat — a WARZONE by Calibrex naval operation." />
     <meta property="og:image" content="https://games.calibrex.org/brand/warzone-keyart.jpg" />
-    <script type="module" crossorigin src="./assets/index-6ee77d4b.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-5350106a.css">
+    <script type="module" crossorigin src="./assets/index-83792d1c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-aacd5877.css">
   </head>
   <body>
     <div id="game-container">
@@ -54,7 +54,7 @@
           <div class="title-eyebrow">PERISCOPE TACTICAL COMMAND</div>
           <h1 class="title-main">Hunter Sub <span class="title-author">by Calibrex</span></h1>
           <div class="title-divider"></div>
-          <p class="title-prompt">Press any key or click to start</p>
+          <div class="title-actions"><button type="button" class="title-go">Start patrol</button><button type="button" class="title-setup" id="title-setup-btn">Choose ships</button></div>
         </div>
       </div>
 
@@ -77,7 +77,7 @@
                 <select id="scenario-category" class="tactical-select">
                   <option value="Civilian">Civilian</option>
                   <option value="Transport">Transport</option>
-                  <option value="Military">Military</option>
+                  <option value="Military" selected>Military</option>
                   <option value="Mixed">Mixed</option>
                 </select>
               </div>
