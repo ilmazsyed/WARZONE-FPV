@@ -10,7 +10,6 @@ The games below are built from MIT-licensed projects. These folders keep everyth
 | Saltline | `mrigankad/saltline` at `1ec73a9` | `saltline/build.py`: local library and fonts, phone layout |
 | Wave Riders | `developmentation/wave-riders` at `5d9e28b` | `wave-riders/build.sh`: the game page only, local fonts |
 | Akiyama Line | `zhaopeinan/akiyama-line` at `69dac88` | `akiyama-line/build.sh`: English text (`zh.txt` and `en.txt`, line for line), station announcements read by the browser, phone layout |
-| Skyward | `arjunemirchandani/skyward-flight-simulator` at `5fde882` | `skyward/build.py`: local library, touch controls, phone layout |
 | Last Rites | `marginsystems/fighting-game` at `de4a7f0` | `last-rites/last-rites.patch`: no outside links, lighter picture on touch devices. Uses the free fighters in that repository |
 | Apex Descent | `mstegen/apex-descent` at `80931f1` | `apex-descent/apex-descent.patch`: own wording, smaller phone panels |
 | Felt & Brass | `marginsystems/felt-and-brass` at `025fefe` | `felt-and-brass/felt-and-brass.patch`: no outside links, smaller phone panels |

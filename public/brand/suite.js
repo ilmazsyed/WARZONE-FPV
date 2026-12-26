@@ -15,7 +15,6 @@
     ['saltline', 'Saltline', 'Comic-book racing', '/saltline/', R, 'Eight cars, sunny coast roads and a drawn world. Drift, slipstream and climb the grid.', '1 player · Touch and keyboard', 'poster'],
     ['wave-riders', 'Wave Riders', 'Boat racing', '/wave-riders/', R, 'Real swell, real spray. Pick a boat, time your jumps and race out of the harbour.', '1 player · Touch and keyboard', 'poster'],
     ['akiyama-line', 'Akiyama Line', 'Train driving', '/akiyama-line/', T, 'Take a commuter train round a lake in autumn. Read the signals, brake early and stop right on the mark.', '1 player · Touch, keyboard and gamepad', 'poster'],
-    ['skyward', 'Skyward', 'Free flight', '/skyward/', T, 'Fly a light aircraft between islands, thread the gates, then bring it home and land.', '1 player · Touch and keyboard', 'poster'],
     ['apex-descent', 'Apex Descent', 'Snowboarding', '/apex-descent/', S, 'Drop in, carve hard and throw tricks off every kicker on the way down a two-kilometre mountain.', '1 player · Touch and keyboard', 'poster'],
     ['felt-and-brass', 'Felt &amp; Brass', 'Billiards', '/felt-and-brass/', S, 'Pool in a candle-lit parlour. Pocket balls for chips, collect lucky relics and beat eight tables.', '1 player · Touch and mouse', 'poster'],
     ['whisker-valley', 'Whisker Valley', 'Wizard adventure', '/whisker-valley/', V, 'Walk a storybook valley with seven spells in your hands. Everything can be knocked down, and the cats do not mind.', '1 player · Touch, keyboard and mouse', 'poster'],

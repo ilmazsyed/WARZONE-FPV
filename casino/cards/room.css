@@ -145,6 +145,8 @@ button { touch-action: manipulation; }
   .pc-ov-l > * + * { margin-inline-start: -20px !important; }
   .pc-tag { min-width: 72px; width: auto; max-width: 92px; padding: 3px 8px; border-radius: 10px; line-height: 1.15; }
   .pc-tag > div { line-height: 1.2; }
+  .pc-top { top: 0 !important; translate: -50% 0 !important; } /* seats at the top hang from the table's edge */
+  .pc-middle { bottom: 38px !important; } /* the pot under the board stays clear of your cards */
   .pc-res { padding: 4px 12px; margin-top: 4px; z-index: 5; }
   .pc-res p { font-size: 13px; line-height: 1.25; }
   .table-felt { border-width: 6px !important; }
@@ -159,3 +161,4 @@ button { touch-action: manipulation; }
   .lb-pane { gap: 7px; margin-top: 7px; }
 }
 @media (prefers-reduced-motion: reduce) { .room-button { transition: none; } }
+.pc-tag.pc-clock { padding-bottom: 9px; }

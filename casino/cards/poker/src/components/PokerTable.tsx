@@ -132,7 +132,7 @@ function Seat({
     <div className={`flex flex-col items-center transition-opacity duration-300 ${dimmed ? 'opacity-45' : ''}`}>
       {showCards && (
         // Your own cards fan slightly and overlap, which keeps them clear of the neighbouring seats.
-        <div className={`-mb-2 flex ${isHero ? '-space-x-2' : 'gap-0.5'}`}>
+        <div className={`flex ${isHero ? 'pc-mine -mb-1 -space-x-2' : '-mb-2 gap-0.5'}`}>
           {p.hole.map((c, i) => (
             <CardView
               key={`${state.handNumber}-${i}`}
@@ -147,7 +147,7 @@ function Seat({
       )}
       <div
         style={won ? { transitionDelay: `${resultDelay}ms` } : undefined} // the winner lights up with the result
-        className={`pc-tag relative min-w-20 max-w-28 rounded-xl px-2.5 py-1 text-center shadow-lg shadow-black/40 transition duration-300 sm:min-w-24 tall:min-w-28 tall:max-w-36 tall:py-1.5 ${
+        className={`pc-tag ${isHero && deadline ? 'pc-clock ' : ''}relative min-w-20 max-w-28 rounded-xl px-2.5 py-1 text-center shadow-lg shadow-black/40 transition duration-300 sm:min-w-24 tall:min-w-28 tall:max-w-36 tall:py-1.5 ${
           active
             ? 'bg-slate-900 ring-2 ring-emerald-300 shadow-emerald-400/20'
             : won
@@ -155,8 +155,8 @@ function Seat({
               : 'bg-slate-950/90 ring-1 ring-white/10'
         }`}
       >
-        {/* Your timer sits on top of your name card (the action bar is below it); everyone else's hangs underneath. */}
-        {deadline && <TimerBar key={`bar-${deadline}`} deadline={deadline} className={`absolute inset-x-2 ${isHero ? '-top-2.5' : '-bottom-2.5'}`} />}
+        {/* Your timer runs along the foot of your name card, clear of your cards and the action bar; everyone else's hangs underneath. */}
+        {deadline && <TimerBar key={`bar-${deadline}`} deadline={deadline} className={`absolute inset-x-2 ${isHero ? 'bottom-0.5 h-1!' : '-bottom-2.5'}`} />}
         {state.dealerSeat === p.seat && state.phase !== 'waiting' && (
           <span
             className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-slate-50 text-[10px] font-bold text-slate-900 shadow tall:size-6 tall:text-xs"
@@ -282,7 +282,7 @@ export default function PokerTable({ state, heroId, invite, equity }: Props) {
       {/* Where cards are dealt from. */}
       <div data-deck aria-hidden className="absolute top-1/2 left-1/2 size-0" />
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
+      <div className="pc-middle absolute inset-0 flex flex-col items-center justify-center">
         {state.phase === 'waiting' ? (
           state.started ? (
             <p className="text-sm text-emerald-50/80">{players.length === 1 && !state.queue.length ? `${players[0].name} wins the match!` : 'Waiting for more players…'}</p>
@@ -368,7 +368,7 @@ export default function PokerTable({ state, heroId, invite, equity }: Props) {
         return (
           <div key={p.id}>
             <div
-              className={`absolute -translate-x-1/2 ${i === 0 ? '-translate-y-full' : '-translate-y-1/2'}`}
+              className={`absolute -translate-x-1/2 ${point.y < -30 ? 'pc-top ' : ''}${i === 0 ? '-translate-y-full' : '-translate-y-1/2'}`}
               // The bottom seat hangs from the table's bottom edge, so it never covers the action bar or footer text.
               style={i === 0 ? { left: '50%', top: '100%' } : at(point, 1)}
             >

@@ -105,3 +105,10 @@
 @keyframes rh-rot{0%,55%{transform:rotate(0)}75%,to{transform:rotate(90deg)}}
 @media (orientation:portrait){.touch-device #rotate-hint{display:flex}}
 @media (max-width:700px) and (orientation:landscape){.touch-device .depth-column{height:56%;align-self:flex-start}}
+
+/* title: one big start button, setup is optional */
+.title-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.title-actions button{min-height:48px;padding:0 26px;border-radius:12px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.5px;cursor:pointer}
+.title-go{border:0;background:#62ffb0;color:#04211a}
+.title-setup{border:1.5px solid #62ffb07a;background:transparent;color:#d8ffec}
+.title-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}

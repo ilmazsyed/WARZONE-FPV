@@ -51,10 +51,10 @@ writeFileSync(resolve(output, "manifest.webmanifest"), JSON.stringify({
 for (const old of ["apple-touch-icon.png", "apple-touch-icon-precomposed.png", "brand/calibrex-games-apple-touch.png", "brand/warzone-apple-touch.png"])
   copyFileSync(join(brandDir, "app-icon-180.png"), resolve(output, old));
 
-const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "huntersub/index.html", "velocity-isle/index.html", "voltline/index.html", "volt-4wd/index.html", "saltline/index.html", "wave-riders/index.html", "akiyama-line/index.html", "skyward/index.html", "last-rites/index.html", "apex-descent/index.html", "felt-and-brass/index.html", "whisker-valley/index.html", "castle-defense/index.html", "meridian-line/index.html"]
+const ACTION_PAGES = ["warzone-fpv.html", "ironhold.html", "fire-season.html", "safed-sagar/index.html", "huntersub/index.html", "velocity-isle/index.html", "voltline/index.html", "volt-4wd/index.html", "saltline/index.html", "wave-riders/index.html", "akiyama-line/index.html", "last-rites/index.html", "apex-descent/index.html", "felt-and-brass/index.html", "whisker-valley/index.html", "castle-defense/index.html", "meridian-line/index.html"]
   .map(page => resolve(output, page));
 // These have no "turn your phone" screen of their own.
-const TURN_PAGES = ["felt-and-brass/index.html", "whisker-valley/index.html", "castle-defense/index.html"].map(page => resolve(output, page));
+const TURN_PAGES = ["volt-4wd/index.html", "saltline/index.html", "felt-and-brass/index.html", "whisker-valley/index.html", "castle-defense/index.html"].map(page => resolve(output, page));
 
 // Every page saves to a phone's home screen as the same app.
 function addAppTags(html, file) {
@@ -130,7 +130,7 @@ function brandGamePage(html) {
     '<link rel="icon" type="image/png" sizes="192x192" href="/brand/warzone-icon-192.png">' +
     '<style id="calibrex-release-brand">.logo{background-image:url(\'/brand/warzone-logo.png\')!important;' +
     'background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;' +
-    'aspect-ratio:1400 / 467!important}</style>';
+    'aspect-ratio:1400 / 467!important}@media (min-width:620px){.play-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>';
   html = html.replace("</head>", headInject + "</head>");
 
   return html;
@@ -183,6 +183,10 @@ function patchHtml(dir) {
         // Installing gives the whole suite, so the game no longer asks phones to install it before playing.
         html = html.replace("function pwaGate(start){", "function pwaGate(start){return false;");
         html = html.replace("const pwaCan=()=>", "const pwaCan=()=>false&&");
+        // Public rooms open the same page as playing with friends, so the choice is between two.
+        const publicCard = /,\['public',_t\('Parties publiques'\),_t\('[^']*'\)\]/;
+        if (!publicCard.test(html)) throw new Error("Frontline's Public matches card has moved.");
+        html = html.replace(publicCard, "");
         // Vercel analytics does not exist on this host.
         html = html.replace(/<script[^>]*_vercel\/insights[^>]*><\/script>\s*/gi, "");
       }
